@@ -1,0 +1,299 @@
+// Pokémon (Damas, Xadrez, Uno, Batalha Naval e Balatro) — relay online
+// Node puro, ZERO dependências, no padrão dos outros jogos do Alex
+// (Marvel vs Capcom / CCA Desafio): WebSocket implementado na mão
+// (RFC 6455, só texto). O servidor NÃO roda o jogo: só cria a sala com
+// código e repassa as mensagens entre os jogadores. Quem manda no jogo
+// é o anfitrião (papel 0, host autoritativo) — inclusive os computadores
+// que completam a mesa do Uno, que rodam no aparelho do anfitrião.
+//
+// Salas de 2 a 4 pessoas: Damas/Xadrez/Batalha Naval/Balatro = 2;
+// Uno = até 4 pessoas (+ computadores escolhidos por quem cria).
+// Mensagem com campo "para" (papel) vai só pra aquele jogador — é assim
+// que o anfitrião manda a mão de cada um no Uno e o mapa na Batalha
+// Naval sem os outros verem. Sem "para", vai pra todos os outros.
+const http = require('http');
+const crypto = require('crypto');
+
+const PORT = process.env.PORT || 3000;
+const salas = new Map(); // codigo -> sala
+const MAX_MSG = 256 * 1024; // estado do Balatro/Uno cabe folgado
+// Se o jogador sair pro WhatsApp (ou o celular fechar o jogo), o lugar
+// fica guardado por 30 min e ele reconecta com o mesmo código/token.
+const TEMPO_GUARDAR = Number(process.env.SALA_GUARDAR_MS || 30 * 60 * 1000);
+
+function novoToken() { return crypto.randomBytes(18).toString('base64url'); }
+function novoCodigo() {
+  const letras = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+  let c;
+  do { c = [...crypto.randomBytes(5)].map(b => letras[b % letras.length]).join(''); }
+  while (salas.has(c));
+  return c;
+}
+function limpaJogador(j) {
+  j = j || {};
+  return { nome: String(j.nome || 'Treinador').slice(0, 18) };
+}
+
+// ---------- WebSocket mínimo (texto, ping/pong, close) ----------
+function aceitarUpgrade(req, socket) {
+  const chave = req.headers['sec-websocket-key'];
+  if (!chave) { socket.destroy(); return null; }
+  const aceito = crypto.createHash('sha1')
+    .update(chave + '258EAFA5-E914-47DA-95CA-C5AB0DC85B11').digest('base64');
+  socket.write('HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\n' +
+    'Connection: Upgrade\r\nSec-WebSocket-Accept: ' + aceito + '\r\n\r\n');
+  socket.setNoDelay(true);
+  return new Conexao(socket);
+}
+
+class Conexao {
+  constructor(socket) {
+    this.socket = socket;
+    this.buffer = Buffer.alloc(0);
+    this.fragmentos = [];
+    this.aberta = true;
+    this.sala = null;
+    this.papel = -1; // 0 = anfitrião, 1..3 = convidados
+    socket.on('data', d => this.receber(d));
+    socket.on('close', () => this.fechar());
+    socket.on('error', () => this.fechar());
+  }
+  enviar(obj) {
+    if (!this.aberta) return;
+    const dados = Buffer.from(typeof obj === 'string' ? obj : JSON.stringify(obj));
+    let cab;
+    if (dados.length < 126) cab = Buffer.from([0x81, dados.length]);
+    else if (dados.length < 65536) {
+      cab = Buffer.alloc(4); cab[0] = 0x81; cab[1] = 126;
+      cab.writeUInt16BE(dados.length, 2);
+    } else {
+      cab = Buffer.alloc(10); cab[0] = 0x81; cab[1] = 127;
+      cab.writeBigUInt64BE(BigInt(dados.length), 2);
+    }
+    try { this.socket.write(Buffer.concat([cab, dados])); } catch (e) { this.fechar(); }
+  }
+  pong() { try { this.socket.write(Buffer.from([0x8a, 0])); } catch (e) { this.fechar(); } }
+  receber(d) {
+    this.buffer = Buffer.concat([this.buffer, d]);
+    while (true) {
+      if (this.buffer.length < 2) return;
+      const b0 = this.buffer[0], b1 = this.buffer[1];
+      const fin = !!(b0 & 0x80), opcode = b0 & 0x0f, mascarado = !!(b1 & 0x80);
+      let tamanho = b1 & 0x7f, pos = 2;
+      if (tamanho === 126) {
+        if (this.buffer.length < pos + 2) return;
+        tamanho = this.buffer.readUInt16BE(pos); pos += 2;
+      } else if (tamanho === 127) {
+        if (this.buffer.length < pos + 8) return;
+        tamanho = Number(this.buffer.readBigUInt64BE(pos)); pos += 8;
+      }
+      if (tamanho > MAX_MSG) { this.fechar(); return; }
+      let mascara = null;
+      if (mascarado) {
+        if (this.buffer.length < pos + 4) return;
+        mascara = this.buffer.subarray(pos, pos + 4); pos += 4;
+      }
+      if (this.buffer.length < pos + tamanho) return;
+      let carga = Buffer.from(this.buffer.subarray(pos, pos + tamanho));
+      this.buffer = this.buffer.subarray(pos + tamanho);
+      if (mascara) for (let i = 0; i < carga.length; i++) carga[i] ^= mascara[i % 4];
+      if (opcode === 0x9) { this.pong(); continue; }
+      if (opcode === 0x8) { this.fechar(); return; }
+      if (opcode === 0x1 || opcode === 0x0) {
+        this.fragmentos.push(carga);
+        if (fin) {
+          const texto = Buffer.concat(this.fragmentos).toString('utf8');
+          this.fragmentos = [];
+          tratarMensagem(this, texto);
+        }
+      }
+    }
+  }
+  fechar() {
+    if (!this.aberta) return;
+    this.aberta = false;
+    try { this.socket.destroy(); } catch (e) {}
+    sairDaSala(this, false);
+  }
+}
+
+// ---------- salas ----------
+// sala = { codigo, jogo, maxPessoas, computadores,
+//          lugares: [ {conexao, token, jogador, ausenteDesde} | null ],
+//          criadaEm, ultimaAtividade, expiraEm }
+function listaJogadores(sala) {
+  return sala.lugares.map(l => (l ? { nome: l.jogador.nome, presente: !!(l.conexao && l.conexao.aberta) } : null));
+}
+function avisar(sala, obj, exceto) {
+  sala.lugares.forEach(l => {
+    if (l && l.conexao && l.conexao.aberta && l.conexao !== exceto) l.conexao.enviar(obj);
+  });
+}
+function atualizarPrazo(sala) {
+  const ausencias = sala.lugares.filter(l => l && !l.conexao && l.ausenteDesde)
+    .map(l => l.ausenteDesde);
+  sala.expiraEm = ausencias.length ? Math.min(...ausencias) + TEMPO_GUARDAR : null;
+}
+function sairDaSala(conexao, definitivo) {
+  const sala = conexao.sala;
+  if (!sala) return;
+  const papel = conexao.papel;
+  conexao.sala = null; conexao.papel = -1;
+  sala.ultimaAtividade = Date.now();
+  const lugar = sala.lugares[papel];
+  if (!lugar || lugar.conexao !== conexao) return;
+
+  if (!definitivo) {
+    // Queda / WhatsApp / app fechado: lugar reservado pra reconectar.
+    lugar.conexao = null; lugar.ausenteDesde = Date.now();
+    atualizarPrazo(sala);
+    avisar(sala, { t: 'jogador-desconectou', papel, jogadores: listaJogadores(sala) });
+    return;
+  }
+  if (papel === 0) {
+    // Anfitrião saiu de propósito: fecha a sala pra todo mundo.
+    avisar(sala, { t: 'sala-fechada' }, conexao);
+    sala.lugares.forEach(l => { if (l && l.conexao) { l.conexao.sala = null; l.conexao.papel = -1; } });
+    salas.delete(sala.codigo);
+    return;
+  }
+  sala.lugares[papel] = null;
+  atualizarPrazo(sala);
+  avisar(sala, { t: 'jogador-saiu', papel, jogadores: listaJogadores(sala) });
+}
+
+function tratarMensagem(conexao, texto) {
+  let msg;
+  try { msg = JSON.parse(texto); } catch (e) { return; }
+  if (!msg || typeof msg.t !== 'string') return;
+  if (msg.t === 'ping') { conexao.enviar({ t: 'pong' }); return; }
+
+  if (msg.t === 'criar') {
+    sairDaSala(conexao, true);
+    const maxPessoas = Math.max(2, Math.min(4, +msg.maxPessoas || 2));
+    const sala = {
+      codigo: novoCodigo(),
+      jogo: String(msg.jogo || '').slice(0, 24),
+      maxPessoas,
+      computadores: Math.max(0, Math.min(3, +msg.computadores || 0)),
+      lugares: new Array(maxPessoas).fill(null),
+      criadaEm: Date.now(), ultimaAtividade: Date.now(), expiraEm: null,
+    };
+    const token = novoToken();
+    sala.lugares[0] = { conexao, token, jogador: limpaJogador(msg.jogador), ausenteDesde: null };
+    salas.set(sala.codigo, sala);
+    conexao.sala = sala; conexao.papel = 0;
+    conexao.enviar({ t: 'sala-criada', codigo: sala.codigo, papel: 0, token,
+      jogo: sala.jogo, maxPessoas, computadores: sala.computadores,
+      jogadores: listaJogadores(sala) });
+    return;
+  }
+
+  if (msg.t === 'entrar') {
+    const codigo = String(msg.codigo || '').toUpperCase().trim();
+    const sala = salas.get(codigo);
+    if (!sala || (sala.expiraEm && Date.now() > sala.expiraEm)) {
+      if (sala) salas.delete(codigo);
+      conexao.enviar({ t: 'erro', erro: 'Sala não encontrada. Confira o código.' });
+      return;
+    }
+    const papel = sala.lugares.findIndex(l => !l);
+    if (papel === -1) {
+      conexao.enviar({ t: 'erro', erro: 'Essa sala já está cheia.' });
+      return;
+    }
+    sairDaSala(conexao, true);
+    const token = novoToken();
+    sala.lugares[papel] = { conexao, token, jogador: limpaJogador(msg.jogador), ausenteDesde: null };
+    sala.ultimaAtividade = Date.now();
+    atualizarPrazo(sala);
+    conexao.sala = sala; conexao.papel = papel;
+    conexao.enviar({ t: 'entrou', codigo: sala.codigo, papel, token,
+      jogo: sala.jogo, maxPessoas: sala.maxPessoas, computadores: sala.computadores,
+      jogadores: listaJogadores(sala) });
+    avisar(sala, { t: 'jogador-entrou', papel, jogadores: listaJogadores(sala) }, conexao);
+    return;
+  }
+
+  if (msg.t === 'reconectar') {
+    const codigo = String(msg.codigo || '').toUpperCase().trim();
+    const sala = salas.get(codigo);
+    const papel = +msg.papel;
+    const lugar = sala && sala.lugares[papel];
+    if (!sala || !lugar || String(msg.token || '') !== lugar.token ||
+        (sala.expiraEm && Date.now() > sala.expiraEm)) {
+      if (sala && sala.expiraEm && Date.now() > sala.expiraEm) salas.delete(codigo);
+      conexao.enviar({ t: 'erro', codigoErro: 'sala-expirada',
+        erro: 'Essa sala expirou. Cria outra sala ou entra com um código novo.' });
+      return;
+    }
+    sairDaSala(conexao, true);
+    if (lugar.conexao && lugar.conexao !== conexao) {
+      lugar.conexao.sala = null; lugar.conexao.papel = -1; lugar.conexao.fechar();
+    }
+    lugar.conexao = conexao; lugar.ausenteDesde = null;
+    if (msg.jogador) lugar.jogador = limpaJogador(msg.jogador);
+    sala.ultimaAtividade = Date.now();
+    atualizarPrazo(sala);
+    conexao.sala = sala; conexao.papel = papel;
+    conexao.enviar({ t: 'reconectou', codigo: sala.codigo, papel, token: lugar.token,
+      jogo: sala.jogo, maxPessoas: sala.maxPessoas, computadores: sala.computadores,
+      jogadores: listaJogadores(sala) });
+    avisar(sala, { t: 'jogador-reconectou', papel, jogadores: listaJogadores(sala) }, conexao);
+    return;
+  }
+
+  if (msg.t === 'sair') { sairDaSala(conexao, true); return; }
+
+  // qualquer outra mensagem: relay puro pros outros da sala.
+  // Com "para" (papel), vai só pra aquele jogador (mão do Uno etc.).
+  const sala = conexao.sala;
+  if (!sala) return;
+  sala.ultimaAtividade = Date.now();
+  msg.de = conexao.papel;
+  if (Number.isInteger(msg.para)) {
+    const alvo = sala.lugares[msg.para];
+    if (alvo && alvo.conexao && alvo.conexao.aberta && alvo.conexao !== conexao) {
+      alvo.conexao.enviar(msg);
+    }
+  } else {
+    avisar(sala, msg, conexao);
+  }
+}
+
+// ---------- HTTP (saúde + página simples) ----------
+const servidor = http.createServer((req, res) => {
+  const rota = (req.url || '/').split('?')[0];
+  if (rota === '/saude') {
+    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8',
+      'Access-Control-Allow-Origin': '*' });
+    return res.end(JSON.stringify({ ok: true, salas: salas.size }));
+  }
+  res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+  res.end('<!doctype html><html lang="pt-BR"><meta charset="utf-8">' +
+    '<title>Pokémon — online</title>' +
+    '<body style="font-family:sans-serif;background:#123;color:#ffe9b0;' +
+    'display:grid;place-items:center;height:100vh;margin:0;text-align:center">' +
+    '<div><h1>🔴 POKÉMON</h1><p>Damas, Xadrez, Uno, Batalha Naval e Balatro — ' +
+    'servidor do multiplayer online no ar. Abra o jogo e toque em <b>ONLINE</b>.</p>' +
+    '<p>um jogo de @icarolex</p></div></body></html>');
+});
+
+servidor.on('upgrade', (req, socket) => {
+  if ((req.url || '').split('?')[0] !== '/coop') { socket.destroy(); return; }
+  aceitarUpgrade(req, socket);
+});
+
+setInterval(() => {
+  const agora = Date.now();
+  for (const [codigo, sala] of salas) {
+    if ((sala.expiraEm && agora > sala.expiraEm) ||
+        agora - sala.ultimaAtividade > 2 * 3600 * 1000) {
+      sala.lugares.forEach(l => { if (l && l.conexao) l.conexao.fechar(); });
+      salas.delete(codigo);
+    }
+  }
+}, 60 * 1000);
+
+servidor.listen(PORT, () =>
+  console.log(`Pokémon tabuleiro (relay) rodando na porta ${PORT}`));
