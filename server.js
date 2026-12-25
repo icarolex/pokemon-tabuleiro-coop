@@ -261,9 +261,74 @@ function tratarMensagem(conexao, texto) {
   }
 }
 
-// ---------- HTTP (saúde + página simples) ----------
+// ---------- HTTP (saúde + convite da sala + página simples) ----------
+// O QR/link online aponta pra cá (/entrar?codigo=XXXXX), NUNCA pro
+// endereço do iframe do itch.io (html-classic.itch.zone): abrir ele
+// direto cai na proteção anti-hotlink do itch, e ?sala= na página do
+// itch não é repassado pro iframe do jogo. Esta página acorda o
+// servidor, mostra o código, copia e abre o jogo publicado.
+const JOGO_URL = 'https://iaocreis.itch.io/pokemon-tabuleiro';
+const NOMES_JOGO = { damas: 'Damas', xadrez: 'Xadrez', uno: 'Uno',
+  naval: 'Batalha Naval', balatro: 'Balatrão' };
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c =>
+    ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+function paginaConvite(codigoBruto) {
+  const codigo = String(codigoBruto || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 5);
+  const sala = codigo ? salas.get(codigo) : null;
+  const expirada = !!(sala && sala.expiraEm && Date.now() > sala.expiraEm);
+  const existe = !!sala && !expirada;
+  const ocupados = existe ? sala.lugares.filter(Boolean).length : 0;
+  const cheia = existe && ocupados >= sala.maxPessoas;
+  const nomeJogo = existe ? (NOMES_JOGO[sala.jogo] || 'Pokémon') : 'Pokémon';
+  let aviso;
+  if (!codigo) aviso = 'Peça o código da sala pra quem criou.';
+  else if (!existe) aviso = '⚠️ Essa sala não existe mais (ou já fechou). Peça um código novo pra quem criou.';
+  else if (cheia) aviso = '⚠️ Essa sala já está cheia (' + ocupados + '/' + sala.maxPessoas + ').';
+  else aviso = '✅ Sala de <b>' + esc(nomeJogo) + '</b> aberta — ' + ocupados + '/' +
+    sala.maxPessoas + ' pessoas. Entra aí!';
+  return '<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">' +
+    '<meta name="viewport" content="width=device-width,initial-scale=1">' +
+    '<title>Entrar na sala — Pokémon</title></head>' +
+    '<body style="font-family:sans-serif;background:#123;color:#ffe9b0;' +
+    'display:grid;place-items:center;min-height:100vh;margin:0;text-align:center;padding:20px;box-sizing:border-box">' +
+    '<div style="max-width:420px;width:100%">' +
+    '<h1 style="margin:0 0 6px">🔴 POKÉMON</h1>' +
+    '<p style="margin:0 0 18px">Você foi convidado pra uma sala!</p>' +
+    '<p>' + aviso + '</p>' +
+    (codigo
+      ? '<div id="codigo" style="font-size:52px;font-weight:900;letter-spacing:12px;' +
+        'background:#fff;color:#123;border-radius:16px;padding:14px 6px 14px 18px;margin:14px 0">' +
+        esc(codigo) + '</div>' +
+        '<button id="copiar" style="font-size:18px;font-weight:900;border:0;border-radius:14px;' +
+        'padding:14px 22px;background:#f5c542;color:#123;width:100%;margin-bottom:12px">📋 Copiar o código</button>'
+      : '') +
+    '<a href="' + JOGO_URL + '" style="display:block;font-size:20px;font-weight:900;' +
+    'border-radius:14px;padding:16px 22px;background:#e3350d;color:#fff;text-decoration:none">▶ Abrir o jogo</a>' +
+    '<p style="line-height:1.7;text-align:left;margin-top:18px">Depois de abrir:<br>' +
+    '1. Toque em <b>Run game</b><br>' +
+    '2. Abra <b>' + esc(nomeJogo) + '</b> → <b>🌐 ONLINE NA REDE</b><br>' +
+    '3. Cole o código <b>' + esc(codigo || 'da sala') + '</b> e toque em <b>ENTRAR NA SALA</b></p>' +
+    '<p>um jogo de @icarolex</p></div>' +
+    '<script>var c=' + JSON.stringify(codigo) + ';' +
+    'var b=document.getElementById("copiar");' +
+    'function copiou(){if(b)b.textContent="✅ Código copiado!"}' +
+    'if(b&&c){b.onclick=function(){' +
+    'if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(c).then(copiou).catch(function(){})}' +
+    'else{var t=document.createElement("textarea");t.value=c;document.body.appendChild(t);t.select();' +
+    'try{document.execCommand("copy");copiou()}catch(e){}t.remove()}};' +
+    'if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(c).then(copiou).catch(function(){});}' +
+    '</script></body></html>';
+}
 const servidor = http.createServer((req, res) => {
   const rota = (req.url || '/').split('?')[0];
+  if (rota === '/entrar') {
+    const params = new URLSearchParams((req.url || '').split('?')[1] || '');
+    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8',
+      'Cache-Control': 'no-store' });
+    return res.end(paginaConvite(params.get('codigo') || params.get('sala')));
+  }
   if (rota === '/saude') {
     res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8',
       'Access-Control-Allow-Origin': '*' });
