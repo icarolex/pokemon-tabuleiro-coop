@@ -6,8 +6,8 @@
 // é o anfitrião (papel 0, host autoritativo) — inclusive os computadores
 // que completam a mesa do Uno, que rodam no aparelho do anfitrião.
 //
-// Salas de 2 a 4 pessoas: Damas/Xadrez/Batalha Naval/Balatro = 2;
-// Uno = até 4 pessoas (+ computadores escolhidos por quem cria).
+// Salas de 2 a 8 pessoas: Damas/Xadrez/Batalha Naval/Balatro = 2;
+// Uno = até 8 pessoas (+ computadores escolhidos por quem cria).
 // Mensagem com campo "para" (papel) vai só pra aquele jogador — é assim
 // que o anfitrião manda a mão de cada um no Uno e o mapa na Batalha
 // Naval sem os outros verem. Sem "para", vai pra todos os outros.
@@ -147,7 +147,7 @@ function sairDaSala(conexao, definitivo) {
     // Queda / WhatsApp / app fechado: lugar reservado pra reconectar.
     lugar.conexao = null; lugar.ausenteDesde = Date.now();
     atualizarPrazo(sala);
-    avisar(sala, { t: 'jogador-desconectou', papel, jogadores: listaJogadores(sala) });
+    avisar(sala, { t: 'parceiro-desconectou', papel, jogadores: listaJogadores(sala) });
     return;
   }
   if (papel === 0) {
@@ -159,7 +159,7 @@ function sairDaSala(conexao, definitivo) {
   }
   sala.lugares[papel] = null;
   atualizarPrazo(sala);
-  avisar(sala, { t: 'jogador-saiu', papel, jogadores: listaJogadores(sala) });
+  avisar(sala, { t: 'parceiro-saiu', papel, jogadores: listaJogadores(sala) });
 }
 
 function tratarMensagem(conexao, texto) {
@@ -170,7 +170,7 @@ function tratarMensagem(conexao, texto) {
 
   if (msg.t === 'criar') {
     sairDaSala(conexao, true);
-    const maxPessoas = Math.max(2, Math.min(4, +msg.maxPessoas || 2));
+    const maxPessoas = Math.max(2, Math.min(8, +msg.maxPessoas || 2));
     const sala = {
       codigo: novoCodigo(),
       jogo: String(msg.jogo || '').slice(0, 24),
@@ -211,7 +211,7 @@ function tratarMensagem(conexao, texto) {
     conexao.enviar({ t: 'entrou', codigo: sala.codigo, papel, token,
       jogo: sala.jogo, maxPessoas: sala.maxPessoas, computadores: sala.computadores,
       jogadores: listaJogadores(sala) });
-    avisar(sala, { t: 'jogador-entrou', papel, jogadores: listaJogadores(sala) }, conexao);
+    avisar(sala, { t: 'parceiro-entrou', papel, jogadores: listaJogadores(sala) }, conexao);
     return;
   }
 
@@ -239,7 +239,7 @@ function tratarMensagem(conexao, texto) {
     conexao.enviar({ t: 'reconectou', codigo: sala.codigo, papel, token: lugar.token,
       jogo: sala.jogo, maxPessoas: sala.maxPessoas, computadores: sala.computadores,
       jogadores: listaJogadores(sala) });
-    avisar(sala, { t: 'jogador-reconectou', papel, jogadores: listaJogadores(sala) }, conexao);
+    avisar(sala, { t: 'parceiro-reconectou', papel, jogadores: listaJogadores(sala) }, conexao);
     return;
   }
 
