@@ -6,8 +6,8 @@
 // é o anfitrião (papel 0, host autoritativo) — inclusive os computadores
 // que completam a mesa do Uno, que rodam no aparelho do anfitrião.
 //
-// Salas de 2 a 8 pessoas: Damas/Xadrez/Batalha Naval/Balatro = 2;
-// Uno = até 8 pessoas (+ computadores escolhidos por quem cria).
+// Salas de 2 a 6 pessoas: Damas/Xadrez/Batalha Naval/Balatro = 2;
+// Uno = mesa de até 6 NO TOTAL (pessoas + computadores).
 // Mensagem com campo "para" (papel) vai só pra aquele jogador — é assim
 // que o anfitrião manda a mão de cada um no Uno e o mapa na Batalha
 // Naval sem os outros verem. Sem "para", vai pra todos os outros.
@@ -122,7 +122,9 @@ class Conexao {
 //          lugares: [ {conexao, token, jogador, ausenteDesde} | null ],
 //          criadaEm, ultimaAtividade, expiraEm }
 function listaJogadores(sala) {
-  return sala.lugares.map(l => (l ? { nome: l.jogador.nome, presente: !!(l.conexao && l.conexao.aberta) } : null));
+  // papel = índice do lugar. SEM ele o cliente não sabe quem é quem na
+  // lista e criava um "Convidado" fantasma (sala 2/2 com o anfitrião só).
+  return sala.lugares.map((l, papel) => (l ? { papel, nome: l.jogador.nome, presente: !!(l.conexao && l.conexao.aberta) } : null));
 }
 function avisar(sala, obj, exceto) {
   sala.lugares.forEach(l => {
@@ -170,12 +172,12 @@ function tratarMensagem(conexao, texto) {
 
   if (msg.t === 'criar') {
     sairDaSala(conexao, true);
-    const maxPessoas = Math.max(2, Math.min(8, +msg.maxPessoas || 2));
+    const maxPessoas = Math.max(2, Math.min(6, +msg.maxPessoas || 2)); // teto 6 no total
     const sala = {
       codigo: novoCodigo(),
       jogo: String(msg.jogo || '').slice(0, 24),
       maxPessoas,
-      computadores: Math.max(0, Math.min(3, +msg.computadores || 0)),
+      computadores: Math.max(0, Math.min(6 - maxPessoas, +msg.computadores || 0)), // pessoas+computadores ≤ 6
       lugares: new Array(maxPessoas).fill(null),
       criadaEm: Date.now(), ultimaAtividade: Date.now(), expiraEm: null,
     };
