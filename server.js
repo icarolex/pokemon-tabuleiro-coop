@@ -13,6 +13,8 @@
 // Naval sem os outros verem. Sem "para", vai pra todos os outros.
 const http = require('http');
 const crypto = require('crypto');
+const fs = require('fs');
+const path = require('path');
 
 const PORT = process.env.PORT || 3000;
 const salas = new Map(); // codigo -> sala
@@ -29,10 +31,16 @@ function novoCodigo() {
   while (salas.has(c));
   return c;
 }
-function limpaJogador(j, avatar) {
+function limpaNome(v) {
+  const nome = String(v == null ? '' : v)
+    .replace(/[<>&"'`\\\u0000-\u001f\u007f]/g, '')
+    .replace(/\s+/g, ' ').trim().slice(0, 14).trim();
+  return nome || null; // sem nome = cliente mostra Anfitrião/Convidado
+}
+function limpaJogador(j, avatar, nomeTopo) {
   j = j || {};
   const av = avatar != null ? avatar : j.avatar;
-  return { nome: String(j.nome || 'Treinador').slice(0, 18),
+  return { nome: limpaNome(nomeTopo != null ? nomeTopo : j.nome),
     avatar: (typeof av === 'string' || typeof av === 'number') ? String(av).slice(0, 24) : null };
 }
 const JOGOS = ['damas', 'xadrez', 'uno', 'naval', 'balatro'];
@@ -209,7 +217,7 @@ function tratarMensagem(conexao, texto) {
       criadaEm: Date.now(), ultimaAtividade: Date.now(), expiraEm: null,
     };
     const token = novoToken();
-    sala.lugares[0] = { conexao, token, jogador: limpaJogador(msg.jogador, msg.avatar), ausenteDesde: null };
+    sala.lugares[0] = { conexao, token, jogador: limpaJogador(msg.jogador, msg.avatar, msg.nome), ausenteDesde: null };
     salas.set(sala.codigo, sala);
     conexao.sala = sala; conexao.papel = 0;
     conexao.enviar({ t: 'sala-criada', codigo: sala.codigo, papel: 0, token,
@@ -228,6 +236,8 @@ function tratarMensagem(conexao, texto) {
     }
     if (conexao.sala === sala) { // entrar de novo na mesma conexão não dobra a pessoa
       const lugar = sala.lugares[conexao.papel];
+      if (lugar && (msg.nome != null || msg.avatar != null))
+        lugar.jogador = limpaJogador(msg.jogador || lugar.jogador, msg.avatar, msg.nome != null ? msg.nome : lugar.jogador.nome);
       conexao.enviar({ t: 'entrou', codigo: sala.codigo, papel: conexao.papel,
         token: lugar ? lugar.token : null, jogo: sala.jogo,
         maxPessoas: sala.maxPessoas, computadores: sala.computadores,
@@ -241,7 +251,7 @@ function tratarMensagem(conexao, texto) {
     }
     sairDaSala(conexao, true);
     const token = novoToken();
-    sala.lugares[papel] = { conexao, token, jogador: limpaJogador(msg.jogador, msg.avatar), ausenteDesde: null };
+    sala.lugares[papel] = { conexao, token, jogador: limpaJogador(msg.jogador, msg.avatar, msg.nome), ausenteDesde: null };
     sala.ultimaAtividade = Date.now();
     atualizarPrazo(sala);
     conexao.sala = sala; conexao.papel = papel;
@@ -270,7 +280,7 @@ function tratarMensagem(conexao, texto) {
       lugar.conexao.sala = null; lugar.conexao.papel = -1; lugar.conexao.fechar();
     }
     lugar.conexao = conexao; lugar.ausenteDesde = null;
-    if (msg.jogador || msg.avatar != null) lugar.jogador = limpaJogador(msg.jogador || lugar.jogador, msg.avatar);
+    if (msg.jogador || msg.avatar != null || msg.nome != null) lugar.jogador = limpaJogador(msg.jogador || lugar.jogador, msg.avatar, msg.nome != null ? msg.nome : lugar.jogador.nome);
     sala.ultimaAtividade = Date.now();
     atualizarPrazo(sala);
     conexao.sala = sala; conexao.papel = papel;
@@ -282,6 +292,20 @@ function tratarMensagem(conexao, texto) {
   }
 
   if (msg.t === 'sair' || msg.t === 'saiu-menu') { sairDaSala(conexao, true); return; }
+
+  if (msg.t === 'pronto' && conexao.sala) {
+    const sala = conexao.sala;
+    const lugar = sala.lugares[conexao.papel];
+    if (lugar && (msg.nome != null || msg.avatar != null))
+      lugar.jogador = limpaJogador(msg.jogador || lugar.jogador, msg.avatar,
+        msg.nome != null ? msg.nome : lugar.jogador.nome);
+    sala.ultimaAtividade = Date.now();
+    msg.de = conexao.papel;
+    msg.nome = lugar ? lugar.jogador.nome : limpaNome(msg.nome);
+    msg.jogadores = listaJogadores(sala);
+    avisar(sala, msg, conexao);
+    return;
+  }
 
   // qualquer outra mensagem: relay puro pros outros da sala.
   // Com "para" (papel), vai só pra aquele jogador (mão do Uno etc.).
@@ -301,12 +325,16 @@ function tratarMensagem(conexao, texto) {
   }
 }
 
-// ---------- HTTP (saúde + convite da sala + página simples) ----------
+// ---------- HTTP (jogo + saúde + convite) ----------
 // O QR/link online aponta pra cá (/entrar?codigo=XXXXX), NUNCA pro
 // endereço do iframe do itch.io (html-classic.itch.zone): abrir ele
 // direto cai na proteção anti-hotlink do itch, e ?sala= na página do
-// itch não é repassado pro iframe do jogo. Esta página acorda o
-// servidor, mostra o código, copia e abre o jogo publicado.
+// itch não é repassado pro iframe do jogo. O relay SERVE O JOGO
+// (public/index.html + public/assets, sincronizados por
+// scripts/sync-jogo.sh): quem escaneia o QR cai direto na tela de
+// nome da sala, no mesmo domínio do WebSocket. O itch.io continua
+// sendo a vitrine. Sem public/ (deploy só do relay), /entrar volta
+// pra página de convite antiga com o código pra copiar.
 const JOGO_URL = 'https://iaocreis.itch.io/pokemon-tabuleiro';
 const NOMES_JOGO = { damas: 'Damas', xadrez: 'Xadrez', uno: 'Uno',
   naval: 'Batalha Naval', balatro: 'Balatrão' };
@@ -361,18 +389,57 @@ function paginaConvite(codigoBruto) {
     'if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(c).then(copiou).catch(function(){});}' +
     '</script></body></html>';
 }
+const GAME_DIR = process.env.GAME_DIR || path.join(__dirname, 'public');
+const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8',
+  '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg',
+  '.webp': 'image/webp', '.gif': 'image/gif', '.svg': 'image/svg+xml',
+  '.ico': 'image/x-icon', '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg' };
+const cacheB64 = new Map();
+function servirArquivo(req, res, relativo, cache) {
+  const alvo = path.normalize(path.join(GAME_DIR, relativo));
+  if (!alvo.startsWith(path.normalize(GAME_DIR) + path.sep)) return false;
+  let dados;
+  try { dados = fs.readFileSync(alvo); } catch (e) {
+    // No GitHub as imagens vão em base64 (<arquivo>.b64, texto), porque
+    // o push pelo conector só aceita UTF-8; aqui decodifica e cacheia.
+    if (cacheB64.has(alvo)) dados = cacheB64.get(alvo);
+    else {
+      try {
+        dados = Buffer.from(fs.readFileSync(alvo + '.b64', 'utf8').replace(/\s/g, ''), 'base64');
+        cacheB64.set(alvo, dados);
+      } catch (e2) { return false; }
+    }
+  }
+  res.writeHead(200, { 'Content-Type': MIME[path.extname(alvo).toLowerCase()] || 'application/octet-stream',
+    'Content-Length': dados.length, 'Cache-Control': cache });
+  if (req.method !== 'HEAD') res.end(dados); else res.end();
+  return true;
+}
+function temJogo() {
+  try { return fs.existsSync(path.join(GAME_DIR, 'index.html')); } catch (e) { return false; }
+}
 const servidor = http.createServer((req, res) => {
-  const rota = (req.url || '/').split('?')[0];
-  if (rota === '/entrar') {
-    const params = new URLSearchParams((req.url || '').split('?')[1] || '');
-    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8',
-      'Cache-Control': 'no-store' });
-    return res.end(paginaConvite(params.get('codigo') || params.get('sala')));
+  let rota = (req.url || '/').split('?')[0];
+  try { rota = decodeURIComponent(rota); } catch (e) {}
+  if (rota === '/entrar' || rota === '/jogar' || rota === '/' || rota === '/index.html') {
+    if (servirArquivo(req, res, 'index.html', 'no-store')) return;
+    if (rota === '/entrar') {
+      const params = new URLSearchParams((req.url || '').split('?')[1] || '');
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8',
+        'Cache-Control': 'no-store' });
+      return res.end(paginaConvite(params.get('codigo') || params.get('sala')));
+    }
+  }
+  if (rota.startsWith('/assets/') || rota === '/icon.webp') {
+    if (servirArquivo(req, res, rota.slice(1), 'public, max-age=3600')) return;
+    res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+    return res.end('nao encontrado');
   }
   if (rota === '/saude') {
     res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8',
       'Access-Control-Allow-Origin': '*' });
-    return res.end(JSON.stringify({ ok: true, salas: salas.size }));
+    return res.end(JSON.stringify({ ok: true, salas: salas.size, jogo: temJogo() }));
   }
   res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
   res.end('<!doctype html><html lang="pt-BR"><meta charset="utf-8">' +

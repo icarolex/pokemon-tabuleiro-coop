@@ -1,1 +1,15 @@
-{"description":"Pokémon (Damas, Xadrez, Uno, Batalha Naval e Balatro) — relay do multiplayer online (salas de 2 a 4 pessoas com código).","engines":{"node":">=18"},"main":"server.js","name":"pokemon-tabuleiro-coop","private":true,"scripts":{"start":"node server.js","test":"node test/online.js"},"version":"1.0.0"}
+{
+  "description": "Pokémon (Damas, Xadrez, Uno, Batalha Naval e Balatrão) — relay do multiplayer online e link direto da sala (serve o jogo em /entrar?codigo=).",
+  "engines": {
+    "node": ">=18"
+  },
+  "main": "server.js",
+  "name": "pokemon-tabuleiro-coop",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/online.js",
+    "test:link": "node test/link-direto.mjs"
+  },
+  "version": "1.0.0"
+}
