@@ -29,10 +29,23 @@ function novoCodigo() {
   while (salas.has(c));
   return c;
 }
-function limpaJogador(j) {
+function limpaJogador(j, avatar) {
   j = j || {};
-  return { nome: String(j.nome || 'Treinador').slice(0, 18) };
+  const av = avatar != null ? avatar : j.avatar;
+  return { nome: String(j.nome || 'Treinador').slice(0, 18),
+    avatar: (typeof av === 'string' || typeof av === 'number') ? String(av).slice(0, 24) : null };
 }
+const JOGOS = ['damas', 'xadrez', 'uno', 'naval', 'balatro'];
+// tipos que só o servidor pode mandar: convidado repassando um desses
+// expulsava/enganava os outros (ex.: {t:'sala-fechada'} falso)
+const RESERVADOS = new Set(['sala-criada', 'entrou', 'reconectou', 'parceiro-entrou',
+  'parceiro-reconectou', 'parceiro-desconectou', 'parceiro-saiu', 'jogador-entrou',
+  'jogador-reconectou', 'jogador-desconectou', 'jogador-saiu', 'sala-fechada',
+  'sala-info', 'lista-jogadores', 'erro']);
+// tipos que só o anfitrião (papel 0) pode mandar
+const SO_ANFITRIAO = new Set(['inicio', 'uno-estado', 'uno-fx', 'uno-pokebola',
+  'uno-mestre-tipo', 'uno-mestre-tipo-fim', 'board-revanche', 'naval-inicio']);
+const conexoes = new Set();
 
 // ---------- WebSocket mínimo (texto, ping/pong, close) ----------
 function aceitarUpgrade(req, socket) {
@@ -53,7 +66,9 @@ class Conexao {
     this.fragmentos = [];
     this.aberta = true;
     this.sala = null;
-    this.papel = -1; // 0 = anfitrião, 1..3 = convidados
+    this.papel = -1;
+    this.ultimoSinal = Date.now();
+    conexoes.add(this); // 0 = anfitrião, 1..3 = convidados
     socket.on('data', d => this.receber(d));
     socket.on('close', () => this.fechar());
     socket.on('error', () => this.fechar());
@@ -74,6 +89,7 @@ class Conexao {
   }
   pong() { try { this.socket.write(Buffer.from([0x8a, 0])); } catch (e) { this.fechar(); } }
   receber(d) {
+    this.ultimoSinal = Date.now();
     this.buffer = Buffer.concat([this.buffer, d]);
     while (true) {
       if (this.buffer.length < 2) return;
@@ -101,6 +117,8 @@ class Conexao {
       if (opcode === 0x8) { this.fechar(); return; }
       if (opcode === 0x1 || opcode === 0x0) {
         this.fragmentos.push(carga);
+        // teto no total fragmentado também (cada pedaço sozinho passava)
+        if (this.fragmentos.reduce((a, f) => a + f.length, 0) > MAX_MSG) { this.fechar(); return; }
         if (fin) {
           const texto = Buffer.concat(this.fragmentos).toString('utf8');
           this.fragmentos = [];
@@ -112,6 +130,7 @@ class Conexao {
   fechar() {
     if (!this.aberta) return;
     this.aberta = false;
+    conexoes.delete(this);
     try { this.socket.destroy(); } catch (e) {}
     sairDaSala(this, false);
   }
@@ -124,7 +143,7 @@ class Conexao {
 function listaJogadores(sala) {
   // papel = índice do lugar. SEM ele o cliente não sabe quem é quem na
   // lista e criava um "Convidado" fantasma (sala 2/2 com o anfitrião só).
-  return sala.lugares.map((l, papel) => (l ? { papel, nome: l.jogador.nome, presente: !!(l.conexao && l.conexao.aberta) } : null));
+  return sala.lugares.map((l, papel) => (l ? { papel, nome: l.jogador.nome, avatar: l.jogador.avatar, presente: !!(l.conexao && l.conexao.aberta) } : null));
 }
 function avisar(sala, obj, exceto) {
   sala.lugares.forEach(l => {
@@ -135,6 +154,12 @@ function atualizarPrazo(sala) {
   const ausencias = sala.lugares.filter(l => l && !l.conexao && l.ausenteDesde)
     .map(l => l.ausenteDesde);
   sala.expiraEm = ausencias.length ? Math.min(...ausencias) + TEMPO_GUARDAR : null;
+}
+// lugar guardado expira só se a sala inteira ficou parada: com a partida
+// rolando (computador assumiu quem caiu), apagar a sala no meio era o erro
+function salaExpirada(sala) {
+  return !!(sala.expiraEm && Date.now() > sala.expiraEm &&
+    Date.now() - sala.ultimaAtividade > TEMPO_GUARDAR);
 }
 function sairDaSala(conexao, definitivo) {
   const sala = conexao.sala;
@@ -168,21 +193,23 @@ function tratarMensagem(conexao, texto) {
   let msg;
   try { msg = JSON.parse(texto); } catch (e) { return; }
   if (!msg || typeof msg.t !== 'string') return;
-  if (msg.t === 'ping') { conexao.enviar({ t: 'pong' }); return; }
+  if (msg.t === 'ping') { if (conexao.sala) conexao.sala.ultimaAtividade = Date.now(); conexao.enviar({ t: 'pong' }); return; }
 
   if (msg.t === 'criar') {
     sairDaSala(conexao, true);
-    const maxPessoas = Math.max(2, Math.min(6, +msg.maxPessoas || 2)); // teto 6 no total
+    const jogo = JOGOS.includes(msg.jogo) ? msg.jogo : 'uno';
+    // só Uno tem mesa de até 6; os outros são 2 pessoas, sem computador na sala
+    const maxPessoas = jogo === 'uno' ? Math.max(2, Math.min(6, +msg.maxPessoas || 2)) : 2;
     const sala = {
       codigo: novoCodigo(),
-      jogo: String(msg.jogo || '').slice(0, 24),
+      jogo,
       maxPessoas,
-      computadores: Math.max(0, Math.min(6 - maxPessoas, +msg.computadores || 0)), // pessoas+computadores ≤ 6
+      computadores: jogo === 'uno' ? Math.max(0, Math.min(6 - maxPessoas, +msg.computadores || 0)) : 0,
       lugares: new Array(maxPessoas).fill(null),
       criadaEm: Date.now(), ultimaAtividade: Date.now(), expiraEm: null,
     };
     const token = novoToken();
-    sala.lugares[0] = { conexao, token, jogador: limpaJogador(msg.jogador), ausenteDesde: null };
+    sala.lugares[0] = { conexao, token, jogador: limpaJogador(msg.jogador, msg.avatar), ausenteDesde: null };
     salas.set(sala.codigo, sala);
     conexao.sala = sala; conexao.papel = 0;
     conexao.enviar({ t: 'sala-criada', codigo: sala.codigo, papel: 0, token,
@@ -194,9 +221,17 @@ function tratarMensagem(conexao, texto) {
   if (msg.t === 'entrar') {
     const codigo = String(msg.codigo || '').toUpperCase().trim();
     const sala = salas.get(codigo);
-    if (!sala || (sala.expiraEm && Date.now() > sala.expiraEm)) {
+    if (!sala || salaExpirada(sala)) {
       if (sala) salas.delete(codigo);
       conexao.enviar({ t: 'erro', erro: 'Sala não encontrada. Confira o código.' });
+      return;
+    }
+    if (conexao.sala === sala) { // entrar de novo na mesma conexão não dobra a pessoa
+      const lugar = sala.lugares[conexao.papel];
+      conexao.enviar({ t: 'entrou', codigo: sala.codigo, papel: conexao.papel,
+        token: lugar ? lugar.token : null, jogo: sala.jogo,
+        maxPessoas: sala.maxPessoas, computadores: sala.computadores,
+        jogadores: listaJogadores(sala) });
       return;
     }
     const papel = sala.lugares.findIndex(l => !l);
@@ -206,7 +241,7 @@ function tratarMensagem(conexao, texto) {
     }
     sairDaSala(conexao, true);
     const token = novoToken();
-    sala.lugares[papel] = { conexao, token, jogador: limpaJogador(msg.jogador), ausenteDesde: null };
+    sala.lugares[papel] = { conexao, token, jogador: limpaJogador(msg.jogador, msg.avatar), ausenteDesde: null };
     sala.ultimaAtividade = Date.now();
     atualizarPrazo(sala);
     conexao.sala = sala; conexao.papel = papel;
@@ -222,19 +257,20 @@ function tratarMensagem(conexao, texto) {
     const sala = salas.get(codigo);
     const papel = +msg.papel;
     const lugar = sala && sala.lugares[papel];
-    if (!sala || !lugar || String(msg.token || '') !== lugar.token ||
-        (sala.expiraEm && Date.now() > sala.expiraEm)) {
-      if (sala && sala.expiraEm && Date.now() > sala.expiraEm) salas.delete(codigo);
+    if (!sala || !lugar || String(msg.token || '') !== lugar.token || salaExpirada(sala)) {
+      if (sala && salaExpirada(sala)) salas.delete(codigo);
       conexao.enviar({ t: 'erro', codigoErro: 'sala-expirada',
         erro: 'Essa sala expirou. Cria outra sala ou entra com um código novo.' });
       return;
     }
-    sairDaSala(conexao, true);
+    // reconectar na MESMA conexão não pode sair da sala antes (fechava a
+    // sala do anfitrião / apagava o lugar do convidado)
+    if (conexao.sala !== sala || conexao.papel !== papel) sairDaSala(conexao, true);
     if (lugar.conexao && lugar.conexao !== conexao) {
       lugar.conexao.sala = null; lugar.conexao.papel = -1; lugar.conexao.fechar();
     }
     lugar.conexao = conexao; lugar.ausenteDesde = null;
-    if (msg.jogador) lugar.jogador = limpaJogador(msg.jogador);
+    if (msg.jogador || msg.avatar != null) lugar.jogador = limpaJogador(msg.jogador || lugar.jogador, msg.avatar);
     sala.ultimaAtividade = Date.now();
     atualizarPrazo(sala);
     conexao.sala = sala; conexao.papel = papel;
@@ -245,10 +281,12 @@ function tratarMensagem(conexao, texto) {
     return;
   }
 
-  if (msg.t === 'sair') { sairDaSala(conexao, true); return; }
+  if (msg.t === 'sair' || msg.t === 'saiu-menu') { sairDaSala(conexao, true); return; }
 
   // qualquer outra mensagem: relay puro pros outros da sala.
   // Com "para" (papel), vai só pra aquele jogador (mão do Uno etc.).
+  if (RESERVADOS.has(msg.t)) return;
+  if (SO_ANFITRIAO.has(msg.t) && conexao.papel !== 0) return;
   const sala = conexao.sala;
   if (!sala) return;
   sala.ultimaAtividade = Date.now();
@@ -279,7 +317,7 @@ function esc(s) {
 function paginaConvite(codigoBruto) {
   const codigo = String(codigoBruto || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 5);
   const sala = codigo ? salas.get(codigo) : null;
-  const expirada = !!(sala && sala.expiraEm && Date.now() > sala.expiraEm);
+  const expirada = !!(sala && salaExpirada(sala));
   const existe = !!sala && !expirada;
   const ocupados = existe ? sala.lugares.filter(Boolean).length : 0;
   const cheia = existe && ocupados >= sala.maxPessoas;
@@ -353,9 +391,11 @@ servidor.on('upgrade', (req, socket) => {
 
 setInterval(() => {
   const agora = Date.now();
+  // conexão zumbi (sem ping nem mensagem): fecha pra avisar a queda e
+  // guardar o lugar, em vez de fingir presença pra sempre
+  for (const c of [...conexoes]) if (agora - c.ultimoSinal > 100 * 1000) c.fechar();
   for (const [codigo, sala] of salas) {
-    if ((sala.expiraEm && agora > sala.expiraEm) ||
-        agora - sala.ultimaAtividade > 2 * 3600 * 1000) {
+    if (salaExpirada(sala) || agora - sala.ultimaAtividade > 2 * 3600 * 1000) {
       sala.lugares.forEach(l => { if (l && l.conexao) l.conexao.fechar(); });
       salas.delete(codigo);
     }
