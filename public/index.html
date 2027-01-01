@@ -1922,6 +1922,59 @@ body.tv .pileLbl{font-size:21px}
 body.tv .dirArrow{font-size:64px}
 body.tv .unoMsg{font-size:31px;max-width:1200px}
 body.tv #unoHand,body.tv .unoHandTools,body.tv #unoSelBar,body.tv .unoBottom,body.tv #unoTurnTag{display:none!important}
+/* celular-controle nos jogos de carta: a mesa fica SÓ na TV e aqui fica SÓ a mão.
+   Sem painéis dos outros, sem pilha de descarte/monte duplicados — comprar vira
+   botão de ação e a mão ganha o espaço que a mesa ocupava. */
+#unoDrawBtn{display:none}
+#unoTvHint{display:none}
+body.tvControl #uno .unoOpps,body.tvControl #uno .unoPiles,body.tvControl #uno #unoMsg{display:none!important}
+body.tvControl #uno .unoTable{flex:none;padding:2px 0 0}
+body.tvControl #unoTvHint{display:block;text-align:center;font-weight:900;font-size:14px;opacity:.92;text-shadow:0 1px 8px rgba(0,0,0,.85);padding:6px 12px 0}
+body.tvControl #uno .unoHand{flex:1;align-items:center;min-height:0;padding-top:10px}
+body.tvControl #uno .unoHand .ucard.playable,body.tvControl #uno .unoHand .ucard.joinable{z-index:30!important}
+body.tvControl #uno .unoBottom{flex-wrap:wrap}
+body.tvControl #unoDrawBtn{display:flex;flex:1.25;align-items:center;justify-content:center;gap:6px;font-family:'Baloo 2',cursive;font-size:19px;font-weight:800;letter-spacing:.5px;white-space:nowrap;border-radius:18px;padding:10px 8px;border:3px solid rgba(255,255,255,.75);background:linear-gradient(180deg,#274b9f,#122a63);color:#fff;box-shadow:0 5px 0 rgba(0,0,0,.35);min-height:56px;opacity:.6}
+body.tvControl #unoDrawBtn.myTurnDraw{opacity:1}
+body.tvControl #unoDrawBtn.ready{opacity:1;background:linear-gradient(180deg,#ffd83d,#f5a623);color:#4a3200;border-color:#fff3c4;animation:pulse .5s ease-in-out infinite alternate}
+body.tvControl #unoDrawBtn:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.35)}
+/* balatrão no celular: placar é da TV; aqui ficam mão, coringas, loja e escolhas */
+body.tvControl #balatro .bMpBar,body.tvControl #balatro .bCoopBar{display:none!important}
+.unoSideL,.unoSideR{display:contents}
+/* celular-controle DEITADO (horizontal): mão espalhada na largura toda,
+   cartas maiores e botões nas laterais — girar o celular troca sozinho */
+@media (orientation:landscape) and (max-height:560px){
+ body.tvControl #uno.on{display:grid;grid-template-columns:126px minmax(0,1fr) 150px;grid-template-rows:auto auto minmax(0,1fr) auto;column-gap:4px}
+ body.tvControl #uno .gameTop{grid-column:1/-1;width:100%;padding-top:calc(4px + env(safe-area-inset-top,0px))}
+ body.tvControl #uno .turnBalloon{min-height:38px;font-size:18px}
+ body.tvControl #uno .turnBalloon.myTurn{font-size:22px}
+ body.tvControl #uno .coins{display:none}
+ body.tvControl #uno .unoTable{grid-column:1/-1;grid-row:2}
+ body.tvControl #uno #unoMsg,body.tvControl #unoTvHint{display:none!important}
+ body.tvControl #unoTurnTag{grid-column:2;grid-row:2;height:26px;align-self:center}
+ body.tvControl #uno .unoHandTools{grid-column:2;grid-row:3;align-self:start;width:100%;z-index:6}
+ body.tvControl #uno .unoHand{grid-column:2;grid-row:3;width:100%;padding-top:26px}
+ body.tvControl #unoSelBar{grid-column:2;grid-row:4;width:100%;margin-bottom:6px}
+ body.tvControl #uno .unoBottom{display:contents}
+ body.tvControl .unoSideL{grid-column:1;grid-row:3/5;display:flex;flex-direction:column;justify-content:center;padding:0 4px 8px}
+ body.tvControl .unoSideR{grid-column:3;grid-row:3/5;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:0 4px 8px}
+ body.tvControl #unoDrawBtn{flex:none;width:100%;min-height:86px;font-size:20px;white-space:normal;line-height:1.15}
+ body.tvControl #unoCatchBtn{flex:none;width:100%;min-height:64px;font-size:19px;padding:10px 14px}
+ body.tvControl #unoBtn{flex:none;width:100%;min-height:60px;font-size:25px}
+ body.tvControl #passTurnBtn.on{flex:none;width:100%;min-height:52px}
+ body.tvControl #unoSoundBtn{flex:none;width:100%;min-height:48px}
+ /* balatrão deitado: mão espalhada, cartas maiores */
+ body.tvControl #balatro .bWrap{width:min(1120px,98vw)}
+ body.tvControl #balatro .bHand .bcard{width:80px!important;height:116px!important;margin-left:-7px}
+ body.tvControl #balatro .bHand .bcard:first-child{margin-left:0}
+ body.tvControl #balatro .bHand{min-height:132px}
+ body.tvControl #balatro .bPlayed{min-height:70px}
+ body.tvControl #balatro .bJokers{min-height:0}
+ /* damas/xadrez/naval deitados: tabuleiro pela altura, sem ficar minúsculo */
+ body.tvControl #board{width:min(56vw,calc(100dvh - 118px))}
+ body.tvControl .tray{min-height:26px}
+ body.tvControl .tray img{width:24px;height:24px}
+ body.tvControl #navalBoard,body.tvControl #navalBoard.battle{width:min(52vw,calc(100dvh - 96px));min-width:0}
+}
 /* TV é só exibição: mão, escolhas e botões de decisão ficam no celular.
    Modal de escolha (tipo, troca, Pokébola, promoção, detalhe do Balatrão)
    nunca aparece na TV, nem se algum caminho antigo tentar abrir. */
@@ -2183,15 +2236,19 @@ body.tv #navalPanel .unoMsg{font-size:26px;line-height:1.3}
     <div class="unoMsg" id="unoMsg"></div>
     <div id="unoBanner"></div>
   </div>
+  <div id="unoTvHint">📺 A mesa está na TV — aqui é só a sua mão</div>
   <div id="unoTurnTag" aria-live="polite"></div>
   <div class="unoHandTools"><span class="superCount" id="unoSuperCount" aria-live="polite"></span><button class="unoSortBtn" id="unoSortBtn" onclick="unoToggleSort()" aria-label="Reorganizar as cartas na mão por tipo">⇅ Organizar</button></div>
   <div class="unoHand" id="unoHand"></div>
   <div id="unoSelBar"><span id="unoSelTxt"></span><button id="unoSelGo" onclick="confirmUnoSelection()">JOGAR ▶</button><button id="unoSelCancel" onclick="cancelUnoSelection()">Cancelar</button></div>
   <div class="unoBottom">
-    <button id="unoCatchBtn" onclick="catchUno()" aria-label="Pegar rival que não gritou UNO">💥 PEGUEI!</button>
-    <button id="unoBtn" onclick="tapUno()">UNO!</button>
-    <button class="menuSmall" id="passTurnBtn" onclick="unoPassTurn()"><span>Passar a vez</span><span class="passArrow" aria-hidden="true">›</span></button>
-    <button class="menuSmall" id="unoSoundBtn" onclick="toggleSound()">🔊 Som</button>
+    <div class="unoSideL"><button id="unoDrawBtn" onclick="unoDrawTap()" aria-label="Comprar carta do monte">🂠 COMPRAR</button></div>
+    <div class="unoSideR">
+      <button id="unoCatchBtn" onclick="catchUno()" aria-label="Pegar rival que não gritou UNO">💥 PEGUEI!</button>
+      <button id="unoBtn" onclick="tapUno()">UNO!</button>
+      <button class="menuSmall" id="passTurnBtn" onclick="unoPassTurn()"><span>Passar a vez</span><span class="passArrow" aria-hidden="true">›</span></button>
+      <button class="menuSmall" id="unoSoundBtn" onclick="toggleSound()">🔊 Som</button>
+    </div>
   </div>
 </section>
 <section class="screen" id="naval">
@@ -2262,7 +2319,7 @@ body.tv #navalPanel .unoMsg{font-size:26px;line-height:1.3}
   <p><b>SUPER UNO (sem piedade):</b> escolha <b>SUPER</b> ao montar a mesa (no online, quem cria a sala escolhe). São <b>6 tipos</b>: os 4 de sempre mais <span class="typeIcoSlot" data-type="psychic"></span> <b>Psíquico</b> e <span class="typeIcoSlot" data-type="dragon"></span> <b>Dragão</b> — coringa e roleta escolhem entre os 6. Entram as cartas pesadas: <b>+4 do tipo, Coringa +6 e Coringa +10</b> — compra empilha com carta <b>igual ou maior</b> (+2, depois +4, depois +6, depois +10...) e só o +2 deixa jogar depois de comprar; <b>Pular Todos</b> pula a mesa inteira e você joga de novo; <b>Descarta o Tipo</b> joga fora todas as cartas daquele tipo da sua mão; <b>Roleta de Tipo</b> você escolhe o tipo e o próximo compra até sair uma carta dele (e perde a vez); <b>7 troca de mão</b> com quem você escolher e <b>0 passa a mão</b> de todo mundo pro próximo. O marcador <b>cartas / 25</b> de cada jogador vai ficando <b>vermelho e pulsando</b> conforme chega perto de 25. Quem juntar <b>25 cartas é eliminado</b> e fica atrás de quem ainda está de pé na classificação — o pódio fecha com quem esvaziar a mão (1º, 2º e 3º) ou com o <b>último de pé</b>. O 1º lugar no Super vale <b>200 moedas</b> (2º metade, 3º um terço). E a <b>cava nunca acaba</b>: acabou o monte, o descarte reembaralha — e se precisar, cartas novas entram no jogo.</p>
   <p><b>⚓ Batalha Naval:</b> esconda Gyarados, Lapras, Blastoise, Vaporeon e Squirtle no mar: <b>escolha um Pokémon na fileira de baixo</b> e toque numa casa que ele entra ali. Quer ele em pé? <b>Toque nele</b> que ele gira na hora — e pode girar e <b>arrastar</b> ele pelo mar quantas vezes quiser, no seu tempo: o próximo só aparece quando você tocar nele na fileira de baixo. Depois é só tocar numa casa do mapa rival pra jogar uma Pokébola nela: ela voa, cai com respingo e balança na água. Acertou, ela abre com luz, marca o Pokémon e você joga de novo! Errou, só marolinha. O mapinha de baixo mostra sua frota nadando. Afunde a frota inteira pra vencer.</p>
   <p><b><svg class="pokeCardIco" viewBox="0 0 44 56" aria-hidden="true"><rect x="3" y="3" width="38" height="50" rx="7" fill="#fff8e7" stroke="#0e7a6d" stroke-width="3"/><rect x="8" y="8" width="28" height="40" rx="5" fill="#dff5ee" stroke="#f5c542" stroke-width="2"/><text x="10.5" y="17" font-family="'Baloo 2',cursive" font-size="9" font-weight="800" fill="#c22606">A</text><path d="M33 10l1.2 3 3 1.2-3 1.2L33 18.4l-1.2-3-3-1.2 3-1.2z" fill="#f5a623"/><circle cx="22" cy="29" r="10" fill="#ffffff" stroke="#20242e" stroke-width="2.4"/><path d="M12 29a10 10 0 0 1 20 0z" fill="#e3350d"/><rect x="12" y="27.7" width="20" height="2.6" fill="#20242e"/><circle cx="22" cy="29" r="3.6" fill="#ffffff" stroke="#20242e" stroke-width="2"/><circle cx="20.8" cy="27.8" r="1" fill="#ffffff"/></svg>Balatrão:</b> jogue mãos de pôquer pra bater a meta de cada insígnia — pontos = <b>Fichas × Mult</b>. Vença o oponente pra liberar o próximo (do Brock ao Red). Entre as insígnias, compre na loja <b>coringa-Pokémon</b> (são 150!), Tarôs, Planetas e pacotes. Naipes viraram tipos: ♥ Fogo, ♦ Elétrico, ♣ Grama, ♠ Água. <b>Duelo justo:</b> mesmas condições pros dois, coringas sorteados separados. <b>👹 Chefão Compartilhado (cooperativo):</b> vocês dois juntos contra a <b>meta gigante</b> — em cada insígnia, os pontos dos dois <b>somam</b> pra bater <b>1,8× a meta normal</b> em 3 antes, com coringas e loja separados pra cada um. Se a soma não bater, a dupla perde 1 dos <b>3 corações</b> e tenta a mesma insígnia de novo; sem corações, o Chefão vence. Dá pra jogar no mesmo aparelho, online por código ou local pelo QR. Toque num coringa ou item pra ver o que ele faz.</p>
-  <p><b>📺 Modo TV:</b> abra o jogo no navegador da <b>TV, Fire Stick ou Chromecast</b>, toque em <b>MODO TV → ESTA É A TV</b> e o código aparece bem grande na tela, com <b>QR</b> do lado. Cada jogador aponta a câmera do celular pro QR (ou toca em <b>MODO TV → SOU O CONTROLE</b> e digita o código) e entra como <b>controle</b>: a partida fica grande na TV e cada um joga na tela do próprio celular — a <b>mesa fica na TV</b> e a <b>mão e todas as escolhas</b> (tipo do coringa/Carta Mestre, troca de mão, Pokébola, PEGUEI!) ficam <b>só no celular de cada um</b>, nunca na TV; na Batalha Naval a frota continua escondida e no Balatrão a TV mostra só o placar grande. Vale pros 5 jogos; com <b>1 celular só</b> você joga <b>contra o computador</b> (dificuldade no lobby, pelo celular ou pelo controle remoto da TV) e no Uno entram até <b>5 celulares</b>, com computadores completando a mesa até 6.</p>
+  <p><b>📺 Modo TV:</b> abra o jogo no navegador da <b>TV, Fire Stick ou Chromecast</b>, toque em <b>MODO TV → ESTA É A TV</b> e o código aparece bem grande na tela, com <b>QR</b> do lado. Cada jogador aponta a câmera do celular pro QR (ou toca em <b>MODO TV → SOU O CONTROLE</b> e digita o código) e entra como <b>controle</b>: a partida fica grande na TV e cada um joga na tela do próprio celular — nos jogos de carta a <b>mesa fica só na TV</b> (descarte, vez e quantidades de todo mundo) e no celular de cada um fica <b>só a própria mão, bem grande, com os botões de ação</b> (COMPRAR, UNO!, PEGUEI!, organizar) e <b>todas as escolhas</b> (tipo do coringa/Carta Mestre, troca de mão, Pokébola) — sem repetir a mesa no celular e sem mão de ninguém na TV — e dá pra <b>deitar o celular</b>: a mão se espalha na largura toda, com os botões nas laterais; na Batalha Naval a frota continua escondida e no Balatrão a TV mostra só o placar grande, sem repetir o placar no celular. Vale pros 5 jogos; com <b>1 celular só</b> você joga <b>contra o computador</b> (dificuldade no lobby, pelo celular ou pelo controle remoto da TV) e no Uno entram até <b>5 celulares</b>, com computadores completando a mesa até 6.</p>
   <p><b>📶 Local (mesma Wi-Fi):</b> nos 5 jogos dá pra jogar sem depender da internet — quem tem o <b>APK</b> toca em <b>LOCAL → CRIAR SALA LOCAL</b> e o celular dele vira o servidor; o amigo, na mesma Wi-Fi ou no hotspot dele, só aponta a câmera pro <b>QR</b> e entra pelo navegador, sem instalar nada. Quem cria mantém o app aberto durante a partida.</p>
   <p><b>⚡ Extreme:</b> ao capturar, seu Pokémon usa o poder do tipo dele — paralisa, queima, revive companheiro, ganha escudo, troca de lugar e muito mais. Cada tipo tem seu golpe!</p>
   <p><b>🪙 Moedas:</b> capture peças (+10), vença no Uno (+120) e na Batalha Naval (+150) para comprar as gerações 2 e 3 e os cosméticos da loja (shiny, molduras, efeitos de vitória, cenários especiais, visuais dos treinadores e Pokébolas — tudo só visual). Cada geração libera <b>todos</b> os Pokémon dela mais os <b>3 cenários</b> das cidades da região.</p>
@@ -4695,6 +4752,13 @@ function renderUno(){
  const cavaVazia=!U.superMode&&!U.deck.length;
  $('drawLbl').textContent=canAccept?'COMPRAR +'+U.pendingDraw.total:((mustDraw&&!U.pendingDraw&&!cavaVazia)?'👆 COMPRAR':'COMPRAR ('+U.deck.length+')');
  $('drawPile').classList.toggle('stackReady',(canAccept&&!U.busy)||(mustDraw&&!cavaVazia));
+ /* celular-controle: sem monte na tela, comprar é este botão de ação */
+ const drawBtn=$('unoDrawBtn');
+ if(drawBtn){
+  drawBtn.textContent=canAccept?'🂠 COMPRAR +'+U.pendingDraw.total:'🂠 COMPRAR';
+  drawBtn.className=((canAccept&&!U.busy)||(mustDraw&&!cavaVazia))?'ready':(myTurn?'myTurnDraw':'');
+  drawBtn.setAttribute('aria-label',canAccept?('Comprar '+U.pendingDraw.total+' cartas acumuladas'):'Comprar carta do monte');
+ }
  $('dirArrow').textContent=U.dir===1?'↻':'↺';
  $('dirArrow').style.transform=U.dir===1?'rotate(0deg)':'rotate(180deg)';
  const top=unoTop(), ct=UNO_TYPES[U.curType];
@@ -4714,9 +4778,16 @@ function renderUno(){
  const selCards=unoSelCards(), selIds=new Set(selCards.map(c=>c.id)), selLead=selCards[0]||null;
  /* uma fileira só no retrato: carta menor e sobreposta, valor/tipo sempre à mostra na parte exposta */
  const nHand=Math.max(1,hand.length);
- const avail=Math.min(560,(window.innerWidth||360)*0.96)-10;
- let cw=nHand<=7?68:nHand<=10?62:nHand<=14?56:50;
- if(nHand*cw+(nHand-1)*6>avail)cw=Math.max(46,Math.min(cw,Math.floor(avail*0.19)));
+ /* no celular-controle a mesa saiu da tela: a mão fica bem maior e, deitado,
+    espalhada na largura toda entre os botões das laterais */
+ const handW=tvIsControl()&&handEl.getBoundingClientRect?handEl.getBoundingClientRect().width:0;
+ const avail=(handW>60?handW:Math.min(560,(window.innerWidth||360)*0.96))-10;
+ const deitado=tvIsControl()&&(window.innerWidth||0)>(window.innerHeight||0);
+ let cw=deitado?(nHand<=5?116:nHand<=7?108:nHand<=10?96:nHand<=14?84:72)
+  :tvIsControl()?(nHand<=5?110:nHand<=7?98:nHand<=10?84:nHand<=14?72:62)
+  :(nHand<=7?68:nHand<=10?62:nHand<=14?56:50);
+ if(tvIsControl())cw=Math.min(cw,Math.floor((window.innerHeight||700)*0.36));
+ if(nHand*cw+(nHand-1)*6>avail)cw=Math.max(46,Math.min(cw,Math.floor(avail*(tvIsControl()?0.27:0.19))));
  const step=nHand>1?Math.min(cw+6,Math.floor((avail-cw)/(nHand-1))):cw;
  handEl.style.setProperty('--cw',cw+'px');
  handEl.style.setProperty('--overlap',(step-cw)+'px');
@@ -4724,7 +4795,7 @@ function renderUno(){
  const turnTag=$('unoTurnTag');
  if(turnTag){
   turnTag.className=myTurn?'on':'';
-  if(myTurn)turnTag.textContent=U.pendingDraw?(hasPlayable?'⭐ SUA VEZ — empilhe ou compre +'+U.pendingDraw.total+'!':'⭐ SUA VEZ — compre +'+U.pendingDraw.total+' no monte!'):U.drawnId?'⭐ SUA VEZ':hasPlayable?'⭐ SUA VEZ — toque numa carta brilhando!':(!U.superMode&&!U.deck.length?'⭐ SUA VEZ':'⭐ SUA VEZ — sem carta: toque em COMPRAR!');
+  if(myTurn)turnTag.textContent=U.pendingDraw?(hasPlayable?'⭐ SUA VEZ — empilhe ou compre +'+U.pendingDraw.total+'!':'⭐ SUA VEZ — compre +'+U.pendingDraw.total+' em COMPRAR!'):U.drawnId?'⭐ SUA VEZ':hasPlayable?'⭐ SUA VEZ — toque numa carta brilhando!':(!U.superMode&&!U.deck.length?'⭐ SUA VEZ':'⭐ SUA VEZ — sem carta: toque em COMPRAR!');
  }
  const sortBtn=$('unoSortBtn');
  if(sortBtn){
@@ -4778,13 +4849,18 @@ function renderUno(){
  $('unoSoundBtn').style.display=catchOn?'none':'';
  $('passTurnBtn').className='menuSmall'+((U.drawnId||(!U.superMode&&!U.deck.length&&!U.pendingDraw&&!hasPlayable))&&myTurn?' on':'');
 }
+/* celular-controle: a mesa está na TV, então carta jogada voa pra cima (rumo à TV)
+   e carta comprada vem de cima — nada de voar pra pilha escondida */
+function tvTopRect(){const w=64;return{left:((window.innerWidth||360)-w)/2,top:-w*1.42+6,width:w,height:w*1.42}}
 function rectOf(el){
  if(!el)return null;
  if(!el.getBoundingClientRect)return el;
+ if(tvIsControl()&&(el.id==='discardPile'||el.id==='drawPile'))return tvTopRect();
  const r=el.getBoundingClientRect();
  return{left:r.left,top:r.top,width:r.width,height:r.height};
 }
 function oppCardRect(idx){
+ if(tvIsControl())return tvTopRect();
  const panel=$('oppPanel'+idx);
  if(!panel)return null;
  const r=panel.getBoundingClientRect(),w=50,h=71;
@@ -4883,7 +4959,7 @@ function unoCardTap(id){
  if(!unoPlayable(card)){
   if(U.pendingDraw){
    const pv=U.pendingDraw.value;
-   toast('💥 Tem +'+U.pendingDraw.total+' acumulado! Jogue '+(U.superMode?'+'+pv+' ou maior':'outro +'+pv)+' por cima (mesa igual pode juntar vários!) — ou toque no monte pra comprar +'+U.pendingDraw.total+(pv===2?' e jogar na mesma vez.':' e perder a vez.'));
+   toast('💥 Tem +'+U.pendingDraw.total+' acumulado! Jogue '+(U.superMode?'+'+pv+' ou maior':'outro +'+pv)+' por cima (mesa igual pode juntar vários!) — ou toque em COMPRAR pra comprar +'+U.pendingDraw.total+(pv===2?' e jogar na mesma vez.':' e perder a vez.'));
   }else{
    const top=unoTop(),ct=UNO_TYPES[U.curType];
    toast('Não dá! Jogue '+ct.pt+(top.kind==='num'?', número '+top.val:'')+' ou um coringa.');
@@ -5616,7 +5692,7 @@ function finishUnoTurn(next){
   showPass('Vez do '+p.name,'Passe o aparelho pro '+p.name+'. Sem espiar as cartas dos outros!',()=>{
    U.revealed=true;
    if(U.pendingDraw&&unoHasStack(next)){
-    U.msg='💥 +'+U.pendingDraw.total+' acumulado! '+p.name+': jogue '+(U.superMode?'+'+U.pendingDraw.value+' ou maior':'outro +'+U.pendingDraw.value)+' por cima (mesa igual pode juntar vários!) ou toque no monte pra comprar +'+U.pendingDraw.total+(U.pendingDraw.value===2?' e jogar na mesma vez!':' e perder a vez!');
+    U.msg='💥 +'+U.pendingDraw.total+' acumulado! '+p.name+': jogue '+(U.superMode?'+'+U.pendingDraw.value+' ou maior':'outro +'+U.pendingDraw.value)+' por cima (mesa igual pode juntar vários!) ou toque em COMPRAR pra comprar +'+U.pendingDraw.total+(U.pendingDraw.value===2?' e jogar na mesma vez!':' e perder a vez!');
     renderUno();
    }else if(U.pendingDraw){
     unoScheduleAutoDraw();
@@ -10935,6 +11011,15 @@ function netResync(msg){
   if(BMP.players[0].finished)netSend({t:'b-fim',scores:BMP.players[0].scores});
  }
 }
+/* girar o celular-controle troca vertical ⇄ horizontal sozinho:
+   a mão do Uno é redesenhada no tamanho novo (o resto é CSS) */
+let lastDeitado=(window.innerWidth||0)>(window.innerHeight||0);
+window.addEventListener('resize',()=>{
+ const d=(window.innerWidth||0)>(window.innerHeight||0);
+ if(d===lastDeitado)return;
+ lastDeitado=d;
+ if(tvIsControl()&&U&&$('uno').classList.contains('on'))renderUno();
+});
 /* Link direto da sala (QR/link do anfitrião): ?sala=CODIGO ou
    /entrar?codigo=CODIGO (jogo servido pelo relay) cai DIRETO na tela
    de nome da sala — sem copiar código, sem passar pelo itch.

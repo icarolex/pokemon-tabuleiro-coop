@@ -21,6 +21,10 @@ no jogo, inclusive nos computadores que completam a mesa do Uno.
 > fica na TV e mão/escolhas (Carta Mestre, coringa/+4, troca,
 > Pokébola, PEGUEI!) só no celular; todo jogo começa com 1 celular
 > contra o computador. Link curto: is.gd/pokemontv.
+> Melhoria 31/12/2026 (aprovada pelo Alex): no modo TV a mesa fica
+> só na TV e no celular de cada jogador fica só a mão dele + botões
+> (sem mesa duplicada); celular deitado espalha a mão na largura
+> toda, com botões nas laterais.
 
 ## Link direto da sala (QR)
 O QR/link online é `https://pokemon-tabuleiro-coop.onrender.com/entrar?codigo=XXXXX`
