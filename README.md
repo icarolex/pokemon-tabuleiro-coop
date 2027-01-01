@@ -25,6 +25,13 @@ no jogo, inclusive nos computadores que completam a mesa do Uno.
 > só na TV e no celular de cada jogador fica só a mão dele + botões
 > (sem mesa duplicada); celular deitado espalha a mão na largura
 > toda, com botões nas laterais.
+> Balatrão na TV (aprovado em 31/12/2026): a TV vira o palco da
+> pontuação — mão jogada grande, fichas subindo, multiplicador
+> explodindo, coringas acendendo um por um, meta/chefão/placar ao
+> vivo; mão escondida continua só no celular. Auditoria do modo TV
+> nos 5 jogos corrigiu: Chefão coop quebrando ao começar, 3º celular
+> como jogador em vez de assistir, corrida do Balatrão perdida ao
+> recarregar o celular e cortes em 960×540.
 
 ## Link direto da sala (QR)
 O QR/link online é `https://pokemon-tabuleiro-coop.onrender.com/entrar?codigo=XXXXX`

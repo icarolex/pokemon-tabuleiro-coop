@@ -2013,6 +2013,150 @@ body.tv .tvBalPlayer .pts{font-size:40px}
 body.tv .tvBalPlayer .live{font-size:27px}
 body.tv .tvBalMeta{font-size:34px}
 body.tv .tvBalCell{font-size:26px}
+
+/* balatrão na TV: PALCO da pontuação — mão jogada grande, fichas × mult
+   contando, coringas acendendo um por um, meta/mãos/chefão bem grandes e
+   placar dos dois ao vivo nas laterais. A mão escondida continua no celular. */
+.tvBalHead{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.tvBalHead .tvBalTitle{text-align:left}
+.tvBalChips{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
+.tvBalChip{background:rgba(13,27,62,.88);border:2px solid var(--line);border-radius:999px;padding:7px 16px;font-weight:900;font-size:clamp(17px,2.6vh,25px);white-space:nowrap}
+.tvBalChip b{color:var(--yellow)}
+.tvBalChip.boss{border-color:#ff8a75;color:#ffd9d2}
+.tvBalCredit{font-size:16px;font-weight:900;opacity:.85;white-space:nowrap}
+.tvBalCredit b{color:var(--yellow)}
+.tvPalco{display:grid;grid-template-columns:minmax(190px,17vw) minmax(0,1fr) minmax(190px,17vw);gap:16px;align-items:stretch;margin-top:12px}
+.tvPalco .tvBalPlayer{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:16px 12px;transition:border-color .25s,box-shadow .25s,transform .25s}
+.tvPalco .tvBalPlayer.focus{border-color:var(--yellow);box-shadow:0 0 0 3px rgba(255,203,5,.5),0 0 34px rgba(255,180,0,.35);transform:scale(1.015)}
+.tvPalco .tvBalPlayer>img{width:clamp(58px,9vh,92px);height:clamp(58px,9vh,92px)}
+.tvPalco .tvBalPlayer .miniChips .bCoin{width:1.15em;height:1.15em}
+.tvPalco .tvBalPlayer .miniChips .bCoin img{width:100%;height:100%}
+.tvPalco .tvBalPlayer .nm{font-size:clamp(21px,3.4vh,36px);max-width:100%}
+.tvPalco .tvBalPlayer .pts{font-size:clamp(18px,2.8vh,27px)}
+.tvPalco .tvBalPlayer .liveScore{font-family:'Baloo 2',cursive;font-size:clamp(30px,5.2vh,50px);font-weight:800;color:#7dff9a;line-height:1.05;font-variant-numeric:tabular-nums;text-shadow:0 3px 14px rgba(0,0,0,.6)}
+.tvPalco .tvBalPlayer .liveScore small{display:block;font-family:'Nunito',sans-serif;font-size:clamp(13px,1.9vh,17px);font-weight:900;color:#fff;opacity:.85}
+.tvPalco .tvBalPlayer .live{font-size:clamp(16px,2.5vh,23px);min-height:0}
+.tvPalco .tvBalPlayer .miniChips{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+.tvPalco .tvBalPlayer .miniChips span{background:rgba(255,255,255,.13);border:1.5px solid rgba(255,255,255,.28);border-radius:999px;padding:3px 10px;font-size:clamp(13px,2vh,18px);font-weight:900;white-space:nowrap}
+.tvStage{position:relative;border-radius:28px;border:3px solid rgba(255,216,61,.55);padding:clamp(10px,1.8vh,20px) 20px clamp(12px,2vh,22px);text-align:center;overflow:hidden;background:radial-gradient(120% 130% at 50% -10%,rgba(23,160,130,.75),rgba(6,74,66,.92) 55%,rgba(3,38,44,.97));box-shadow:inset 0 0 0 2px rgba(255,255,255,.14),inset 0 -40px 70px rgba(0,0,0,.45),0 18px 44px rgba(0,0,0,.5)}
+.tvStage::before{content:'';position:absolute;inset:10px;border:2px dashed rgba(255,255,255,.22);border-radius:20px;pointer-events:none}
+.tvStage>*{position:relative}
+.tvStageWho{font-weight:900;font-size:clamp(17px,2.7vh,26px);opacity:.95;text-shadow:0 2px 8px rgba(0,0,0,.7)}
+.tvStageWho b{color:var(--yellow)}
+.tvStageHandName{font-family:'Baloo 2',cursive;font-size:clamp(34px,6vh,60px);font-weight:800;line-height:1.05;color:#fff;text-shadow:0 4px 0 rgba(0,0,0,.35),0 8px 26px rgba(0,0,0,.65)}
+.tvStageHandName small{font-size:.42em;color:#ffd83d;font-weight:800;margin-left:10px;vertical-align:middle}
+.tvStageBossFx{font-weight:900;font-size:clamp(16px,2.6vh,24px);color:#ffd9d2}
+.tvStageCards{display:flex;justify-content:center;gap:clamp(7px,1vw,14px);margin-top:clamp(6px,1.4vh,14px);min-height:clamp(104px,16.5vh,168px);align-items:flex-end}
+.tvStageCards .bcard{width:clamp(72px,11vh,114px);height:auto;aspect-ratio:62/90;border-radius:14px;cursor:default}
+.tvStageCards .bcard .corner{font-size:clamp(19px,3vh,29px);min-width:30px;border-radius:9px}
+.tvStageCards .bcard .corner small{font-size:clamp(14px,2.2vh,20px)}
+.tvStageCards .bcard .corner.br{font-size:clamp(15px,2.4vh,22px);bottom:26px}
+.tvStageCards .bcard .bArt{bottom:24px;border-radius:10px}
+.tvStageCards .bcard .bPokeNm{font-size:clamp(10px,1.6vh,14px);bottom:4px}
+.tvStageCards .bcard .enhTag{font-size:clamp(9px,1.4vh,12px);bottom:25px}
+.tvStageCards .bcard .popTxt{font-size:clamp(17px,2.8vh,26px);top:-14px;z-index:9}
+.tvStageCards .bcard.dim{opacity:.5;transform:scale(.93);filter:saturate(.55)}
+.tvStageCards .bcard.scored{transform:translateY(-12px) scale(1.05)}
+.tvStageJokers{display:flex;justify-content:center;gap:clamp(6px,.8vw,12px);margin-top:clamp(8px,1.6vh,16px);min-height:clamp(64px,9.6vh,98px);align-items:flex-end}
+.tvJokerWrap{position:relative;flex:none}
+.tvJokerWrap .jcard{width:clamp(46px,6.9vh,70px);height:auto;aspect-ratio:58/80;border-radius:12px;cursor:default;display:block}
+.tvJokerWrap .jcard .jnm{font-size:clamp(8.5px,1.35vh,12px);padding:4px 3px}
+.tvJokerWrap .jcard .jstate{font-size:clamp(10px,1.6vh,14px)}
+.tvJokerWrap .jcard .jtag{font-size:clamp(8px,1.3vh,11px)}
+.tvJokerWrap .popTxt{position:absolute;left:50%;top:-12px;transform:translate(-50%,0);font-family:'Baloo 2',cursive;font-weight:800;font-size:clamp(15px,2.5vh,23px);color:#ffd83d;text-shadow:0 2px 0 rgba(0,0,0,.6),0 0 12px rgba(255,180,0,.9);white-space:nowrap;pointer-events:none;animation:popUp .85s ease forwards;z-index:9}
+.tvJokerWrap .jcard.trigger{box-shadow:0 0 0 3px #ffd83d,0 0 30px rgba(255,190,0,.95),0 12px 24px rgba(0,0,0,.55)}
+.tvStageNoJoker{font-weight:900;font-size:clamp(15px,2.4vh,21px);opacity:.75;align-self:center}
+.tvStageTally{margin-top:clamp(8px,1.6vh,16px);min-height:0;gap:clamp(7px,1vw,14px)}
+.tvStageTally .bChipsBox,.tvStageTally .bMultBox{font-size:clamp(30px,5.4vh,52px);min-width:clamp(92px,15vh,150px);padding:2px 18px;border-radius:16px;font-variant-numeric:tabular-nums}
+.tvStageTally .bX{font-family:'Baloo 2',cursive;font-size:clamp(26px,4.6vh,44px);font-weight:800}
+.tvStageTally .bTotalBox{display:none;font-size:clamp(30px,5.4vh,52px);min-width:clamp(110px,17vh,170px);padding:2px 18px;border-radius:16px;font-variant-numeric:tabular-nums}
+.tvStageTally .bTotalBox.show{display:block;animation:totalPop .55s cubic-bezier(.34,1.56,.64,1)}
+.tvStageTally .bTotalLbl{font-family:'Baloo 2',cursive;font-size:clamp(15px,2.4vh,22px);font-weight:800;opacity:.9}
+.tvStageStep{min-height:clamp(26px,4vh,38px);margin-top:6px;font-family:'Baloo 2',cursive;font-weight:800;font-size:clamp(19px,3.2vh,30px);color:#ffe9a3;text-shadow:0 2px 10px rgba(0,0,0,.75)}
+.tvStageBarWrap{max-width:920px;margin:2px auto 0}
+.tvStageBarLbl{font-weight:900;font-size:clamp(17px,2.8vh,26px);font-variant-numeric:tabular-nums;text-shadow:0 2px 8px rgba(0,0,0,.7)}
+.tvStageBarLbl b{color:#7dff9a}
+.tvStageBar{height:clamp(20px,3.4vh,32px);margin-top:5px;border-width:3px}
+.tvStageBanner{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%) scale(.6) rotate(-4deg);font-family:'Baloo 2',cursive;font-size:clamp(38px,7.5vh,76px);font-weight:800;color:#ffd83d;text-shadow:0 4px 0 rgba(120,60,0,.85),0 10px 34px rgba(0,0,0,.8);white-space:nowrap;opacity:0;pointer-events:none;z-index:20;transition:opacity .2s,transform .4s cubic-bezier(.34,1.56,.64,1)}
+.tvStageBanner.show{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-3deg)}
+.tvStage.metaHit{border-color:#ffd83d;box-shadow:inset 0 0 0 2px rgba(255,216,61,.5),inset 0 -40px 70px rgba(0,0,0,.45),0 0 54px rgba(255,190,0,.65)}
+.tvStageHint{margin-top:8px;font-weight:900;font-size:clamp(15px,2.4vh,22px);opacity:.92}
+.tvStageIdleMeta{font-family:'Baloo 2',cursive;font-size:clamp(30px,5.4vh,54px);font-weight:800;color:#7dff9a;text-shadow:0 4px 18px rgba(0,0,0,.65)}
+.tvPalcoWrap .tvBalGrid{grid-template-columns:repeat(9,1fr);max-width:none;margin-top:12px;gap:8px}
+.tvPalcoWrap .tvBalCell{font-size:clamp(15px,2.3vh,21px);padding:8px 3px}
+.tvPalcoWrap .tvBalCell .h{font-size:clamp(11px,1.7vh,15px)}
+.tvPalcoWrap .tvBalCell.cur{border-color:var(--yellow);box-shadow:0 0 0 2px rgba(255,203,5,.45)}
+@media(prefers-reduced-motion:reduce){.tvStageBanner,.tvStageTally .bTotalBox,.tvPalco .tvBalPlayer{transition:none}.tvJokerWrap .popTxt{animation:none}}
+/* TV pequena (960x540): palco inteiro na tela, sem rolagem nem corte */
+@media(max-height:620px){
+ body.tv .tvBalHead .tvBalTitle{font-size:27px}
+ body.tv #balatro{padding-top:6px}
+ body.tv #balatro .bTop{display:none} /* titulo ja esta no cabecalho do palco */
+ .tvBalChip{font-size:13.5px;padding:3px 9px}
+ .tvPalco{margin-top:7px;gap:10px}
+ .tvStage{padding:8px 14px 10px;border-radius:20px}
+ .tvStageWho{font-size:13.5px}
+ .tvStageHandName{font-size:26px}
+ .tvStageBossFx{font-size:14px}
+ .tvStageCards{margin-top:5px;min-height:0}
+ .tvStageCards .bcard{width:50px}
+ .tvStageCards .bcard .corner{font-size:16px;min-width:22px}
+ .tvStageCards .bcard .corner small{font-size:12px}
+ .tvStageCards .bcard .bArt{bottom:19px}
+ .tvStageCards .bcard .bPokeNm{font-size:9px}
+ .tvStageJokers{margin-top:5px;min-height:46px}
+ .tvJokerWrap .jcard{width:36px}
+ .tvJokerWrap .jcard .jnm{font-size:7.5px;padding:2px}
+ .tvStageNoJoker{font-size:14px}
+ .tvStageTally{margin-top:6px}
+ .tvStageTally .bChipsBox,.tvStageTally .bMultBox,.tvStageTally .bTotalBox{font-size:24px;min-width:66px;padding:1px 10px}
+ .tvStageTally .bX{font-size:23px}
+ .tvStageStep{font-size:16px;min-height:21px;margin-top:2px}
+ .tvStageBarLbl{font-size:14px}
+ .tvStageBar{height:17px;margin-top:3px}
+ .tvStageHint{font-size:14px;margin-top:5px}
+ .tvStageIdleMeta{font-size:30px}
+ .tvPalco .tvBalPlayer{padding:10px 8px}
+ .tvPalco .tvBalPlayer>img{width:48px;height:48px}
+ .tvPalco .tvBalPlayer .nm{font-size:23px}
+ .tvPalco .tvBalPlayer .liveScore{font-size:30px}
+ .tvPalco .tvBalPlayer .pts{font-size:16px}
+ .tvPalco .tvBalPlayer .live{font-size:15px}
+ .tvPalco .tvBalPlayer .miniChips span{font-size:12px;padding:2px 8px}
+ .tvPalcoWrap .tvBalGrid{margin-top:7px}
+ .tvPalcoWrap .tvBalCell{font-size:14px;padding:4px 2px}
+ .tvPalcoWrap .tvBalCell .h{font-size:10.5px}
+ .tvPalcoWrap .tvBalCredit{font-size:11.5px;margin-top:2px}
+ .tvBalGrid{margin-top:4px}
+ .tvBalCell{padding:2px 1px}
+
+ /* lobby da TV em 960x540: codigo, QR, jogos, celulares e COMECAR sem rolar */
+ body.tv .tvWrap{padding:4px 0 8px;gap:16px;grid-template-columns:minmax(290px,5fr) minmax(0,7fr)}
+ body.tv #tvLobbyRight{min-width:0}
+ body.tv .tvGameBtn,body.tv .tvOptBtn{min-width:0;overflow:hidden;text-overflow:ellipsis}
+ body.tv .tvTitle{font-size:34px}
+ body.tv .tvSub{font-size:15px;margin:3px 0 8px}
+ body.tv .tvCodeBox{padding:9px 10px;margin-bottom:8px}
+ body.tv .tvCodeLbl{font-size:14.5px}
+ body.tv .tvCode{font-size:52px;letter-spacing:9px}
+ body.tv #tvQr{padding:6px;margin:5px auto}
+ body.tv #tvQr img,body.tv #tvQr canvas{width:148px;height:148px}
+ body.tv .tvStatus{font-size:15px;min-height:20px;margin:5px 0}
+ body.tv .tvSecT{font-size:18px;margin:7px 0 4px}
+ body.tv .tvGames{gap:6px;grid-template-columns:repeat(5,1fr)}
+ body.tv .tvGameBtn{font-size:13px;padding:9px 1px;border-radius:13px;letter-spacing:0}
+ body.tv .tvOpts{gap:7px}
+ body.tv .tvOptBtn{font-size:13.5px;padding:7px 3px;border-radius:12px}
+ body.tv .tvPlayer{font-size:16px;padding:5px 10px}
+ body.tv .tvPlayer img{width:34px;height:34px}
+ body.tv .tvPlayer .tag{font-size:12px}
+ body.tv .tvEmpty{font-size:15px;padding:8px}
+ body.tv #tvStartBtn{font-size:21px;padding:9px;margin-top:8px}
+ body.tv .tvRowBtns{margin-top:8px}
+ body.tv .menuSmall{font-size:16px;min-height:40px}
+ body.tv .tvCredit{font-size:14px;margin-top:7px}
+}
+
 body.tv .tray img{margin-left:0}
 body.tv .tray .who{font-size:21px}
 body.tv .fleetStatus .fleetChip img{width:58px;height:46px}
@@ -2319,7 +2463,7 @@ body.tv #navalPanel .unoMsg{font-size:26px;line-height:1.3}
   <p><b>SUPER UNO (sem piedade):</b> escolha <b>SUPER</b> ao montar a mesa (no online, quem cria a sala escolhe). São <b>6 tipos</b>: os 4 de sempre mais <span class="typeIcoSlot" data-type="psychic"></span> <b>Psíquico</b> e <span class="typeIcoSlot" data-type="dragon"></span> <b>Dragão</b> — coringa e roleta escolhem entre os 6. Entram as cartas pesadas: <b>+4 do tipo, Coringa +6 e Coringa +10</b> — compra empilha com carta <b>igual ou maior</b> (+2, depois +4, depois +6, depois +10...) e só o +2 deixa jogar depois de comprar; <b>Pular Todos</b> pula a mesa inteira e você joga de novo; <b>Descarta o Tipo</b> joga fora todas as cartas daquele tipo da sua mão; <b>Roleta de Tipo</b> você escolhe o tipo e o próximo compra até sair uma carta dele (e perde a vez); <b>7 troca de mão</b> com quem você escolher e <b>0 passa a mão</b> de todo mundo pro próximo. O marcador <b>cartas / 25</b> de cada jogador vai ficando <b>vermelho e pulsando</b> conforme chega perto de 25. Quem juntar <b>25 cartas é eliminado</b> e fica atrás de quem ainda está de pé na classificação — o pódio fecha com quem esvaziar a mão (1º, 2º e 3º) ou com o <b>último de pé</b>. O 1º lugar no Super vale <b>200 moedas</b> (2º metade, 3º um terço). E a <b>cava nunca acaba</b>: acabou o monte, o descarte reembaralha — e se precisar, cartas novas entram no jogo.</p>
   <p><b>⚓ Batalha Naval:</b> esconda Gyarados, Lapras, Blastoise, Vaporeon e Squirtle no mar: <b>escolha um Pokémon na fileira de baixo</b> e toque numa casa que ele entra ali. Quer ele em pé? <b>Toque nele</b> que ele gira na hora — e pode girar e <b>arrastar</b> ele pelo mar quantas vezes quiser, no seu tempo: o próximo só aparece quando você tocar nele na fileira de baixo. Depois é só tocar numa casa do mapa rival pra jogar uma Pokébola nela: ela voa, cai com respingo e balança na água. Acertou, ela abre com luz, marca o Pokémon e você joga de novo! Errou, só marolinha. O mapinha de baixo mostra sua frota nadando. Afunde a frota inteira pra vencer.</p>
   <p><b><svg class="pokeCardIco" viewBox="0 0 44 56" aria-hidden="true"><rect x="3" y="3" width="38" height="50" rx="7" fill="#fff8e7" stroke="#0e7a6d" stroke-width="3"/><rect x="8" y="8" width="28" height="40" rx="5" fill="#dff5ee" stroke="#f5c542" stroke-width="2"/><text x="10.5" y="17" font-family="'Baloo 2',cursive" font-size="9" font-weight="800" fill="#c22606">A</text><path d="M33 10l1.2 3 3 1.2-3 1.2L33 18.4l-1.2-3-3-1.2 3-1.2z" fill="#f5a623"/><circle cx="22" cy="29" r="10" fill="#ffffff" stroke="#20242e" stroke-width="2.4"/><path d="M12 29a10 10 0 0 1 20 0z" fill="#e3350d"/><rect x="12" y="27.7" width="20" height="2.6" fill="#20242e"/><circle cx="22" cy="29" r="3.6" fill="#ffffff" stroke="#20242e" stroke-width="2"/><circle cx="20.8" cy="27.8" r="1" fill="#ffffff"/></svg>Balatrão:</b> jogue mãos de pôquer pra bater a meta de cada insígnia — pontos = <b>Fichas × Mult</b>. Vença o oponente pra liberar o próximo (do Brock ao Red). Entre as insígnias, compre na loja <b>coringa-Pokémon</b> (são 150!), Tarôs, Planetas e pacotes. Naipes viraram tipos: ♥ Fogo, ♦ Elétrico, ♣ Grama, ♠ Água. <b>Duelo justo:</b> mesmas condições pros dois, coringas sorteados separados. <b>👹 Chefão Compartilhado (cooperativo):</b> vocês dois juntos contra a <b>meta gigante</b> — em cada insígnia, os pontos dos dois <b>somam</b> pra bater <b>1,8× a meta normal</b> em 3 antes, com coringas e loja separados pra cada um. Se a soma não bater, a dupla perde 1 dos <b>3 corações</b> e tenta a mesma insígnia de novo; sem corações, o Chefão vence. Dá pra jogar no mesmo aparelho, online por código ou local pelo QR. Toque num coringa ou item pra ver o que ele faz.</p>
-  <p><b>📺 Modo TV:</b> abra o jogo no navegador da <b>TV, Fire Stick ou Chromecast</b>, toque em <b>MODO TV → ESTA É A TV</b> e o código aparece bem grande na tela, com <b>QR</b> do lado. Cada jogador aponta a câmera do celular pro QR (ou toca em <b>MODO TV → SOU O CONTROLE</b> e digita o código) e entra como <b>controle</b>: a partida fica grande na TV e cada um joga na tela do próprio celular — nos jogos de carta a <b>mesa fica só na TV</b> (descarte, vez e quantidades de todo mundo) e no celular de cada um fica <b>só a própria mão, bem grande, com os botões de ação</b> (COMPRAR, UNO!, PEGUEI!, organizar) e <b>todas as escolhas</b> (tipo do coringa/Carta Mestre, troca de mão, Pokébola) — sem repetir a mesa no celular e sem mão de ninguém na TV — e dá pra <b>deitar o celular</b>: a mão se espalha na largura toda, com os botões nas laterais; na Batalha Naval a frota continua escondida e no Balatrão a TV mostra só o placar grande, sem repetir o placar no celular. Vale pros 5 jogos; com <b>1 celular só</b> você joga <b>contra o computador</b> (dificuldade no lobby, pelo celular ou pelo controle remoto da TV) e no Uno entram até <b>5 celulares</b>, com computadores completando a mesa até 6.</p>
+  <p><b>📺 Modo TV:</b> abra o jogo no navegador da <b>TV, Fire Stick ou Chromecast</b>, toque em <b>MODO TV → ESTA É A TV</b> e o código aparece bem grande na tela, com <b>QR</b> do lado. Cada jogador aponta a câmera do celular pro QR (ou toca em <b>MODO TV → SOU O CONTROLE</b> e digita o código) e entra como <b>controle</b>: a partida fica grande na TV e cada um joga na tela do próprio celular — nos jogos de carta a <b>mesa fica só na TV</b> (descarte, vez e quantidades de todo mundo) e no celular de cada um fica <b>só a própria mão, bem grande, com os botões de ação</b> (COMPRAR, UNO!, PEGUEI!, organizar) e <b>todas as escolhas</b> (tipo do coringa/Carta Mestre, troca de mão, Pokébola) — sem repetir a mesa no celular e sem mão de ninguém na TV — e dá pra <b>deitar o celular</b>: a mão se espalha na largura toda, com os botões nas laterais; na Batalha Naval a frota continua escondida e no Balatrão a TV vira o <b>palco da pontuação</b>: quando alguém joga uma mão no celular, ela aparece grande na TV com as fichas subindo, o multiplicador explodindo e os coringas acendendo um por um, com meta, mãos restantes, chefão da rodada e o placar dos dois ao vivo — as cartas da mão de cada um continuam escondidas no celular, só o que foi jogado aparece na TV. Vale pros 5 jogos; com <b>1 celular só</b> você joga <b>contra o computador</b> (dificuldade no lobby, pelo celular ou pelo controle remoto da TV) e no Uno entram até <b>5 celulares</b>, com computadores completando a mesa até 6.</p>
   <p><b>📶 Local (mesma Wi-Fi):</b> nos 5 jogos dá pra jogar sem depender da internet — quem tem o <b>APK</b> toca em <b>LOCAL → CRIAR SALA LOCAL</b> e o celular dele vira o servidor; o amigo, na mesma Wi-Fi ou no hotspot dele, só aponta a câmera pro <b>QR</b> e entra pelo navegador, sem instalar nada. Quem cria mantém o app aberto durante a partida.</p>
   <p><b>⚡ Extreme:</b> ao capturar, seu Pokémon usa o poder do tipo dele — paralisa, queima, revive companheiro, ganha escudo, troca de lugar e muito mais. Cada tipo tem seu golpe!</p>
   <p><b>🪙 Moedas:</b> capture peças (+10), vença no Uno (+120) e na Batalha Naval (+150) para comprar as gerações 2 e 3 e os cosméticos da loja (shiny, molduras, efeitos de vitória, cenários especiais, visuais dos treinadores e Pokébolas — tudo só visual). Cada geração libera <b>todos</b> os Pokémon dela mais os <b>3 cenários</b> das cidades da região.</p>
@@ -7668,6 +7812,7 @@ async function bPlayHand(){
  B.playedCards=played.slice();B.selected=new Set();
  const res=bComputeScore(played);
  renderBalatro();sfx('card');
+ tvBalSendHand(played,res,ev); /* no modo TV, a mão jogada vai pro palco */
  /* anima os passos da soma: cada carta/coringa faz fichas e mult
     contarem até o valor novo, e no fim o total conta de 0 até +X */
  let stepIdx=0,prevChips=0,prevMult=0;
@@ -8175,7 +8320,11 @@ function bApplyCons(c,sel){
    sem coracoes, o Chefao vence a dupla. Chefões de fator extremo
    (Muralha 4x, Agulha 1 mao, Vaso 6x) ficam fora do pool coop,
    senao a meta gigante ficaria impossivel. */
-function bCoopBossPool(final){return B_BOSSES.filter(x=>!!x.final===!!final&&(!x.factor||x.factor===2))}
+function bCoopBossPool(final){
+ /* chefões finais têm fator 1.5 (o Vaso Violeta, 3.5, fica fora da meta
+    gigante); sem isso o pool final era vazio e o coop quebrava ao começar */
+ return B_BOSSES.filter(x=>final?(x.final&&(!x.factor||x.factor<3)):(!x.final&&(!x.factor||x.factor===2)));
+}
 function bStartMultiplayer(mode){
  const coop=mode==='coop';
  const bosses=coop
@@ -8687,7 +8836,7 @@ function bCashoutHTML(){
 function renderBalatro(){
  const body=$('bBody');if(!body)return;
  if(tvIsTV()){
-  /* na TV, Balatrão é só o placar grande: mão, loja e escolhas ficam no celular */
+  /* na TV, Balatrão é o palco da pontuação: mão, loja e escolhas ficam no celular */
   if(TV.bal){tvRenderBalatro();return}
   $('bAnte').innerHTML=POKE_CARD_ICO+'Balatrão na TV';$('bMoney').style.display='none';
   body.innerHTML='<div class="tvBal"><div class="tvBalTitle">🎴 Balatrão</div><div class="tvBalMeta">Aguardando os celulares…</div></div>';
@@ -8816,6 +8965,7 @@ function renderBalatro(){
  else if(B.phase==='win'){html+=bEndHTML(true)}
  body.innerHTML=html;
  tvBalSendLive();
+ tvBalSaveRun();
  const phaseKey=B.phase+(BMP&&BMP.over?'-mpend':'');
  if(bLastPhase!==phaseKey){bLastPhase=phaseKey;body.classList.remove('bPhaseIn');void body.offsetWidth;body.classList.add('bPhaseIn')}
  if(B._drew){B._drew=false;sfx('deal')}
@@ -9409,11 +9559,11 @@ function tvApplyNavalState(st){
  NET.navalReadyPartner=N.players[1-gameSide()].ships.every(s=>s.placed);
  show('naval');renderNaval();
 }
-/* ---------- balatrão na TV: placar grande ---------- */
+/* ---------- balatrão na TV: palco da pontuação ---------- */
 function tvBalInit(c){
  const bosses=(c.bosses||[]).map(id=>B_BOSSES.find(b=>b.id===id)).filter(Boolean);
  TV.bal={mode:c.bMode,solo:!!c.solo,deckId:c.deckId,bosses:bosses,hearts:3,over:false,coopWon:false,
-  players:[0,1].map(i=>({nome:tvName(i),avatar:(c.avatars||[])[i]||null,scores:[],finished:false,live:null}))};
+  players:[0,1].map(i=>({nome:tvName(i),avatar:(c.avatars||[])[i]||null,scores:[],finished:false,live:null})),cpuNote:null,stage:{queue:[],playing:false,last:null,focus:0,seq:0}};
  BMP={players:TV.bal.players,turn:0,anteLimit:3,bosses:bosses,over:false,online:true,mode:c.bMode,
   hearts:3,coopAttempts:{},coopEvaluated:{},coopLast:null,coopWon:false,deckId:c.deckId};
  B=null;
@@ -9443,17 +9593,29 @@ function tvBalScore(msg){
   if(!cpu.scores.some(x=>x.ante===msg.ante&&x.blind===msg.blind)){
    const score=tvBalCpuScore(msg.ante,msg.blind);
    cpu.scores.push({ante:msg.ante,blind:msg.blind,score:score,passed:true,attempt:0,bones:false,side:1});
+   TV.bal.cpuNote='🖥️ O computador fez '+bFmt(score)+' no Ante '+msg.ante+' · '+(msg.blind===2?'Chefão':msg.blind===1?'Insígnia Grande':'Insígnia Pequena')+'!';
    netSend({t:'b-score',para:TV.papeis[0],ante:msg.ante,blind:msg.blind,score:score,passed:true,attempt:0,bones:false,side:1});
    if(msg.ante>=3&&msg.blind>=2){cpu.finished=true;netSend({t:'b-fim',para:TV.papeis[0],scores:cpu.scores,side:1})}
   }
  }
  renderBalatro();
 }
+/* o palco monta HTML com dados de outro aparelho: só aceita valores
+   conhecidos (aprimoramento/edição/selo/tipo/id), o resto é descartado */
+function tvBalSanJoker(j){
+ if(!j||typeof j!=='object'||!B_JOKER_MAP[j.id])return null;
+ const clean=v=>String(v||'').replace(/[<>"'&]/g,'').slice(0,40);
+ return{id:j.id,ed:B_EDITION_PT[j.ed]?j.ed:null,debuffed:!!j.debuffed,flipped:!!j.flipped,
+  stateTxt:clean(j.stateTxt),tags:clean(j.tags)};
+}
+function tvBalSanJokers(list){
+ return (Array.isArray(list)?list:[]).map(tvBalSanJoker).filter(Boolean).slice(0,10);
+}
 function tvBalLive(msg){
  if(!TV.bal)return;
  const side=msg.side!=null?msg.side:tvSideFromMsg(msg);
  if(side==null||side>1)return;
- TV.bal.players[side].live={ante:msg.ante,blind:msg.blind,score:msg.score||0,phase:msg.phase||'',hands:msg.hands};
+ TV.bal.players[side].live={ante:msg.ante,blind:msg.blind,score:msg.score||0,phase:msg.phase||'',hands:msg.hands,discards:msg.discards,target:msg.target||0,money:msg.money,jokers:tvBalSanJokers(msg.jokers),bossPt:msg.bossPt||null,bossFx:msg.bossFx||null};
  if(msg.hearts!=null){TV.bal.hearts=msg.hearts;if(BMP)BMP.hearts=msg.hearts}
  if(msg.coopAttempts&&BMP)BMP.coopAttempts=msg.coopAttempts;
  if(msg.over){TV.bal.over=true;TV.bal.coopWon=!!msg.coopWon;if(BMP){BMP.over=true;BMP.coopWon=!!msg.coopWon}}
@@ -9468,70 +9630,381 @@ function tvBalFim(msg){
  if(TV.bal.players.every(pl=>pl.finished)){TV.bal.over=true;if(BMP)BMP.over=true;sfx('win')}
  renderBalatro();
 }
+function tvBalJokersSer(){
+ return B.jokers.map(j=>({id:j.id,ed:j.ed||null,debuffed:!!j.debuffed,flipped:!!j.flipped,
+  stateTxt:String(bJokerStateTxt(j)||'').replace(/<[^>]*>/g,''),
+  tags:[j.eternal?'♾️':'',j.perishable>0?'⏳'+j.perishable:'',j.rental?'3 moedas':'',j.ed?B_EDITION_PT[j.ed].slice(0,4):''].filter(Boolean).join(' ')}));
+}
+/* mão jogada -> palco da TV: só as cartas JOGADAS e os coringas vão pra TV.
+   Cartas seguradas na mão (Aço, Barão, Lua...) nunca são identificadas:
+   o passo vai só com o texto, sem dizer qual carta é. */
+function tvBalSendHand(played,res,ev){
+ if(!tvIsControl()||TV.game!=='balatro'||!B)return;
+ const steps=res.steps.map(st=>({type:st.type,label:st.label,chips:st.chips,mult:st.mult,
+  cardIdx:(st.type==='card'||st.type==='joker')&&st.uid?played.findIndex(c=>c.uid===st.uid):-1,
+  jokerIdx:st.juid?B.jokers.findIndex(j=>j.uid===st.juid):-1}));
+ netSend({t:'tv-b-mao',side:gameSide(),ante:B.ante,blind:B.blindIdx,
+  handKey:ev.key,handName:B_HANDS[ev.key].pt,level:B.levels[ev.key],
+  cards:played.map(c=>({rank:c.rank,suit:c.suit,enh:c.enh||null,ed:c.ed||null,seal:c.seal||null,
+   permChips:c.permChips||0,scoring:res.ev.scoring.includes(c),debuffed:bCardDebuffed(c)})),
+  jokers:tvBalJokersSer(),steps:steps,total:res.total,chips:res.chips,mult:res.mult,
+  scoreFrom:B.roundScore||0,scoreTo:(B.roundScore||0)+res.total,target:B.target||0,
+  handsLeft:B.handsLeft,discardsLeft:B.discardsLeft,
+  bossPt:B.blindIdx===2&&B.boss?B.boss.pt:null,bossFx:B.blindIdx===2&&B.boss?B.boss.fx:null,
+  partnerScore:bIsCoop()?bCoopPartnerKnown(B.ante,B.blindIdx):null});
+}
 function tvBalSendLive(){
  if(!tvIsControl()||TV.game!=='balatro'||!BMP||!BMP.online||!B)return;
  const payload={t:'tv-b-live',side:gameSide(),ante:B.ante,blind:B.blindIdx,score:B.roundScore||0,
-  phase:B.phase,hands:B.handsLeft,hearts:BMP.hearts,coopAttempts:BMP.coopAttempts,
+  phase:B.phase,hands:B.phase==='play'?B.handsLeft:bMaxHands(),
+  discards:B.phase==='play'?B.discardsLeft:bMaxDiscards(),
+  target:(B.phase==='play'||B.phase==='cashout')&&B.target?B.target:bBlindTarget(B.blindIdx),
+  money:B.money,jokers:tvBalJokersSer(),
+  bossPt:B.blindIdx===2&&B.boss?B.boss.pt:null,bossFx:B.blindIdx===2&&B.boss?B.boss.fx:null,
+  hearts:BMP.hearts,coopAttempts:BMP.coopAttempts,
   over:!!BMP.over,coopWon:!!BMP.coopWon};
  const key=JSON.stringify(payload);
  if(key===TV.lastBalLive)return;
  TV.lastBalLive=key;
  netSend(payload);
 }
-function tvRenderBalatro(){
- const body=$('bBody');if(!body||!TV.bal)return;
- $('bAnte').innerHTML=POKE_CARD_ICO+'Balatrão na TV';
- $('bMoney').style.display='none';
- const bal=TV.bal,coop=bal.mode==='coop';
- const st=bMpStandings();
- const lives=bal.players.map(pl=>pl.live);
- const curAnte=Math.max(1,Math.min(3,Math.max(lives[0]?lives[0].ante:1,lives[1]?lives[1].ante:1)));
- const curBlind=Math.max(lives[0]&&lives[0].ante===curAnte?lives[0].blind:0,lives[1]&&lives[1].ante===curAnte?lives[1].blind:0);
- const boss=bal.bosses[curAnte-1];
+/* ---------- palco do Balatrão na TV ----------
+   A TV mostra a mão JOGADA bem grande, com a soma animada passo a passo
+   (fichas subindo, mult explodindo, coringas acendendo um por um),
+   meta/mãos restantes/chefão grandes e o placar dos dois ao vivo.
+   A mão escondida de cada um nunca sai do celular. */
+function tvBalTargetFallback(ante,blind){
+ let base=bAnteBase(Math.max(1,Math.min(3,ante)));
+ if(TV.bal&&TV.bal.deckId==='plasma')base*=2;
+ const boss=TV.bal?TV.bal.bosses[ante-1]:null;
+ let f=blind===0?1:blind===1?1.4:1.8;
+ if(blind===2&&boss&&boss.factor)f=boss.factor;
+ return Math.floor(base*f/10)*10;
+}
+function tvBalCtx(){
+ const bal=TV.bal,coop=bal.mode==='coop',st=bMpStandings(),stage=bal.stage;
+ const lives=bal.players.map(pl=>pl.live),last=stage.last;
+ const anteOf=i=>Math.max(lives[i]?lives[i].ante:1,last&&last.side===i?last.ante:1);
+ const curAnte=Math.max(1,Math.min(3,Math.max(anteOf(0),anteOf(1))));
+ const blindOf=i=>Math.max(lives[i]&&lives[i].ante===curAnte?lives[i].blind:0,last&&last.side===i&&last.ante===curAnte?last.blind:0);
+ const curBlind=Math.max(blindOf(0),blindOf(1));
+ const boss=bal.bosses[curAnte-1]||null;
  const blindName=curBlind===2?(boss?boss.pt:'Chefão'):curBlind===1?'Insígnia Grande':'Insígnia Pequena';
  const meta=coop?bCoopMeta(curAnte,curBlind):null;
  const contrib=bal.players.map((pl,i)=>{
   const rec=pl.scores.filter(x=>x.ante===curAnte&&x.blind===curBlind).sort((a,b)=>(b.attempt||0)-(a.attempt||0))[0];
   if(rec)return rec.score;
-  return pl.live&&pl.live.ante===curAnte&&pl.live.blind===curBlind?pl.live.score:null;
+  if(last&&last.side===i&&last.ante===curAnte&&last.blind===curBlind)return last.scoreTo;
+  return lives[i]&&lives[i].ante===curAnte&&lives[i].blind===curBlind?lives[i].score:null;
  });
  const sum=contrib.reduce((a,v)=>a+(v||0),0);
- const pct=meta?Math.min(100,sum/meta*100):0;
- const cols=bal.players.map((pl,i)=>{
-  const live=pl.live;
-  const liveTxt=pl.finished?'🏁 terminou os 3 antes'
-   :live?(live.phase==='shop'?'🛒 na loja':live.phase==='blinds'?'🎴 escolhendo a insígnia'
-     :'Ante '+live.ante+' · '+(live.blind===2?'Chefão':live.blind===1?'Insígnia Grande':'Insígnia Pequena')+' · <b>'+bFmt(live.score)+'</b> pts')
-    :(bal.solo&&i===1?'🖥️ jogando…':'⏳ aguardando…');
-  return `<div class="tvBalPlayer${!pl.finished?' turn':''}">
-   ${pl.avatar&&isAvatarId(pl.avatar)?`<img src="${pokeImg(pl.avatar)}" alt="">`:'<div style="font-size:64px">'+(bal.solo&&i===1?'🖥️':'📱')+'</div>'}
-   <div class="nm">${escHTML(pl.nome)}</div>
-   <div class="pts">${coop?bFmt(st.tot[i])+' pts somados':st.pts[i]+' insígnias · '+bFmt(st.tot[i])+' pts'}</div>
-   <div class="live">${liveTxt}</div></div>`;
- }).join('<div class="tvBalVs">×</div>');
- let cells='';
+ let focus=stage.focus||0;
+ if(!stage.playing&&!last){
+  const playing=lives.findIndex(l=>l&&l.phase==='play');
+  if(playing>=0)focus=playing;
+ }
+ const fl=lives[focus];
+ const focusTarget=coop?meta:((fl&&fl.target)||(last&&last.side===focus?last.target:0)||tvBalTargetFallback(curAnte,curBlind));
+ const focusScore=coop?sum:(contrib[focus]!=null?contrib[focus]:0);
+ const hands=fl&&fl.hands!=null?fl.hands:(last&&last.side===focus?last.handsLeft:null);
+ const discards=fl&&fl.discards!=null?fl.discards:(last&&last.side===focus?last.discardsLeft:null);
+ const title=bal.over
+  ?(coop?(bal.coopWon?'👹 A DUPLA VENCEU O CHEFÃO!':'👹 O CHEFÃO VENCEU A DUPLA')
+    :'🏆 '+(st.pts[0]===st.pts[1]?'EMPATE!':escHTML(bal.players[st.pts[0]>st.pts[1]?0:1].nome)+' VENCEU!'))
+  :(coop?'👹 CHEFÃO COMPARTILHADO':bal.solo?'🤖 VOCÊ × COMPUTADOR':'🤝 DUELO DE BALATRÃO');
+ return{bal:bal,coop:coop,st:st,stage:stage,lives:lives,last:last,curAnte:curAnte,curBlind:curBlind,
+  boss:boss,blindName:blindName,meta:meta,contrib:contrib,sum:sum,focus:focus,focusLive:fl,
+  focusTarget:focusTarget,focusScore:focusScore,hands:hands,discards:discards,title:title};
+}
+function tvBalPhaseTxt(live){
+ if(!live)return null;
+ return{shop:'🛒 na loja',blinds:'🎴 escolhendo a insígnia',play:'🃏 jogando a mão…',
+  cashout:'🎁 pegando o prêmio',pack:'📦 abrindo pacote',coopWait:'⏳ esperando o parceiro',
+  coopCash:'🎁 meta batida!',over:'💀 caiu',win:'🏆 venceu'}[live.phase]||'🃏 jogando…';
+}
+function tvBalPlayerHTML(ctx,i){
+ const bal=ctx.bal,pl=bal.players[i],live=ctx.lives[i];
+ const liveTxt=pl.finished?'🏁 terminou os 3 antes'
+  :live?tvBalPhaseTxt(live)
+  :(bal.solo&&i===1?'🖥️ jogando…':'⏳ aguardando…');
+ const shown=ctx.contrib[i]!=null?ctx.contrib[i]:(live?live.score:0);
+ const chips=[];
+ if(live&&live.hands!=null)chips.push('<span>✋ '+live.hands+' mãos</span>');
+ if(live&&live.discards!=null)chips.push('<span>🗑️ '+live.discards+' descartes</span>');
+ if(live&&live.money!=null)chips.push('<span>🪙 '+live.money+'</span>');
+ if(live&&live.jokers&&live.jokers.length)chips.push('<span>🎴 '+live.jokers.length+' coringa'+(live.jokers.length>1?'s':'')+'</span>');
+ return (pl.avatar&&isAvatarId(pl.avatar)?'<img src="'+pokeImg(pl.avatar)+'" alt="">'
+   :'<div style="font-size:clamp(40px,7vh,64px)">'+(bal.solo&&i===1?'🖥️':'📱')+'</div>')
+  +'<div class="nm">'+escHTML(pl.nome)+'</div>'
+  +'<div class="liveScore">'+bFmt(shown)+'<small>pontos nesta insígnia</small></div>'
+  +'<div class="pts">'+(ctx.coop?bFmt(ctx.st.tot[i])+' pts somados':ctx.st.pts[i]+' insígnias · '+bFmt(ctx.st.tot[i])+' pts')+'</div>'
+  +'<div class="live">'+liveTxt+'</div>'
+  +(chips.length?'<div class="miniChips">'+chips.join('')+'</div>':'');
+}
+function tvBalMetaHTML(ctx){
+ const bal=ctx.bal;
+ let h='<span class="tvBalChip">Ante <b>'+ctx.curAnte+' de 3</b> · '+escHTML(ctx.blindName)+'</span>';
+ if(ctx.curBlind===2&&ctx.boss)h+='<span class="tvBalChip boss">👹 '+escHTML(ctx.boss.fx)+'</span>';
+ else if(ctx.boss)h+='<span class="tvBalChip">👹 Chefão do ante: <b>'+escHTML(ctx.boss.pt)+'</b></span>';
+ h+='<span class="tvBalChip">🎯 '+(ctx.coop?'Meta gigante':'Meta')+': <b>'+bFmt(ctx.focusTarget)+'</b></span>';
+ if(ctx.coop)h+='<span class="tvBalChip">Soma da dupla: <b>'+bFmt(ctx.sum)+'</b> &nbsp;'+'♥'.repeat(Math.max(0,bal.hearts))+'<span style="opacity:.45">'+'♡'.repeat(Math.max(0,3-bal.hearts))+'</span></span>';
+ if(ctx.hands!=null)h+='<span class="tvBalChip">✋ Mãos de '+escHTML(bal.players[ctx.focus].nome)+': <b>'+ctx.hands+'</b></span>';
+ if(ctx.discards!=null)h+='<span class="tvBalChip">🗑️ Descartes: <b>'+ctx.discards+'</b></span>';
+ return h;
+}
+function tvBalGridHTML(ctx){
+ const bal=ctx.bal;let cells='';
  for(let ante=1;ante<=3;ante++)for(let blind=0;blind<3;blind++){
   const a=bal.players[0].scores.filter(x=>x.ante===ante&&x.blind===blind).sort((x,y)=>(y.attempt||0)-(x.attempt||0))[0];
   const b=bal.players[1].scores.filter(x=>x.ante===ante&&x.blind===blind).sort((x,y)=>(y.attempt||0)-(x.attempt||0))[0];
   const nm=blind===2?((bal.bosses[ante-1]||{}).pt||'Chefão'):blind===1?'Grande':'Pequena';
   let val='—';
-  if(coop){if(a||b)val=bFmt((a?a.score:0)+(b?b.score:0))+' / '+bFmt(bCoopMeta(ante,blind))}
+  if(ctx.coop){if(a||b)val=bFmt((a?a.score:0)+(b?b.score:0))+' / '+bFmt(bCoopMeta(ante,blind))}
   else if(a||b)val='<span class="'+(a&&b&&a.score>b.score?'win':'')+'">'+(a?bFmt(a.score):'—')+'</span> × <span class="'+(a&&b&&b.score>a.score?'win':'')+'">'+(b?bFmt(b.score):'—')+'</span>';
-  cells+=`<div class="tvBalCell"><div class="h">Ante ${ante} · ${nm}</div>${val}</div>`;
+  cells+='<div class="tvBalCell'+(ante===ctx.curAnte&&blind===ctx.curBlind&&!bal.over?' cur':'')+'"><div class="h">Ante '+ante+' · '+escHTML(nm)+'</div>'+val+'</div>';
  }
- const title=bal.over
-  ?(coop?(bal.coopWon?'👹 A DUPLA VENCEU O CHEFÃO!':'👹 O CHEFÃO VENCEU A DUPLA')
-    :'🏆 '+(st.pts[0]===st.pts[1]?'EMPATE!':escHTML(bal.players[st.pts[0]>st.pts[1]?0:1].nome)+' VENCEU!'))
-  :(coop?'👹 CHEFÃO COMPARTILHADO':bal.solo?'🤖 VOCÊ × COMPUTADOR':'🤝 DUELO DE BALATRÃO');
- body.innerHTML=`<div class="tvBal">
-  <div class="tvBalTitle">${title}</div>
-  <div class="tvBalCols">${cols}</div>
-  ${coop?`<div class="tvBalMeta">Meta gigante do Ante ${curAnte} · ${escHTML(blindName)}: <b>${bFmt(sum)} / ${bFmt(meta)}</b> &nbsp; ${'♥'.repeat(Math.max(0,bal.hearts))}${'♡'.repeat(Math.max(0,3-bal.hearts))}</div>
-  <div class="tvBalBar"><i style="width:${pct}%"></i></div>`
-  :`<div class="tvBalMeta">Ante ${curAnte} de 3 · ${escHTML(blindName)}${curBlind===2&&boss?' — '+escHTML(boss.fx||''):''}</div>`}
-  <div class="tvBalGrid">${cells}</div>
-  ${bal.over?'<div class="tvBalMeta">👑 Volte ao lobby pelo celular que manda no lobby</div>':''}
- </div>`;
+ return cells;
+}
+function tvBalCardHTML(c,i){
+ const suit=B_SUITS[c.suit]||B_SUITS.fire,stone=c.enh==='stone';
+ const poke=stone?null:bCardPoke({suit:c.suit,rank:c.rank});
+ const isFace=c.rank>=11&&c.rank<=13,isAce=c.rank===14;
+ const cls=['bcard','s-'+(B_SUITS[c.suit]?c.suit:'fire'),c.enh?'enh-'+c.enh:'',c.ed?'ed-'+c.ed:'',
+  !stone&&isFace?'faceCard':'',!stone&&isAce?'aceCard':'',c.seal?'hasSeal':'',
+  c.debuffed?'debuffed':'',c.scoring?'':'dim','playedIn'].join(' ');
+ const corner=stone?'🪨':bRankPt(c.rank)+'<small>'+suit.glyph+'</small>';
+ return '<div class="'+cls+'" data-tvcard="'+i+'" style="animation-delay:'+(i*80)+'ms" role="img" aria-label="'+(stone?'Carta de Pedra':bRankPt(c.rank)+' de '+suit.pt+', '+pokeName(poke))+'">'
+  +'<span class="bArt"><span class="bArtGlyph">'+(stone?'🪨':suit.glyph)+'</span>'
+  +(stone?'<span class="suitBig">🪨</span>':'<img class="bPoke" src="'+pokeImg(poke)+'" alt="">')+'</span>'
+  +'<span class="corner">'+corner+'</span>'
+  +(!stone&&(isFace||isAce)?'<span class="bRankBadge">'+(isAce?'★':'♛')+'</span>':'')
+  +'<span class="corner br">'+corner+'</span>'
+  +(c.seal&&B_SEALS[c.seal]?'<span class="sealDot" style="background:'+B_SEALS[c.seal]+'"></span>':'')
+  +(c.enh&&B_ENH[c.enh]?'<span class="enhTag">'+B_ENH[c.enh]+'</span>':'')
+  +(c.permChips?'<span class="enhTag" style="bottom:'+(c.enh?44:25)+'px;color:#7be495">+'+(+c.permChips||0)+'</span>':'')
+  +(stone?'':'<span class="bPokeNm">'+escHTML(pokeName(poke))+'</span>')
+  +'</div>';
+}
+function tvBalJokerHTML(j,i){
+ const def=B_JOKER_MAP[j.id];if(!def)return '';
+ if(j.flipped)return '<div class="tvJokerWrap"><div class="jcard r-comum'+(j.debuffed?'':'')+'" data-tvjoker="'+i+'" role="img" aria-label="Coringa virado"><span class="cglyph" style="position:absolute;left:0;right:0;top:30%;font-size:30px;text-align:center">◎</span><span class="jnm">???</span></div></div>';
+ const rar=def.rarity==='c'?'comum':def.rarity==='u'?'incomum':def.rarity==='r'?'raro':'lendario';
+ return '<div class="tvJokerWrap"><div class="jcard r-'+rar+(j.ed?' ed-'+j.ed:'')+'" data-tvjoker="'+i+'"'
+  +(j.debuffed?' style="filter:grayscale(.9) brightness(.6)"':'')+' role="img" aria-label="'+escHTML(def.name)+'">'
+  +'<img src="'+pokeImg(def.poke)+'" alt="">'
+  +(j.tags?'<span class="jtag">'+escHTML(j.tags)+'</span>':'')
+  +(j.stateTxt?'<span class="jstate">'+escHTML(j.stateTxt)+'</span>':'')
+  +'<span class="jnm">'+escHTML(def.name)+'</span></div></div>';
+}
+function tvBalStageJokersHTML(jokers){
+ if(!jokers||!jokers.length)return '<div class="tvStageNoJoker">Sem coringas ainda — a loja fica no celular 🛒</div>';
+ return jokers.map((j,i)=>tvBalJokerHTML(j,i)).join('');
+}
+/* palco com uma mão jogada: final=true mostra o resultado pronto,
+   final=false começa zerado pra animação da soma contar passo a passo */
+function tvBalStageHTML(p,final){
+ const partner=p.partnerScore!=null?p.partnerScore:0;
+ const shownFrom=p.scoreFrom+partner,shownTo=p.scoreTo+partner;
+ const hit=p.target>0&&shownTo>=p.target;
+ const pct=v=>p.target?Math.min(100,Math.max(0,v/p.target*100)):0;
+ const blindLbl=p.blind===2?(p.bossPt||'Chefão'):p.blind===1?'Insígnia Grande':'Insígnia Pequena';
+ return '<div class="tvStageWho"><b>'+escHTML(p.nome)+'</b> jogou · Ante '+p.ante+' · '+escHTML(blindLbl)
+  +(p.handsLeft!=null?' · ✋ restam '+p.handsLeft+' mão'+(p.handsLeft===1?'':'s'):'')+'</div>'
+  +'<div class="tvStageHandName">'+escHTML(p.handName)+'<small>nível '+p.level+'</small></div>'
+  +(p.blind===2&&p.bossFx?'<div class="tvStageBossFx">👹 '+escHTML(p.bossFx)+'</div>':'')
+  +'<div class="tvStageCards">'+p.cards.map((c,i)=>tvBalCardHTML(c,i)).join('')+'</div>'
+  +'<div class="tvStageJokers">'+tvBalStageJokersHTML(p.jokers)+'</div>'
+  +'<div class="bTally tvStageTally"><span class="bTotalLbl">FICHAS</span>'
+  +'<div class="bChipsBox" id="tvStageChips">'+bFmt(final?p.chips:0)+'</div><div class="bX">×</div>'
+  +'<div class="bMultBox" id="tvStageMult">'+bFmt(final?p.mult:0)+'</div><div class="bX">=</div>'
+  +'<div class="bTotalBox'+(final?' show':'')+'" id="tvStageTotal">+'+bFmt(final?p.total:0)+'</div></div>'
+  +'<div class="tvStageStep" id="tvStageStep">'+(final?(hit?'🎉 META BATIDA!':'+'+bFmt(p.total)+' pontos!'):'')+'</div>'
+  +'<div class="tvStageBarWrap"><div class="tvStageBarLbl" id="tvStageBarLbl"><b>'+bFmt(final?shownTo:shownFrom)+'</b> / '+bFmt(p.target)+' da meta'
+  +(p.partnerScore!=null?' (soma da dupla)':'')+'</div>'
+  +'<div class="bScoreBar tvStageBar" id="tvStageBar"><div class="bScoreFill" id="tvStageFill" style="width:'+pct(final?shownTo:shownFrom)+'%"></div></div></div>'
+  +'<div class="tvStageBanner" id="tvStageBanner">🎉 META BATIDA!</div>'
+  +'<div class="tvStageHint" id="tvStageHint"></div>';
+}
+function tvBalStageIdleHTML(ctx){
+ const bal=ctx.bal,fl=ctx.focusLive;
+ const jokers=fl&&fl.jokers?fl.jokers:[];
+ const hint=bal.over?'👑 Volte ao lobby pelo celular que manda no lobby'
+  :bal.cpuNote?bal.cpuNote
+  :fl&&fl.phase==='shop'?'🛒 '+escHTML(bal.players[ctx.focus].nome)+' está na loja, no celular…'
+  :fl&&fl.phase==='blinds'?'🎴 Escolhendo a insígnia no celular…'
+  :'🃏 A mão aparece aqui, bem grande, quando for jogada no celular';
+ return '<div class="tvStageWho">'+(ctx.coop?'👹 Vocês dois contra a meta gigante':'🎴 Palco da pontuação')+'</div>'
+  +'<div class="tvStageHandName">'+escHTML(ctx.blindName)+'<small>Ante '+ctx.curAnte+' de 3</small></div>'
+  +(ctx.curBlind===2&&ctx.boss?'<div class="tvStageBossFx">👹 '+escHTML(ctx.boss.fx)+'</div>'
+    :ctx.boss?'<div class="tvStageBossFx">👹 Chefão deste ante: '+escHTML(ctx.boss.pt)+'</div>':'')
+  +'<div class="tvStageIdleMeta">🎯 '+bFmt(ctx.focusTarget)+'</div>'
+  +'<div class="tvStageWho">'+(ctx.coop?'Soma da dupla: <b>'+bFmt(ctx.sum)+'</b> · ':'')
+  +(ctx.hands!=null?'✋ '+ctx.hands+' mãos restantes':'')+(ctx.discards!=null?' · 🗑️ '+ctx.discards+' descartes':'')+'</div>'
+  +'<div class="tvStageJokers">'+tvBalStageJokersHTML(jokers)+'</div>'
+  +'<div class="tvStageHint">'+hint+'</div>';
+}
+function tvBalMao(msg){
+ if(!TV.bal)return;
+ const side=msg.side!=null?msg.side:tvSideFromMsg(msg);
+ if(side==null||side>1)return;
+ const bal=TV.bal,num=v=>+v||0;
+ const p={side:side,nome:bal.players[side].nome,seq:++bal.stage.seq,
+  ante:Math.max(1,Math.min(3,num(msg.ante)||1)),blind:Math.max(0,Math.min(2,num(msg.blind))),
+  handName:String(msg.handName||'Mão').slice(0,40),level:Math.max(1,num(msg.level)||1),
+  cards:(Array.isArray(msg.cards)?msg.cards:[]).slice(0,5).map(c=>({rank:Math.max(2,Math.min(14,num(c.rank)||2)),
+   suit:B_SUITS[c.suit]?c.suit:'fire',enh:B_ENH[c.enh]?c.enh:null,ed:B_EDITION_PT[c.ed]?c.ed:null,
+   seal:['gold','red','blue','purple'].includes(c.seal)?c.seal:null,
+   permChips:num(c.permChips),scoring:!!c.scoring,debuffed:!!c.debuffed})),
+  jokers:tvBalSanJokers(msg.jokers),
+  steps:(Array.isArray(msg.steps)?msg.steps:[]).slice(0,80).map(st=>({type:st.type,
+   label:String(st.label||'').slice(0,90),chips:num(st.chips),mult:num(st.mult),
+   cardIdx:st.cardIdx!=null?num(st.cardIdx):-1,jokerIdx:st.jokerIdx!=null?num(st.jokerIdx):-1})),
+  total:num(msg.total),chips:num(msg.chips),mult:num(msg.mult),
+  scoreFrom:num(msg.scoreFrom),scoreTo:num(msg.scoreTo),target:num(msg.target),
+  handsLeft:msg.handsLeft!=null?num(msg.handsLeft):null,
+  discardsLeft:msg.discardsLeft!=null?num(msg.discardsLeft):null,
+  bossPt:msg.bossPt?String(msg.bossPt).slice(0,40):null,
+  bossFx:msg.bossFx?String(msg.bossFx).slice(0,120):null,
+  partnerScore:msg.partnerScore!=null?num(msg.partnerScore):null};
+ bal.stage.queue.push(p);
+ if(bal.stage.queue.length>3)bal.stage.queue.splice(0,bal.stage.queue.length-3);
+ bal.stage.focus=side;bal.cpuNote=null;
+ tvBalStageRun();
+}
+async function tvBalStageRun(){
+ const bal=TV.bal;
+ if(!bal||bal.stage.playing)return;
+ bal.stage.playing=true;
+ while(bal.stage.queue.length){
+  const p=bal.stage.queue.shift();
+  bal.stage.focus=p.side;bal.stage.last=p;
+  tvRenderBalatro();
+  await tvBalStageAnimate(p,bal);
+  if(TV.bal!==bal)return;
+  await wait(bReducedMotion()?200:700);
+  if(TV.bal!==bal)return;
+ }
+ bal.stage.playing=false;
+ if(TV.bal===bal)tvRenderBalatro();
+}
+async function tvBalStageAnimate(p,bal){
+ const stage=$('tvBalStage');
+ if(!stage)return;
+ stage.classList.remove('metaHit');
+ stage.innerHTML=tvBalStageHTML(p,false);
+ stage.dataset.sig='anim'+p.seq;
+ const chipsEl=$('tvStageChips'),multEl=$('tvStageMult'),totalEl=$('tvStageTotal'),
+  stepEl=$('tvStageStep'),tally=stage.querySelector('.tvStageTally');
+ let prevChips=0,prevMult=0,stepIdx=0;
+ for(const step of p.steps){
+  if(TV.bal!==bal||!document.body.contains(stage))return;
+  stage.querySelectorAll('.bcard.scored').forEach(e=>e.classList.remove('scored'));
+  stage.querySelectorAll('.jcard.trigger').forEach(e=>e.classList.remove('trigger'));
+  stage.querySelectorAll('.popTxt').forEach(e=>e.remove());
+  const isTotal=step.type==='total';
+  if(stepEl)stepEl.textContent=step.type==='base'
+   ?p.nome+' jogou '+p.handName+'!':step.label;
+  if(tally){tally.classList.remove('bump');void tally.offsetWidth;tally.classList.add('bump')}
+  const popTxt=step.label.split('·')[0].trim();
+  if(step.cardIdx>=0){
+   const el=stage.querySelector('[data-tvcard="'+step.cardIdx+'"]');
+   if(el){el.classList.add('scored');
+    if(step.type==='card'){const pop=document.createElement('span');pop.className='popTxt';pop.textContent=popTxt;el.appendChild(pop)}}
+  }
+  if(step.jokerIdx>=0){
+   const el=stage.querySelector('[data-tvjoker="'+step.jokerIdx+'"]');
+   if(el){el.classList.add('trigger');
+    const pop=document.createElement('span');pop.className='popTxt';pop.textContent=popTxt;
+    el.parentElement.appendChild(pop)}
+  }
+  sfx(isTotal?'totalSfx':step.type==='joker'?'sparkle':step.type==='held'?'multSfx':step.type==='base'?'card':'chip',stepIdx);
+  stepIdx++;
+  if(isTotal){
+   if(totalEl){totalEl.classList.add('show');
+    await bTween(800,t=>{totalEl.textContent='+'+bFmt(p.total*t)})}
+   await wait(bReducedMotion()?120:420);
+  }else{
+   const fromChips=prevChips,fromMult=prevMult;
+   await bTween(step.type==='base'?450:340,t=>{
+    if(chipsEl)chipsEl.textContent=bFmt(fromChips+(step.chips-fromChips)*t);
+    if(multEl)multEl.textContent=bFmt(fromMult+(step.mult-fromMult)*t);
+   });
+   await wait(bReducedMotion()?40:130);
+  }
+  prevChips=step.chips;prevMult=step.mult;
+ }
+ if(TV.bal!==bal||!document.body.contains(stage))return;
+ /* a soma entra na barra da meta, contando até o novo placar */
+ const partner=p.partnerScore!=null?p.partnerScore:0;
+ const shownFrom=p.scoreFrom+partner,shownTo=p.scoreTo+partner;
+ const hit=p.target>0&&shownTo>=p.target;
+ const bar=$('tvStageBar'),fill=$('tvStageFill'),lbl=$('tvStageBarLbl'),banner=$('tvStageBanner');
+ if(bar)bar.classList.add('counting');
+ if(stepEl)stepEl.textContent='Somando +'+bFmt(p.total)+' na meta…';
+ await bTween(hit?1150:850,t=>{
+  const shown=shownFrom+(shownTo-shownFrom)*t;
+  if(fill)fill.style.width=(p.target?Math.min(100,shown/p.target*100):0)+'%';
+  if(lbl)lbl.innerHTML='<b>'+bFmt(shown)+'</b> / '+bFmt(p.target)+' da meta'+(p.partnerScore!=null?' (soma da dupla)':'');
+ });
+ if(TV.bal!==bal||!document.body.contains(stage))return;
+ if(bar)bar.classList.remove('counting');
+ if(hit){
+  if(bar)bar.classList.add('metaHit');
+  stage.classList.add('metaHit');
+  if(banner)banner.classList.add('show');
+  if(stepEl)stepEl.textContent='🎉 META BATIDA! '+bFmt(shownTo)+' / '+bFmt(p.target);
+  sfx('win');
+  await wait(bReducedMotion()?300:1250);
+ }else{
+  if(stepEl)stepEl.textContent='+'+bFmt(p.total)+' pontos!'+(p.target?' Faltam '+bFmt(Math.max(0,p.target-shownTo)):'');
+  await wait(bReducedMotion()?120:520);
+ }
+}
+function tvRenderBalatro(){
+ const body=$('bBody');if(!body||!TV.bal)return;
+ $('bAnte').innerHTML=POKE_CARD_ICO+'Balatrão na TV';
+ $('bMoney').style.display='none';
+ const ctx=tvBalCtx(),bal=ctx.bal;
+ let stage=$('tvBalStage');
+ if(!stage||!body.contains(stage)){
+  body.innerHTML='<div class="tvBal tvPalcoWrap">'
+   +'<div class="tvBalHead"><div class="tvBalTitle" id="tvBalTitle"></div>'
+   +'<div class="tvBalChips" id="tvBalMeta"></div></div>'
+   +'<div class="tvPalco">'
+   +'<div class="tvBalPlayer" id="tvBalPlayer0"></div>'
+   +'<div class="tvStage" id="tvBalStage"></div>'
+   +'<div class="tvBalPlayer" id="tvBalPlayer1"></div>'
+   +'</div>'
+   +'<div class="tvBalGrid" id="tvBalGrid"></div>'
+   +'<div class="tvBalCredit" style="text-align:right;margin-top:8px">um jogo de <b>@icarolex</b></div>'
+   +'</div>';
+  stage=$('tvBalStage');
+ }
+ $('tvBalTitle').textContent=ctx.title;
+ $('tvBalMeta').innerHTML=tvBalMetaHTML(ctx);
+ [0,1].forEach(i=>{
+  const el=$('tvBalPlayer'+i);
+  el.className='tvBalPlayer'+(i===ctx.focus&&!bal.players[i].finished?' focus':'');
+  el.innerHTML=tvBalPlayerHTML(ctx,i);
+ });
+ $('tvBalGrid').innerHTML=tvBalGridHTML(ctx);
+ /* durante a animação da soma o palco não é reconstruído: só o placar
+    ao vivo (laterais, meta e grade) continua atualizando */
+ if(bal.stage.playing)return;
+ const last=ctx.last;
+ const hint=bal.over?'👑 Volte ao lobby pelo celular que manda no lobby'
+  :bal.cpuNote?bal.cpuNote:'';
+ const liveJokers=last&&ctx.lives[last.side]&&ctx.lives[last.side].jokers?ctx.lives[last.side].jokers:null;
+ const sig=last?('last'+last.seq+'|'+hint+'|'+(liveJokers?liveJokers.map(j=>j.id).join(','):''))
+  :('idle'+ctx.curAnte+'-'+ctx.curBlind+'-'+ctx.focus+'-'+(ctx.focusLive?ctx.focusLive.phase:'')+'-'+(ctx.focusLive&&ctx.focusLive.jokers?ctx.focusLive.jokers.map(j=>j.id).join(','):'')+'|'+hint+'|'+ctx.focusTarget+'|'+ctx.sum);
+ if(stage.dataset.sig!==sig){
+  stage.dataset.sig=sig;
+  stage.classList.toggle('metaHit',!!(last&&last.target>0&&(last.scoreTo+(last.partnerScore||0))>=last.target));
+  /* ultima mao jogada, mas com os coringas ATUAIS (comprou na loja, aparece) */
+  stage.innerHTML=last?tvBalStageHTML(liveJokers?Object.assign({},last,{jokers:liveJokers}):last,true):tvBalStageIdleHTML(ctx);
+  const hintEl=$('tvStageHint');
+  if(hintEl&&hint)hintEl.textContent=hint;
+ }
 }
 /* ---------- mensagens do modo TV ---------- */
 function tvHandleMessage(msg){
@@ -9551,6 +10024,9 @@ function tvHandleMessage(msg){
    return true;
   case 'tv-b-live':
    if(tvIsTV())tvBalLive(msg);
+   return true;
+  case 'tv-b-mao':
+   if(tvIsTV())tvBalMao(msg);
    return true;
   case 'tv-naval-estado':
    if(tvIsControl())tvApplyNavalState(msg.estado);
@@ -10223,6 +10699,9 @@ function startOnlineMatch(c){
  if(c.tv&&tvIsControl()){
   TV.game=c.game;TV.solo=!!c.solo;TV.diff=c.diff||'normal';TV.papeis=c.tvPapeis||[];TV.nomes=c.nomes||[];TV.avatars=c.avatars||[];
   TV.side=TV.papeis.findIndex(pp=>papelKey(pp)===papelKey(NET.papel));
+  /* fora do Uno só os 2 primeiros celulares jogam: do 3o em diante é
+     espectador (antes entrava como "jogador 3" e montava time/frota) */
+  if(c.game!=='uno'&&TV.side>=2)TV.side=-1;
   TV.started=true;TV.infoAt=Date.now();
   if(TV.side<0){TV.status='📺 Partida rolando na TV — você está assistindo!';show('tvLobby');renderTvLobby();return}
  }
@@ -10597,19 +11076,52 @@ function maybeStartNavalBattle(){
  sfx('start');
 }
 /* ---- Balatro online: duelo ou Chefao Compartilhado ---- */
+/* celular-controle recarregou no meio do Balatrão: a corrida (coringas,
+   loja, ante, pontos da rodada) fica salva neste aparelho e volta igual,
+   sem recomeçar do zero nem dobrar na TV */
+function tvBalSaveRun(){
+ if(!tvIsControl()||!B||B.busy||!BMP||!BMP.online||!NET.lastPartida)return;
+ try{
+  const ser=(k,v)=>v instanceof Set?{__set:[...v]}:v;
+  localStorage.setItem('pokemon-balatro-tv',JSON.stringify({
+   partida:NET.lastPartida,codigo:NET.codigo,side:TV.side,B:B,
+   bmp:{hearts:BMP.hearts,coopAttempts:BMP.coopAttempts,coopEvaluated:BMP.coopEvaluated,
+    coopLast:BMP.coopLast,coopWon:BMP.coopWon,over:BMP.over,
+    players:BMP.players.map(pl=>({name:pl.name,scores:pl.scores,finished:pl.finished}))}},ser));
+ }catch(e){}
+}
+function tvBalLoadRun(){
+ if(!tvIsControl()||!NET.lastPartida)return null;
+ try{
+  const raw=JSON.parse(localStorage.getItem('pokemon-balatro-tv')||'null',
+   (k,v)=>v&&typeof v==='object'&&Array.isArray(v.__set)?new Set(v.__set):v);
+  if(!raw||raw.partida!==NET.lastPartida||raw.codigo!==NET.codigo||!raw.B)return null;
+  raw.B.busy=false;
+  if(!(raw.B.selected instanceof Set))raw.B.selected=new Set();
+  if(!(raw.B.vouchers instanceof Set))raw.B.vouchers=new Set(raw.B.vouchers||[]);
+  return raw;
+ }catch(e){return null}
+}
 function bStartOnlineDuel(bossIds,deckId,mode){
  const coop=mode==='coop',solo=mode==='solo';
  const bosses=(bossIds||[]).map(id=>B_BOSSES.find(b=>b.id===id)).filter(Boolean);
  while(bosses.length<3)bosses.push(bPick(coop?bCoopBossPool(false):B_BOSSES.filter(x=>!x.final)));
  if(deckId)bDeckChoice=deckId;
  const savedStake=bStakeChoice;bStakeChoice='white';
- bNewRun(null);
- B.mp=true;B.boss=bosses[0];
+ const restored=tvBalLoadRun();
+ if(restored)B=restored.B;else bNewRun(null);
+ B.mp=true;
+ if(!restored||!B.boss)B.boss=bosses[Math.max(0,Math.min(2,(B.ante||1)-1))]||bosses[0];
  bStakeChoice=savedStake;
- BMP={players:[{name:'Você',state:B,scores:[],finished:false},{name:solo?'Computador':partnerName(),state:null,scores:[],finished:false}],
-  turn:0,anteLimit:3,bosses:bosses,over:false,online:true,mode:coop?'coop':solo?'solo':'duel',
-  hearts:3,coopAttempts:{},coopEvaluated:{},coopLast:null,coopWon:false,deckId:bDeckChoice};
+ const savedBmp=restored&&restored.bmp?restored.bmp:null;
+ BMP={players:[{name:'Você',state:B,scores:savedBmp?savedBmp.players[0].scores:[],finished:savedBmp?!!savedBmp.players[0].finished:false},
+   {name:solo?'Computador':partnerName(),state:null,scores:savedBmp?savedBmp.players[1].scores:[],finished:savedBmp?!!savedBmp.players[1].finished:false}],
+  turn:0,anteLimit:3,bosses:bosses,over:savedBmp?!!savedBmp.over:false,online:true,mode:coop?'coop':solo?'solo':'duel',
+  hearts:savedBmp?savedBmp.hearts:3,coopAttempts:savedBmp?savedBmp.coopAttempts:{},
+  coopEvaluated:savedBmp?savedBmp.coopEvaluated:{},coopLast:savedBmp?savedBmp.coopLast:null,
+  coopWon:savedBmp?!!savedBmp.coopWon:false,deckId:bDeckChoice};
  sfx('buy');show('balatro');renderBalatro();
+ if(restored){toast('📱 Você voltou! Sua corrida do Balatrão continua de onde parou.');return}
  toast(coop?'👹 Chefão Compartilhado online! Somem os pontos contra a meta gigante — coringas só seus.'
   :solo?'🤖 Duelo contra o computador na TV! Vença as insígnias dele — coringas só seus.'
   :'🤝 Duelo online justo! Mesmas insígnias e chefões, coringas só seus.');
