@@ -422,7 +422,9 @@ function temJogo() {
 const servidor = http.createServer((req, res) => {
   let rota = (req.url || '/').split('?')[0];
   try { rota = decodeURIComponent(rota); } catch (e) {}
-  if (rota === '/entrar' || rota === '/jogar' || rota === '/' || rota === '/index.html') {
+  // /tv = endereço curto pro Fire Stick: serve o jogo e o cliente
+  // detecta a rota e abre direto a sala da TV (código gigante + QR).
+  if (rota === '/entrar' || rota === '/jogar' || rota === '/tv' || rota === '/' || rota === '/index.html') {
     if (servirArquivo(req, res, 'index.html', 'no-store')) return;
     if (rota === '/entrar') {
       const params = new URLSearchParams((req.url || '').split('?')[1] || '');

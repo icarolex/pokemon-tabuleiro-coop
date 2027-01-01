@@ -1812,6 +1812,207 @@ body.shinyOn .piece img,body.shinyOn .pokeCard img,body.shinyOn .seat img.face,b
 .fxIcon .fireIco{position:relative;width:8px;height:8px}
 .fxIcon .fireIco i{position:absolute;left:0;top:0;width:8px;height:8px;border-radius:50%;background:var(--c);box-shadow:0 0 10px 2px var(--c);transform:translate(var(--dx),var(--dy))}
 @media(prefers-reduced-motion:reduce){#fxPreview{display:none}.fr-rainbow,body.frame-rainbow img.myAvatar,.outPrev-rainbow img,body.outfit-rainbow .bOppChar{animation:none}}
+
+/* ===== MODO TV: TV vira a tela grande, celular vira o controle ===== */
+.tvMenuBtn{width:100%;margin-top:10px;background:linear-gradient(180deg,#7a3ff2,#4a1fa8);border:3px solid rgba(255,255,255,.85);border-radius:22px;padding:13px;font-family:'Baloo 2',cursive;font-size:27px;font-weight:800;letter-spacing:2px;color:#fff;box-shadow:0 8px 0 rgba(0,0,0,.35),0 16px 30px rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;gap:10px;white-space:nowrap}
+.tvMenuBtn:active{transform:translateY(5px);box-shadow:0 3px 0 rgba(0,0,0,.35)}
+#tvHome,#tvLobby{align-items:center;overflow-y:auto}
+.tvWrap{width:min(560px,94vw);margin:auto;padding:18px 0 calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.tvTitle{font-family:'Baloo 2',cursive;font-size:44px;font-weight:800;text-align:center;color:var(--yellow);text-shadow:0 3px 0 #2a4d9b,0 8px 22px rgba(0,0,0,.55);white-space:nowrap}
+.tvSub{text-align:center;font-weight:900;font-size:17px;margin:6px 0 18px;text-shadow:0 2px 8px rgba(0,0,0,.7)}
+.tvChoice{width:100%;text-align:left;border-radius:20px;padding:18px;margin-bottom:12px;border:3px solid rgba(255,255,255,.35);background:var(--card);color:#fff}
+.tvChoice .t{font-family:'Baloo 2',cursive;font-size:28px;font-weight:800;display:block;white-space:nowrap}
+.tvChoice .d{font-size:15px;font-weight:800;opacity:.88;display:block;margin-top:3px;line-height:1.4}
+.tvChoice.sel{border-color:var(--yellow);background:rgba(122,63,242,.45)}
+.tvForm{display:none;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px;margin-bottom:12px}
+.tvForm.on{display:block}
+.tvLbl{font-weight:900;font-size:16px;margin:4px 0 8px}
+.tvStatus{text-align:center;font-weight:900;font-size:16px;min-height:24px;margin:10px 0;text-shadow:0 2px 8px rgba(0,0,0,.7)}
+.tvStatus.err{color:#ffb3a3}
+.tvCodeBox{text-align:center;background:var(--card);border:3px solid var(--line);border-radius:24px;padding:16px 12px;margin-bottom:14px}
+.tvCodeLbl{font-weight:900;font-size:17px;white-space:nowrap}
+.tvCode{font-family:'Baloo 2',cursive;font-size:64px;font-weight:800;letter-spacing:12px;color:var(--yellow);line-height:1.1;text-shadow:0 4px 0 rgba(0,0,0,.4);white-space:nowrap}
+#tvQr{display:flex;justify-content:center;margin:8px auto;background:#fff;padding:10px;border-radius:16px;width:fit-content}
+#tvQr img,#tvQr canvas{width:190px;height:190px;display:block}
+.tvLink{font-weight:800;font-size:13px;word-break:break-all;opacity:.9}
+.tvSecT{font-family:'Baloo 2',cursive;font-size:22px;font-weight:800;margin:14px 0 8px;white-space:nowrap}
+.tvGames{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tvGameBtn{border-radius:18px;padding:14px 6px;border:3px solid rgba(255,255,255,.3);background:rgba(13,27,62,.84);color:#fff;font-family:'Baloo 2',cursive;font-size:21px;font-weight:800;letter-spacing:1px;white-space:nowrap}
+.tvGameBtn.sel{border-color:var(--yellow);background:rgba(122,63,242,.55);box-shadow:0 0 0 2px rgba(255,203,5,.5)}
+.tvGameBtn:disabled{opacity:.55}
+.tvOpts{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.tvOptBtn{flex:1;border-radius:16px;padding:12px 8px;border:3px solid rgba(255,255,255,.3);background:rgba(13,27,62,.84);color:#fff;font-weight:900;font-size:17px;white-space:nowrap}
+.tvOptBtn.sel{border-color:var(--yellow);background:rgba(122,63,242,.55)}
+.tvOptBtn:disabled{opacity:.55}
+.tvPlayers{display:flex;flex-direction:column;gap:8px}
+.tvPlayer{display:flex;align-items:center;gap:10px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:8px 12px;font-weight:900;font-size:17px}
+.tvPlayer img{width:42px;height:42px;object-fit:contain;flex:none}
+.tvPlayer .who{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tvPlayer .tag{font-size:13px;background:rgba(255,203,5,.22);border:2px solid rgba(255,203,5,.6);color:var(--yellow);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.tvPlayer.off{opacity:.5}
+.tvEmpty{text-align:center;font-weight:900;opacity:.9;padding:14px;background:var(--card);border:2px dashed var(--line);border-radius:16px}
+#tvStartBtn{width:100%;margin-top:16px}
+#tvStartBtn:disabled{opacity:.5;filter:grayscale(.4)}
+.tvRowBtns{display:flex;gap:10px;margin-top:12px}
+.tvRowBtns button{flex:1}
+.tvCredit{text-align:center;margin-top:16px;font-weight:900;font-size:16px;text-shadow:0 2px 8px rgba(0,0,0,.8)}
+.tvCredit b{color:var(--yellow)}
+/* --- na TV de verdade: tudo grande, com margem de segurança (overscan) --- */
+body.tv .screen{padding:2.4vh 2.8vw}
+body.tv .coins{display:none!important}
+body.tv button:focus{outline:4px solid var(--yellow);outline-offset:2px}
+body.tv #toast{font-size:26px;padding:16px 30px;top:5vh;max-width:88vw}
+body.tv .wrap,body.tv .topbar,body.tv .gameTop,body.tv .tray{width:min(1560px,100%)}
+body.tv .gameTitle{font-size:clamp(80px,11vw,150px)}
+body.tv .bigBtns{width:min(780px,92vw)}
+body.tv .bigBtn{font-size:44px;padding:18px}
+body.tv .menuSmall{font-size:21px;min-height:60px}
+body.tv .tvMenuBtn{font-size:36px;padding:17px}
+body.tv .credit{font-size:22px}
+body.tv .turnBalloon{font-size:32px;min-height:64px;padding:10px 22px}
+body.tv .iconbtn{width:60px;height:60px;border-radius:18px}
+body.tv .modalCard{width:min(920px,94vw);padding:34px 30px;font-size:21px}
+body.tv .modalCard h2{font-size:44px}
+body.tv #winTitle{font-size:58px}
+body.tv .ghostBtn{font-size:23px;padding:16px}
+/* lobby na TV: código + QR de um lado, jogo e celulares do outro */
+body.tv .tvWrap{width:min(1560px,100%);display:grid;grid-template-columns:minmax(360px,5fr) 7fr;gap:2.2vw;align-items:start}
+body.tv #tvHome .tvWrap{display:block;width:min(880px,94vw)}
+body.tv .tvTitle{font-size:64px}
+body.tv .tvSub{font-size:24px}
+body.tv .tvChoice .t{font-size:38px}
+body.tv .tvChoice .d{font-size:20px}
+body.tv .tvCodeLbl{font-size:24px}
+body.tv .tvCode{font-size:clamp(76px,9vw,148px);letter-spacing:16px}
+body.tv #tvQr img,body.tv #tvQr canvas{width:min(36vh,330px);height:min(36vh,330px)}
+body.tv .tvLink{font-size:18px}
+body.tv .tvSecT{font-size:32px;margin-top:18px}
+body.tv .tvGames{grid-template-columns:repeat(3,1fr)}
+body.tv .tvGameBtn{font-size:30px;padding:20px 6px}
+body.tv .tvOptBtn{font-size:24px;padding:16px 10px}
+body.tv .tvPlayer{font-size:25px;padding:12px 16px}
+body.tv .tvPlayer img{width:58px;height:58px}
+body.tv .tvPlayer .tag{font-size:17px}
+body.tv .tvEmpty{font-size:23px;padding:22px}
+body.tv .tvStatus{font-size:25px}
+body.tv #tvStartBtn{font-size:42px;padding:20px}
+body.tv .tvCredit{font-size:22px;grid-column:1/-1}
+/* damas/xadrez na TV: tabuleiro gigante + lateral */
+body.tv #game.on{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,27vw);grid-template-rows:auto auto minmax(0,1fr) auto;column-gap:2vw}
+body.tv #game .gameTop{grid-column:1/-1;width:100%}
+body.tv #boardWrap{grid-column:1;grid-row:2/5}
+body.tv #board{width:min(calc(100dvh - 190px),calc(70vw - 40px))}
+body.tv #trayTop{grid-column:2;grid-row:2;width:100%}
+body.tv #trayBottom{grid-column:2;grid-row:3;width:100%;align-self:end}
+body.tv #game .gameBottom{grid-column:2;grid-row:4;width:100%;flex-wrap:wrap}
+body.tv .tray{font-size:21px;min-height:56px;flex-wrap:wrap}
+body.tv .tray img{width:46px;height:46px}
+body.tv .gameBottom .menuSmall{font-size:21px;min-height:58px}
+/* uno na TV: mesa grande, mão de ninguém aparece */
+body.tv .unoOpps{width:min(1560px,100%)}
+body.tv .oppPanel{flex:1 1 120px;max-width:300px;padding:12px}
+body.tv .oppPanel img.av{width:92px;height:80px}
+body.tv .oppPanel .nm{font-size:23px}
+body.tv .oppPanel .cnt{font-size:23px}
+body.tv .unoOpps.many .oppPanel img.av{width:72px;height:62px}
+body.tv .unoOpps.many .oppPanel .nm{font-size:20px}
+body.tv .unoOpps.many .oppPanel .cnt{font-size:20px}
+body.tv .ucard.pile{--cw:min(17vh,170px)}
+body.tv .pileLbl{font-size:21px}
+body.tv .dirArrow{font-size:64px}
+body.tv .unoMsg{font-size:31px;max-width:1200px}
+body.tv #unoHand,body.tv .unoHandTools,body.tv #unoSelBar,body.tv .unoBottom,body.tv #unoTurnTag{display:none!important}
+/* naval na TV: mar grande + painel lateral, frota escondida continua escondida */
+body.tv .navalWrap{flex-direction:row;gap:2vw;align-items:center}
+body.tv #navalBoard{width:min(calc(100dvh - 210px),calc(64vw - 40px))}
+body.tv .navalPanel{width:min(430px,30vw)}
+body.tv .navalPanel .unoMsg{font-size:27px}
+body.tv .fleetChip img{width:64px;height:64px}
+body.tv .navalSideLbl{font-size:23px}
+/* balatrão na TV: placar grande da dupla */
+body.tv .bWrap{width:min(1560px,100%)}
+.tvBal{text-align:center}
+.tvBal .tvBalTitle{font-family:'Baloo 2',cursive;font-size:40px;font-weight:800;white-space:nowrap}
+.tvBalCols{display:grid;grid-template-columns:1fr auto 1fr;gap:18px;align-items:stretch;margin-top:16px}
+.tvBalPlayer{background:var(--card);border:3px solid var(--line);border-radius:24px;padding:20px 14px}
+.tvBalPlayer.turn{border-color:var(--yellow);box-shadow:0 0 0 2px rgba(255,203,5,.45)}
+.tvBalPlayer img{width:84px;height:84px;object-fit:contain}
+.tvBalPlayer .nm{font-family:'Baloo 2',cursive;font-size:34px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tvBalPlayer .pts{font-size:30px;font-weight:900;color:var(--yellow)}
+.tvBalPlayer .live{font-size:22px;font-weight:900;opacity:.95;min-height:30px}
+.tvBalVs{align-self:center;font-family:'Baloo 2',cursive;font-size:44px;font-weight:800;color:var(--yellow)}
+.tvBalMeta{font-size:27px;font-weight:900;margin-top:18px}
+.tvBalBar{height:26px;border-radius:999px;background:rgba(255,255,255,.16);border:2px solid var(--line);overflow:hidden;margin:12px auto 0;max-width:1100px}
+.tvBalBar i{display:block;height:100%;background:linear-gradient(90deg,#57c785,#ffcb05);transition:width .5s}
+.tvBalGrid{margin:20px auto 0;max-width:1100px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tvBalCell{background:rgba(13,27,62,.84);border:2px solid var(--line);border-radius:16px;padding:12px 6px;font-weight:900;font-size:20px}
+.tvBalCell .h{font-size:16px;opacity:.85;white-space:nowrap}
+.tvBalCell .win{color:#7dff9a}
+body.tv .tvBal .tvBalTitle{font-size:56px}
+body.tv .tvBalPlayer .nm{font-size:44px}
+body.tv .tvBalPlayer .pts{font-size:40px}
+body.tv .tvBalPlayer .live{font-size:27px}
+body.tv .tvBalMeta{font-size:34px}
+body.tv .tvBalCell{font-size:26px}
+body.tv .tray img{margin-left:0}
+body.tv .tray .who{font-size:21px}
+body.tv .fleetStatus .fleetChip img{width:58px;height:46px}
+body.tv .gameBottom{width:100%}
+
+/* TV menor (960x540, Fire Stick em 720p): encolhe pra caber sem corte */
+@media (max-width:1300px),(max-height:720px){
+ body.tv .tvTitle{font-size:42px}
+ body.tv .tvSub{font-size:18px;margin-bottom:10px}
+ body.tv .tvWrap{grid-template-columns:minmax(290px,5fr) 7fr;gap:16px}
+ body.tv .tvCodeLbl{font-size:18px}
+ body.tv .tvCode{font-size:clamp(52px,7.5vw,92px);letter-spacing:8px}
+ body.tv #tvQr img,body.tv #tvQr canvas{width:min(30vh,240px);height:min(30vh,240px)}
+ body.tv .tvLink{font-size:14px}
+ body.tv .tvSecT{font-size:23px;margin:10px 0 6px}
+ body.tv .tvGameBtn{font-size:22px;padding:13px 4px}
+ body.tv .tvOptBtn{font-size:19px;padding:11px 8px}
+ body.tv .tvPlayer{font-size:20px;padding:8px 12px}
+ body.tv .tvPlayer img{width:44px;height:44px}
+ body.tv .tvEmpty{font-size:18px;padding:14px}
+ body.tv .tvStatus{font-size:19px}
+ body.tv #tvStartBtn{font-size:30px;padding:14px}
+ body.tv .turnBalloon{font-size:24px;min-height:52px}
+ body.tv .iconbtn{width:50px;height:50px}
+ body.tv .gameTitle{font-size:clamp(64px,10vw,110px)}
+ body.tv .bigBtn{font-size:34px;padding:13px}
+ body.tv .tvMenuBtn{font-size:28px;padding:13px}
+ body.tv .oppPanel img.av{width:64px;height:56px}
+ body.tv .oppPanel .nm{font-size:19px}
+ body.tv .oppPanel .cnt{font-size:19px}
+ body.tv .unoMsg{font-size:24px}
+ body.tv .tvBal .tvBalTitle{font-size:40px}
+ body.tv .tvBalPlayer .nm{font-size:32px}
+ body.tv .tvBalPlayer .pts{font-size:29px}
+ body.tv .tvBalPlayer .live{font-size:20px}
+ body.tv .tvBalMeta{font-size:25px}
+ body.tv .tvBalCell{font-size:20px;padding:8px 4px}
+ body.tv .modalCard h2{font-size:34px}
+ body.tv #winTitle{font-size:42px}
+}
+body.tv .ucard.pile{--cw:min(21vh,200px)}
+body.tv .navalPanel{background:var(--card);border:3px solid var(--line);border-radius:24px;padding:18px 16px}
+body.tv .navalPanel .unoMsg{font-size:27px;line-height:1.3}
+body.tv .navalSideLbl{font-size:25px;margin-top:14px}
+body.tv .fleetStatus{display:flex;gap:8px}
+body.tv .fleetStatus .fleetChip{flex:1}
+
+body.tv #navalPanel .unoMsg{font-size:26px;line-height:1.3}
+@media (max-width:1300px),(max-height:720px){
+ body.tv .tvTitle{font-size:36px}
+ body.tv .tvCode{font-size:clamp(46px,6.5vw,80px)}
+ body.tv #tvQr img,body.tv #tvQr canvas{width:min(26vh,220px);height:min(26vh,220px)}
+ body.tv .tvCodeBox{padding:12px 10px;margin-bottom:8px}
+ body.tv .tvSecT{margin:8px 0 5px}
+ body.tv #tvStartBtn{font-size:26px;padding:12px;margin-top:10px}
+ body.tv .tvRowBtns{margin-top:8px}
+ body.tv #navalPanel .unoMsg{font-size:20px}
+ body.tv .tvLink{display:none}
+}
 </style>
 </head>
 <body>
@@ -1845,7 +2046,55 @@ body.shinyOn .piece img,body.shinyOn .pokeCard img,body.shinyOn .seat img.face,b
       <button class="menuSmall" onclick="openModal('howModal')"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 17h-2v-2h2v2zm2.1-7.4c-.6.5-1.1.8-1.1 1.4h-2c0-1.6.8-2.3 1.6-3 .5-.4.9-.8.9-1.4A1.6 1.6 0 0 0 11 10H9a3.5 3.5 0 0 1 7 0c0 1.2-.7 1.9-1.9 2.6z"/></svg>Como Jogar</button>
     </div>
   </div>
+  <div class="bigBtns" style="margin-top:12px"><button class="tvMenuBtn" onclick="openTvHome()">📺 MODO TV</button></div>
   <div class="credit">um jogo de <b>@icarolex</b></div>
+</section>
+<section class="screen" id="tvHome">
+  <div class="tvWrap">
+    <div class="tvTitle">📺 MODO TV</div>
+    <p class="tvSub">A partida na televisão, cada um jogando pelo seu celular!</p>
+    <button class="tvChoice" id="tvChoiceTv" onclick="openTvAsTv()"><span class="t">📺 ESTA É A TV</span><span class="d">Abre a sala e mostra o código bem grande pra todo mundo entrar pelo celular.</span></button>
+    <button class="tvChoice" id="tvChoicePhone" onclick="tvShowControlForm()"><span class="t">📱 SOU O CONTROLE</span><span class="d">Digite o código que está na TV e jogue por este celular.</span></button>
+    <div class="tvForm" id="tvControlForm">
+      <p class="tvLbl">👤 Seu nome:</p>
+      <input class="nameInput" id="tvNameInput" maxlength="14" placeholder="Seu nome" autocomplete="nickname" aria-label="Seu nome para jogar">
+      <button class="avatarRow" id="tvAvatarRow" style="margin-top:10px" onclick="openAvatarPick()"></button>
+      <p class="tvLbl" style="margin-top:14px">📺 Código da TV:</p>
+      <input class="codeInput" id="tvCodeInput" maxlength="5" placeholder="CÓDIGO" autocomplete="off" autocapitalize="characters" aria-label="Código de 5 letras que está na TV">
+      <button class="bigBtn btnDamas" style="width:100%;margin-top:12px" onclick="tvJoinFromForm()">ENTRAR COMO CONTROLE ▶</button>
+    </div>
+    <p class="tvStatus" id="tvHomeStatus"></p>
+    <button class="ghostBtn" onclick="show('menu');applyScenario()">Voltar</button>
+    <div class="tvCredit">um jogo de <b>@icarolex</b></div>
+  </div>
+</section>
+<section class="screen" id="tvLobby">
+  <div class="tvWrap">
+    <div id="tvLobbyLeft">
+      <div class="tvTitle">📺 MODO TV</div>
+      <p class="tvSub" id="tvLobbySub">Aguardando os celulares…</p>
+      <div class="tvCodeBox" id="tvCodeBox">
+        <div class="tvCodeLbl" id="tvCodeLbl">Código da TV — digite no celular:</div>
+        <div class="tvCode" id="tvCodeShow">-----</div>
+        <div id="tvQr"></div>
+        <div class="tvLink" id="tvLinkShow"></div>
+      </div>
+      <p class="tvStatus" id="tvLobbyStatus"></p>
+    </div>
+    <div id="tvLobbyRight">
+      <div class="tvSecT">🎮 Jogo</div>
+      <div class="tvGames" id="tvGames"></div>
+      <div id="tvOptsBox"></div>
+      <div class="tvSecT">📱 Celulares na sala</div>
+      <div class="tvPlayers" id="tvPlayers"></div>
+      <button class="bigBtn btnDamas" id="tvStartBtn" onclick="tvCmdStart()">▶ COMEÇAR</button>
+      <div class="tvRowBtns">
+        <button class="menuSmall" id="tvFullBtn" onclick="tvFullscreen()">⛶ Tela cheia</button>
+        <button class="menuSmall" id="tvLeaveBtn" onclick="tvLeave()">Sair</button>
+      </div>
+    </div>
+    <div class="tvCredit">um jogo de <b>@icarolex</b></div>
+  </div>
 </section>
 <section class="screen" id="setup">
   <div class="topbar">
@@ -2007,6 +2256,7 @@ body.shinyOn .piece img,body.shinyOn .pokeCard img,body.shinyOn .seat img.face,b
   <p><b>SUPER UNO (sem piedade):</b> escolha <b>SUPER</b> ao montar a mesa (no online, quem cria a sala escolhe). São <b>6 tipos</b>: os 4 de sempre mais <span class="typeIcoSlot" data-type="psychic"></span> <b>Psíquico</b> e <span class="typeIcoSlot" data-type="dragon"></span> <b>Dragão</b> — coringa e roleta escolhem entre os 6. Entram as cartas pesadas: <b>+4 do tipo, Coringa +6 e Coringa +10</b> — compra empilha com carta <b>igual ou maior</b> (+2, depois +4, depois +6, depois +10...) e só o +2 deixa jogar depois de comprar; <b>Pular Todos</b> pula a mesa inteira e você joga de novo; <b>Descarta o Tipo</b> joga fora todas as cartas daquele tipo da sua mão; <b>Roleta de Tipo</b> você escolhe o tipo e o próximo compra até sair uma carta dele (e perde a vez); <b>7 troca de mão</b> com quem você escolher e <b>0 passa a mão</b> de todo mundo pro próximo. O marcador <b>cartas / 25</b> de cada jogador vai ficando <b>vermelho e pulsando</b> conforme chega perto de 25. Quem juntar <b>25 cartas é eliminado</b> e fica atrás de quem ainda está de pé na classificação — o pódio fecha com quem esvaziar a mão (1º, 2º e 3º) ou com o <b>último de pé</b>. O 1º lugar no Super vale <b>200 moedas</b> (2º metade, 3º um terço). E a <b>cava nunca acaba</b>: acabou o monte, o descarte reembaralha — e se precisar, cartas novas entram no jogo.</p>
   <p><b>⚓ Batalha Naval:</b> esconda Gyarados, Lapras, Blastoise, Vaporeon e Squirtle no mar: <b>escolha um Pokémon na fileira de baixo</b> e toque numa casa que ele entra ali. Quer ele em pé? <b>Toque nele</b> que ele gira na hora — e pode girar e <b>arrastar</b> ele pelo mar quantas vezes quiser, no seu tempo: o próximo só aparece quando você tocar nele na fileira de baixo. Depois é só tocar numa casa do mapa rival pra jogar uma Pokébola nela: ela voa, cai com respingo e balança na água. Acertou, ela abre com luz, marca o Pokémon e você joga de novo! Errou, só marolinha. O mapinha de baixo mostra sua frota nadando. Afunde a frota inteira pra vencer.</p>
   <p><b><svg class="pokeCardIco" viewBox="0 0 44 56" aria-hidden="true"><rect x="3" y="3" width="38" height="50" rx="7" fill="#fff8e7" stroke="#0e7a6d" stroke-width="3"/><rect x="8" y="8" width="28" height="40" rx="5" fill="#dff5ee" stroke="#f5c542" stroke-width="2"/><text x="10.5" y="17" font-family="'Baloo 2',cursive" font-size="9" font-weight="800" fill="#c22606">A</text><path d="M33 10l1.2 3 3 1.2-3 1.2L33 18.4l-1.2-3-3-1.2 3-1.2z" fill="#f5a623"/><circle cx="22" cy="29" r="10" fill="#ffffff" stroke="#20242e" stroke-width="2.4"/><path d="M12 29a10 10 0 0 1 20 0z" fill="#e3350d"/><rect x="12" y="27.7" width="20" height="2.6" fill="#20242e"/><circle cx="22" cy="29" r="3.6" fill="#ffffff" stroke="#20242e" stroke-width="2"/><circle cx="20.8" cy="27.8" r="1" fill="#ffffff"/></svg>Balatrão:</b> jogue mãos de pôquer pra bater a meta de cada insígnia — pontos = <b>Fichas × Mult</b>. Vença o oponente pra liberar o próximo (do Brock ao Red). Entre as insígnias, compre na loja <b>coringa-Pokémon</b> (são 150!), Tarôs, Planetas e pacotes. Naipes viraram tipos: ♥ Fogo, ♦ Elétrico, ♣ Grama, ♠ Água. <b>Duelo justo:</b> mesmas condições pros dois, coringas sorteados separados. <b>👹 Chefão Compartilhado (cooperativo):</b> vocês dois juntos contra a <b>meta gigante</b> — em cada insígnia, os pontos dos dois <b>somam</b> pra bater <b>1,8× a meta normal</b> em 3 antes, com coringas e loja separados pra cada um. Se a soma não bater, a dupla perde 1 dos <b>3 corações</b> e tenta a mesma insígnia de novo; sem corações, o Chefão vence. Dá pra jogar no mesmo aparelho, online por código ou local pelo QR. Toque num coringa ou item pra ver o que ele faz.</p>
+  <p><b>📺 Modo TV:</b> abra o jogo no navegador da <b>TV, Fire Stick ou Chromecast</b>, toque em <b>MODO TV → ESTA É A TV</b> e o código aparece bem grande na tela, com <b>QR</b> do lado. Cada jogador aponta a câmera do celular pro QR (ou toca em <b>MODO TV → SOU O CONTROLE</b> e digita o código) e entra como <b>controle</b>: a partida fica grande na TV e cada um joga na tela do próprio celular — no Uno ninguém vê a mão dos outros, e na Batalha Naval a frota continua escondida. Vale pros 5 jogos; no Uno entram até <b>5 celulares</b> e os computadores completam a mesa até 6.</p>
   <p><b>📶 Local (mesma Wi-Fi):</b> nos 5 jogos dá pra jogar sem depender da internet — quem tem o <b>APK</b> toca em <b>LOCAL → CRIAR SALA LOCAL</b> e o celular dele vira o servidor; o amigo, na mesma Wi-Fi ou no hotspot dele, só aponta a câmera pro <b>QR</b> e entra pelo navegador, sem instalar nada. Quem cria mantém o app aberto durante a partida.</p>
   <p><b>⚡ Extreme:</b> ao capturar, seu Pokémon usa o poder do tipo dele — paralisa, queima, revive companheiro, ganha escudo, troca de lugar e muito mais. Cada tipo tem seu golpe!</p>
   <p><b>🪙 Moedas:</b> capture peças (+10), vença no Uno (+120) e na Batalha Naval (+150) para comprar as gerações 2 e 3 e os cosméticos da loja (shiny, molduras, efeitos de vitória, cenários especiais, visuais dos treinadores e Pokébolas — tudo só visual). Cada geração libera <b>todos</b> os Pokémon dela mais os <b>3 cenários</b> das cidades da região.</p>
@@ -2070,7 +2320,7 @@ body.shinyOn .piece img,body.shinyOn .pokeCard img,body.shinyOn .seat img.face,b
   <button class="bigBtn btnXadrez" onclick="closeModal('pauseModal')">CONTINUAR</button>
   <button class="ghostBtn" id="pauseRestartBtn" onclick="closeModal('pauseModal');startGame()">↻ Reiniciar partida</button>
   <button class="ghostBtn" id="pauseResignBtn" onclick="closeModal('pauseModal');confirmResign()">🏳️ Desistir</button>
-  <button class="ghostBtn" onclick="closeModal('pauseModal');leaveNet(true);show('menu');applyScenario()">⌂ Menu principal</button>
+  <button class="ghostBtn" id="pauseMenuBtn" onclick="closeModal('pauseModal');leaveNet(true);show('menu');applyScenario()">⌂ Menu principal</button>
 </div></div>
 <div class="modal" id="promoModal"><div class="modalCard">
   <h2>Promoção!</h2>
@@ -2262,6 +2512,16 @@ function openPause(kind){
  const resign={board:()=>confirmResign(),uno:()=>resignUno(),naval:()=>resignNaval(),balatro:()=>{leaveNet(true);show('menu');applyScenario()}}[kind];
  $('pauseRestartBtn').onclick=()=>{closeModal('pauseModal');restart()};
  $('pauseResignBtn').onclick=()=>{closeModal('pauseModal');resign()};
+ const menuBtn=$('pauseMenuBtn');
+ if(menuBtn){
+  if(TV.role){
+   menuBtn.textContent=tvIsTV()||tvCanControlLobby()?'📺 Voltar ao lobby da TV':'Sair do controle';
+   menuBtn.onclick=()=>{closeModal('pauseModal');if(tvIsTV()||tvCanControlLobby())tvCmd('lobby');else tvLeave()};
+  }else{
+   menuBtn.textContent='⌂ Menu principal';
+   menuBtn.onclick=()=>{closeModal('pauseModal');leaveNet(true);show('menu');applyScenario()};
+  }
+ }
  openModal('pauseModal');
 }
 function setupBack(){if(setupStep>1){setupStep--;extremeArmed=false;renderSetup()}else show('menu')}
@@ -3018,7 +3278,8 @@ function nearestEmpty(r,c,darkOnly){
  return null;
 }
 function awardCoins(n,side){
- if(netOnline()?side===NET.mySide:(cfg.opp==='2p'||side===0)){G.earned+=n;setCoins(coins+n)}
+ if(tvIsTV())return;
+ if(netOnline()?side===gameSide():(cfg.opp==='2p'||side===0)){G.earned+=n;setCoins(coins+n)}
 }
 function killPiece(victim,bySide){
  victim.alive=false;victim.shield=false;victim.frozen=0;
@@ -3136,7 +3397,8 @@ function renderHighlights(){
  }
 }
 function sideName(side){
- if(netOnline())return side===NET.mySide?'Você':partnerName();
+ if(tvIsTV())return tvName(side);
+ if(netOnline())return side===gameSide()?'Você':partnerName();
  if(cfg.opp==='cpu')return side===0?'Você':'Computador';
  return side===0?'Jogador 1':'Jogador 2';
 }
@@ -3152,7 +3414,7 @@ function updateHUD(){
  else if(check)bal.textContent='⚠️ XEQUE! '+(myTurn?(cfg.opp==='2p'&&!netOnline()?sideName(G.turn)+', sua vez!':'⭐ Sua vez!'):sideName(G.turn));
  else if(damasGuide&&G.chain)bal.textContent=`Comeu ${G.chain.count}! Toque no sinalzinho ou pare aqui`;
  else if(damasGuide)bal.textContent=(cfg.opp==='2p'?sideName(G.turn)+': ':'')+'🔴 Toque no sinalzinho pra comer!';
- else bal.textContent=netOnline()?(G.turn===NET.mySide?'⭐ Sua vez!':'Vez do amigo…'):cfg.opp==='cpu'?(G.turn===0?'⭐ Sua vez!':'Vez do computador…'):('⭐ '+sideName(G.turn)+', sua vez!');
+ else bal.textContent=tvIsTV()?('⭐ Vez de '+tvName(G.turn)+'!'):netOnline()?(G.turn===gameSide()?'⭐ Sua vez!':'Vez do amigo…'):cfg.opp==='cpu'?(G.turn===0?'⭐ Sua vez!':'Vez do computador…'):('⭐ '+sideName(G.turn)+', sua vez!');
  const tray=(el,bySide,label)=>{
   const caps=G.capturedBy[bySide];
   const diff=G.capturedBy[0].length-G.capturedBy[1].length;
@@ -3528,8 +3790,9 @@ function fxBanner(text,color){
  b.classList.remove('show');void b.offsetWidth;b.classList.add('show');
 }
 const wait=ms=>new Promise(res=>setTimeout(res,ms));
-function isHumanTurn(){if(netOnline())return G.turn===NET.mySide;return cfg.opp==='2p'||G.turn===0}
+function isHumanTurn(){if(tvIsTV())return true;if(netOnline())return G.turn===gameSide();return cfg.opp==='2p'||G.turn===0}
 $('board').addEventListener('click',e=>{
+ if(tvIsTV())return; /* na TV ninguém joga: quem joga é o celular-controle */
  if(!G||G.busy||G.over||!isHumanTurn())return;
  const rect=$('board').getBoundingClientRect();
  const c=Math.floor((e.clientX-rect.left)/rect.width*8),r=Math.floor((e.clientY-rect.top)/rect.height*8);
@@ -3596,7 +3859,7 @@ async function performMove(move){
  if(G.busy||G.over)return;
  G.busy=true;G.selected=null;G.legal=[];renderHighlights();
  const attacker=G.pieces.find(p=>p.uid===move.piece.uid);
- if(netOnline()&&!NET.applying&&attacker.side===NET.mySide)netSend({t:'lance',kind:'move',uid:attacker.uid,toR:move.toR,toC:move.toC,promo:move.promo||null,promoPoke:move.promoPoke||null});
+ if(netOnline()&&!NET.applying&&attacker.side===gameSide())netSend({t:'lance',kind:'move',uid:attacker.uid,toR:move.toR,toC:move.toC,promo:move.promo||null,promoPoke:move.promoPoke||null});
  const captures=move.captures.map(cap=>G.pieces.find(p=>p.uid===cap.uid)).filter(Boolean);
  const shielded=captures.filter(p=>p.shield);
  const atkEl=pieceEls[attacker.uid];
@@ -3690,7 +3953,7 @@ async function finishBoardTurn(attacker,totalCaptures){
  }else G.turn=next;
  if(!G.over&&cfg.game==='xadrez'&&inCheck(G.pieces,G.turn))sfx('check');
  G.busy=false;updateHUD();renderHighlights();
- if(netOnline()&&!NET.applying&&moverSide===NET.mySide)netSend({t:'estado',estado:boardSnapshot()});
+ if(netOnline()&&!NET.applying&&moverSide===gameSide())netSend({t:'estado',estado:boardSnapshot()});
  if(!G.over&&cfg.opp==='cpu'&&G.turn===1)setTimeout(aiTurn,560);
 }
 /* um clique no sinal = uma captura, na hora. Se der pra continuar comendo,
@@ -3700,7 +3963,7 @@ async function performDamasStep(step){
  if(G.busy||G.over)return;
  G.busy=true;
  const attacker=G.pieces.find(p=>p.uid===step.piece.uid);
- if(netOnline()&&!NET.applying&&attacker.side===NET.mySide)netSend({t:'lance',kind:'damas-step',uid:attacker.uid,toR:step.toR,toC:step.toC});
+ if(netOnline()&&!NET.applying&&attacker.side===gameSide())netSend({t:'lance',kind:'damas-step',uid:attacker.uid,toR:step.toR,toC:step.toC});
  const victim=G.pieces.find(p=>p.uid===step.captures[0].uid);
  const prev=G.chain,count=(prev?prev.count:0)+1;
  const fromR=prev?prev.fromR:attacker.r,fromC=prev?prev.fromC:attacker.c;
@@ -3731,7 +3994,7 @@ async function performDamasStep(step){
  if(cont.length){
   G.selected=attacker;G.legal=cont;G.busy=false;
   renderHighlights();updateHUD();
-  if(netOnline()&&!NET.applying&&attacker.side===NET.mySide)netSend({t:'estado',estado:boardSnapshot()});
+  if(netOnline()&&!NET.applying&&attacker.side===gameSide())netSend({t:'estado',estado:boardSnapshot()});
   return;
  }
  await closeDamasChain();
@@ -3746,6 +4009,7 @@ async function closeDamasChain(){
  await finishBoardTurn(attacker,chain.count);
 }
 function stopChain(){
+ if(tvIsTV())return;
  if(!G||G.busy||G.over||!G.chain||!isHumanTurn())return;
  if(netOnline()&&!NET.applying)netSend({t:'lance',kind:'damas-stop'});
  sfx('select');closeDamasChain();
@@ -3761,6 +4025,7 @@ async function aiTurn(){
  if(move)await performMove(move);
 }
 function hintMove(){
+ if(tvIsTV())return;
  if(!G||G.busy||G.over||!isHumanTurn())return;
  if(G.chain){toast('💡 Toque no sinalzinho pra continuar comendo, ou em ✓ Parar aqui.');sfx('select');return}
  const move=aiChoose(G.turn,'dificil'); /* dica pensa forte, independente do nível do rival */
@@ -3780,16 +4045,17 @@ function hintMove(){
  toast(`💡 Que tal mover ${pokeName(p.poke)} pra casa destacada?`);sfx('select');
 }
 function confirmResign(){
+ if(tvIsTV()){tvBackToLobby();return}
  if(!G||G.over)return;
  if(Date.now()-resignArm<3200){resignArm=0;
-  if(netOnline()){netSend({t:'desistiu'});endGame(1-NET.mySide,'Você desistiu da batalha.')}
+  if(netOnline()){netSend({t:'desistiu'});endGame(1-gameSide(),'Você desistiu da batalha.')}
   else endGame(cfg.opp==='cpu'?1:1-G.turn,sideName(cfg.opp==='cpu'?0:G.turn)+' desistiu da batalha.')}
  else{resignArm=Date.now();toast('🏳️ Toque em Desistir de novo pra confirmar')}
 }
 function endGame(winner,reason){
  if(G.over)return;
  G.over=true;G.winner=winner;G.draw=winner===null;G.chain=null;G.cpuSignal=null;G.endReason=reason;
- const prize=G.draw?40:netOnline()?(winner===NET.mySide?120:30):(cfg.opp==='2p'||winner===0)?120:30;
+ const prize=tvIsTV()?0:G.draw?40:netOnline()?(winner===gameSide()?120:30):(cfg.opp==='2p'||winner===0)?120:30;
  G.earned+=prize;setCoins(coins+prize);
  showBoardWin();
 }
@@ -3797,15 +4063,16 @@ function showBoardWin(){
  updateHUD();renderBoard();
  const winner=G.winner;
  const art=G.draw?25:(cfg.game==='xadrez'?chessPoke(winner,'king'):(winner===0?cfg.teamA:cfg.teamB)[0]);
- const iWonBoard=!G.draw&&(netOnline()?winner===NET.mySide:cfg.opp==='2p'||winner===0);
+ const iWonBoard=!G.draw&&(tvIsTV()?true:netOnline()?winner===gameSide():cfg.opp==='2p'||winner===0);
  $('winModal').classList.toggle('unoWin',iWonBoard);
  if(iWonBoard)spawnWinFx();else $('winFx').innerHTML='';
  $('winArt').src=pokeImg(art);
- $('winTitle').textContent=G.draw?'Empate!':netOnline()?(winner===NET.mySide?'🎉 Vitória!':'Derrota...'):cfg.opp==='cpu'?(winner===0?'🎉 Vitória!':'Derrota...'):('🏆 '+sideName(winner)+' venceu!');
- $('winText').textContent=(G.endReason||'')+((cfg.opp==='cpu'&&winner===1)||(netOnline()&&winner!==NET.mySide&&!G.draw)?' Não desanima: revanche?':'');
- $('winCoins').textContent=`🪙 +${G.earned} moedas nesta partida`;
+ $('winTitle').textContent=G.draw?'Empate!':tvIsTV()?('🏆 '+tvName(winner)+' venceu!'):netOnline()?(winner===gameSide()?'🎉 Vitória!':'Derrota...'):cfg.opp==='cpu'?(winner===0?'🎉 Vitória!':'Derrota...'):('🏆 '+sideName(winner)+' venceu!');
+ $('winText').textContent=(G.endReason||'')+(!tvIsTV()&&((cfg.opp==='cpu'&&winner===1)||(netOnline()&&winner!==gameSide()&&!G.draw))?' Não desanima: revanche?':'');
+ $('winCoins').textContent=tvIsTV()?'📺 Partida na TV de '+tvName(0)+' × '+tvName(1):`🪙 +${G.earned} moedas nesta partida`;
+ tvWinButtons();
  $('winAgainBtn').onclick=()=>{closeModal('winModal');netRevanche('board')};
- sfx(G.draw?'coin':(netOnline()?winner!==NET.mySide:winner===1&&cfg.opp==='cpu')?'error':'win');
+ sfx(G.draw?'coin':(tvIsTV()?false:netOnline()?winner!==gameSide():winner===1&&cfg.opp==='cpu')?'error':'win');
  setTimeout(()=>openModal('winModal'),650);
 }
 /* ---------- SOUND ---------- */
@@ -4338,7 +4605,7 @@ function startUno(){
   const assumido=!!(netOnline()&&hi!=null&&NET.unoAssumidos&&NET.unoAssumidos.includes(hi));
   let av=null;
   if(netOnline()&&hi!=null){
-   av=hi===0?playerAvatar:((NET.unoAvatarsByHuman&&NET.unoAvatarsByHuman[hi])||(NET.guestAvatars&&NET.unoPapeis&&NET.guestAvatars[String(NET.unoPapeis[hi])])||(hi===1?NET.guestAvatar:null));
+   av=(hi===0&&!tvIsTV())?playerAvatar:((NET.unoAvatarsByHuman&&NET.unoAvatarsByHuman[hi])||(NET.guestAvatars&&NET.unoPapeis&&NET.guestAvatars[String(NET.unoPapeis[hi])])||(hi===1?NET.guestAvatar:null));
    if(av&&isAvatarId(av)){usedAv.push(av);return{name:unoHumanLabel(hi),isCPU:assumido,hand:[],avatar:av,shouted:false,eliminated:false,place:null,outReason:null,humano:hi,papel:NET.unoPapeis?NET.unoPapeis[hi]:null,assumido:assumido}}
    av=null;
   }
@@ -4350,7 +4617,7 @@ function startUno(){
  });
  /* online: todo computador (inclusive lugar assumido) é 🖥️ + número, sem repetir */
  if(netOnline()){let cpuN=0;players.forEach(pl=>{if(pl.isCPU)pl.name='Computador '+(++cpuN)})}
- if(netOnline()&&players[NET.unoSeat])players[NET.unoSeat].name='Você';
+ if(netOnline()&&!tvIsTV()&&players[NET.unoSeat])players[NET.unoSeat].name='Você';
  U={players,deck:buildUnoDeck(cfg.unoSuper),discard:[],curType:'fire',dir:1,turn:0,viewer:netOnline()?NET.unoSeat:0,busy:false,over:false,
     superMode:!!cfg.unoSuper,placements:[],elimOrder:[],ranking:null,winner:null,prizeNote:'',passStreak:[],endByDeck:false,
     drawnId:null,pendingWild:null,pendingWildCards:null,pendingShout:null,catchTarget:null,pendingDraw:null,selIds:[],msg:'',earned:0,revealed:cfg.unoHumans===1||netOnline()};
@@ -4399,17 +4666,18 @@ function renderUno(){
  if(!U)return;
  $('unoHand').classList.remove('handBusy');
  const viewer=U.viewer, cur=U.players[U.turn], hand=U.players[viewer].hand;
- const myTurn=!U.over&&!U.busy&&U.turn===viewer&&U.revealed&&!U.players[viewer].isCPU&&!U.players[viewer].eliminated;
+ const myTurn=!tvIsTV()&&!U.over&&!U.busy&&U.turn===viewer&&U.revealed&&!U.players[viewer].isCPU&&!U.players[viewer].eliminated;
  const hasPlayable=myTurn&&hand.some(card=>unoPlayable(card)&&(!U.drawnId||U.drawnId===card.id));
  const bal=$('unoBalloon');
  bal.className='turnBalloon'+(U.over?'':(myTurn?' myTurn':cur.isCPU?' enemy':''))+((myTurn&&cfg.unoHumans>1&&!netOnline())?' long':'');
- bal.textContent=U.over?(U.players[U.winner]?U.players[U.winner].name+' venceu!':'Partida encerrada!'):
+ bal.textContent=tvIsTV()?(U.over?(U.players[U.winner]?U.players[U.winner].name+' venceu!':'Partida encerrada!'):('⭐ Vez de '+cur.name+'!')):
+  U.over?(U.players[U.winner]?U.players[U.winner].name+' venceu!':'Partida encerrada!'):
   (U.players[viewer].outReason==='win'?'Você ficou em '+U.players[viewer].place+'º lugar — assistindo a mesa…':
   (U.players[viewer].eliminated?'Você foi eliminado — assistindo a mesa…':
   ((cfg.unoHumans===1||netOnline())?(U.turn===viewer?'⭐ Sua vez!':'Vez do '+cur.name+'…'):(cur.isCPU?'Vez do '+cur.name+'…':'⭐ '+cur.name+', sua vez!'))));
  $('unoOpps').className='unoOpps'+(U.players.length>4?' many':'');
  $('unoOpps').innerHTML=U.players.map((p,i)=>{
-  if(i===viewer)return '';
+  if(i===viewer&&!tvIsTV())return '';
   return `<div class="oppPanel ${i===U.turn&&!U.over&&!p.eliminated?'active':''}${p.outReason==='win'?' placed':p.eliminated?' elim':''}" id="oppPanel${i}">
    ${p.outReason==='win'?'<div class="placeBadge">'+p.place+'º LUGAR</div>':p.eliminated?'<div class="elimBadge">ELIMINADO</div>':(p.hand.length===1?(p.shouted?'<div class="oppUno">UNO!</div>':'<div class="oppUno catchable">1 CARTA!</div>'):'')}
    <img class="av" src="${pokeImg(p.avatar)}" alt="${pokeName(p.avatar)}">
@@ -4434,7 +4702,7 @@ function renderUno(){
  const badge=$('unoTypeBadge');
  badge.innerHTML=canAccept?`<span class="stackBadge">ACUMULADO +${U.pendingDraw.total}</span>`:'';
  badge.style.display=canAccept?'flex':'none';
- $('unoMsg').innerHTML=unoMsgHTML(U.msg);
+ $('unoMsg').innerHTML=unoMsgHTML(tvIsTV()?String(U.msg||'').split('Você').join(unoHumanLabel(0)):U.msg);
  const handEl=$('unoHand');
  if(U.selIds&&U.selIds.length&&(U.turn!==viewer||U.busy||U.over||!U.revealed))U.selIds=[];
  const selCards=unoSelCards(), selIds=new Set(selCards.map(c=>c.id)), selLead=selCards[0]||null;
@@ -5055,7 +5323,7 @@ async function playUnoCards(idx,cards,chosenType,sources,opts){
   next=unoStep(victim,U.dir);
   U.msg='◐ Roleta de Tipo! '+U.players[victim].name+' comprou '+got+' carta'+(got===1?'':'s')+' até sair '+ct.icon+' '+ct.pt+' — e perdeu a vez!';
   unoBanner('ROLETA! +'+got+' PRA '+U.players[victim].name.toUpperCase()+'!','#8b3fd9');sfx('power');renderUno();
-  const dest=victim===U.viewer?$('unoHand'):oppCardRect(victim);
+  const dest=(victim===U.viewer&&!tvIsTV())?$('unoHand'):oppCardRect(victim);
   for(let k=0;k<Math.min(got,4);k++)await flyUnoCard($('drawPile'),null,dest,true,{duration:340});
   renderUno();await wait(420);
  }else if(U.superMode&&card.kind==='num'&&card.val===7){
@@ -5087,7 +5355,7 @@ async function playUnoCards(idx,cards,chosenType,sources,opts){
   U.msg=gotRocket?'🚀 Equipe Rocket! Todos compraram +'+(2*n)+' — menos '+p.name+'!':'🚀 Equipe Rocket!';
   unoBanner(gotRocket?'EQUIPE ROCKET! +'+(2*n)+' PRA TODOS':'EQUIPE ROCKET!','#454b6e');sfx('power');renderUno();
   for(const i of others){
-   const dest=i===U.viewer?$('unoHand'):oppCardRect(i);
+   const dest=(i===U.viewer&&!tvIsTV())?$('unoHand'):oppCardRect(i);
    for(let k=0;k<Math.min(n,3);k++)await flyUnoCard($('drawPile'),null,dest,true,{duration:380});
   }
   renderUno();await wait(420);
@@ -5273,7 +5541,7 @@ async function unoTakePendingDraw(idx){
   :'💥 '+p.name+' comprou +'+gotN+' e perdeu a vez!';
  unoBanner('+'+gotN+' PRA '+p.name.toUpperCase()+'!','#e3350d');sfx('power');
  renderUno();
- const dest=idx===U.viewer?$('unoHand'):oppCardRect(idx);
+ const dest=(idx===U.viewer&&!tvIsTV())?$('unoHand'):oppCardRect(idx);
  for(let i=0;i<Math.min(gotN,4);i++)await flyUnoCard($('drawPile'),null,dest,true,{duration:320});
  renderUno();await wait(420);
  U.busy=false;U._takingDraw=false;
@@ -5531,6 +5799,7 @@ function unoPlacePrize(place){
 /* moedas deste aparelho: online vale a MINHA colocação; no mesmo aparelho, somam os
    prêmios de pódio das pessoas (computador não gera moeda; ninguém no pódio = 30) */
 function unoAwardPrize(){
+ if(tvIsTV())return{coins:0,note:''};
  if(netOnline()){
   const place=unoPlaceOf(NET.unoSeat);
   return{coins:unoPlacePrize(place),note:'Você ficou em '+place+'º lugar: +'+unoPlacePrize(place)+' moedas'};
@@ -5560,18 +5829,19 @@ function showUnoWin(){
  const winner=ranking[0];
  const myPlace=netOnline()?unoPlaceOf(NET.unoSeat):(cfg.unoHumans===1?unoPlaceOf(0):null);
  const humanPodium=U.players.some((p,i)=>!p.isCPU&&unoPlaceOf(i)<=3);
- const iWon=netOnline()?myPlace===1:(cfg.unoHumans===1?myPlace===1:!U.players[winner].isCPU);
- const celebrate=netOnline()?myPlace<=3:(cfg.unoHumans===1?myPlace<=3:humanPodium);
+ const iWon=tvIsTV()?true:netOnline()?myPlace===1:(cfg.unoHumans===1?myPlace===1:!U.players[winner].isCPU);
+ const celebrate=tvIsTV()?true:netOnline()?myPlace<=3:(cfg.unoHumans===1?myPlace<=3:humanPodium);
  $('winModal').classList.toggle('unoWin',celebrate);
  $('winArt').src=pokeImg(U.players[winner].avatar);
- $('winTitle').textContent=(netOnline()||cfg.unoHumans===1)
+ $('winTitle').textContent=tvIsTV()?(U.players[winner].name+' venceu!')
+  :(netOnline()||cfg.unoHumans===1)
   ?(myPlace===1?'Vitória!':myPlace<=3?myPlace+'º lugar!':'Derrota...')
   :(U.players[winner].name+' venceu!');
  const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
  const medals=['🥇','🥈','🥉'];
  const podium=ranking.map((idx,i)=>{
   const place=i+1,p=U.players[idx];
-  const name=netOnline()&&idx===NET.unoSeat?'Você':unoDisplayText(p.name);
+  const name=netOnline()&&!tvIsTV()&&idx===NET.unoSeat?'Você':unoDisplayText(p.name);
   return '<div>'+(medals[i]||'▫️')+' <b>'+place+'º</b> '+esc(name)
    +(place<=3?' <span class="wpCoins">+'+unoPlacePrize(place)+' moedas</span>':'')
    +(p.outReason==='elim25'?' <span class="wpCoins">(eliminado)</span>':'')
@@ -5579,8 +5849,10 @@ function showUnoWin(){
  }).join('');
  const reason=U.endReason?unoDisplayText(U.endReason):(U.players[winner].name+' esvaziou a mão e gritou UNO até o fim!');
  $('winText').innerHTML=esc(reason)+'<div class="winPodium">'+podium+'</div>';
- $('winCoins').innerHTML='<img src="assets/moeda-pikachu.webp" alt="">+'+U.earned+' moedas nesta partida'
+ $('winCoins').innerHTML=tvIsTV()?'📺 Uno na TV — parabéns pra mesa inteira!'
+  :'<img src="assets/moeda-pikachu.webp" alt="">+'+U.earned+' moedas nesta partida'
   +(U.prizeNote?'<span class="winPrizeNote">'+esc(U.prizeNote)+'</span>':'');
+ tvWinButtons();
  /* efeito de vitória equipado na loja caindo no cartão */
  if(celebrate)spawnWinFx();else $('winFx').innerHTML='';
  $('winAgainBtn').onclick=()=>{closeModal('winModal');netRevanche('uno')};
@@ -5588,6 +5860,7 @@ function showUnoWin(){
  setTimeout(()=>openModal('winModal'),700);
 }
 function resignUno(){
+ if(tvIsTV()){tvBackToLobby();return}
  if(!U||U.over)return;
  if(Date.now()-resignArm<3200){
   resignArm=0;
@@ -5649,10 +5922,12 @@ function navalNewPlayer(name,isCPU){
 function startNaval(){
  const players=cfg.opp==='cpu'
   ?[navalNewPlayer('Você',false),navalNewPlayer('Computador',true)]
-  :netOnline()
-   ?[0,1].map(i=>navalNewPlayer(i===NET.mySide?'Você':partnerName(),false))
+  :tvIsTV()
+   ?[0,1].map(i=>navalNewPlayer(tvName(i),false))
+   :netOnline()
+   ?[0,1].map(i=>navalNewPlayer(i===gameSide()?'Você':partnerName(),false))
    :[navalNewPlayer('Jogador 1',false),navalNewPlayer('Jogador 2',false)];
- const me=netOnline()?NET.mySide:0;
+ const me=netOnline()?gameSide():0;
  if(netOnline()){NET.navalReadyMe=false;NET.navalReadyPartner=false}
  N={players,phase:'place',placing:me,viewer:me,turn:0,selShip:-1,lastShip:-1,popShip:-1,shakeShip:-1,
     view:'enemy',busy:false,over:false,earned:0,msg:'',winner:null,shot:null,impact:null,justSunk:null};
@@ -5797,26 +6072,26 @@ function renderNaval(){
  if(!N)return;
  const bal=$('navalBalloon');
  const placing=N.phase==='place';
- const myTurnNaval=!placing&&!N.over&&!N.busy&&N.turn===N.viewer&&!N.players[N.viewer].isCPU;
+ const myTurnNaval=!tvIsTV()&&!placing&&!N.over&&!N.busy&&N.turn===N.viewer&&!N.players[N.viewer].isCPU;
  if(placing){
   bal.className='turnBalloon myTurn long';
-  bal.textContent='⚓ '+((cfg.opp==='cpu'||netOnline())?'Esconda sua frota':N.players[N.placing].name+': esconda sua frota');
+  bal.textContent='⚓ '+(tvIsTV()?'Escondendo as frotas…':(cfg.opp==='cpu'||netOnline())?'Esconda sua frota':N.players[N.placing].name+': esconda sua frota');
  }else if(N.over){
   bal.className='turnBalloon';bal.textContent='🏆 '+N.players[N.winner].name+' venceu!';
  }else{
   const cur=N.players[N.turn];
   bal.className='turnBalloon'+(myTurnNaval?' myTurn long':cur.isCPU?' enemy':'');
-  bal.textContent=netOnline()?(N.turn===N.viewer?'⭐ Sua vez! Joga a Pokébola!':'Vez do amigo…'):cfg.opp==='cpu'?(N.turn===0?'⭐ Sua vez! Joga a Pokébola!':'Computador jogando…'):('⭐ '+cur.name+', sua vez!');
+  bal.textContent=tvIsTV()?('⭐ Vez de '+cur.name+'!'):netOnline()?(N.turn===N.viewer?'⭐ Sua vez! Joga a Pokébola!':'Vez do amigo…'):cfg.opp==='cpu'?(N.turn===0?'⭐ Sua vez! Joga a Pokébola!':'Computador jogando…'):('⭐ '+cur.name+', sua vez!');
  }
  /* tabuleiro */
  $('navalBoard').classList.toggle('battle',!placing);
  const targetIdx=placing?N.placing:(N.view==='enemy'?1-N.viewer:N.viewer);
  const target=N.players[targetIdx];
- const showShips=placing||targetIdx===N.viewer;
+ const showShips=!tvIsTV()&&(placing||targetIdx===N.viewer); /* na TV só aparece navio afundado */
  let cellsHTML='';
  for(let r=0;r<NAVAL_SIZE;r++)for(let c=0;c<NAVAL_SIZE;c++){
   const key=r+','+c, shot=target.incoming[key];
-  const targetable=placing?(N.selShip>=0&&!N.players[N.placing].ships[N.selShip].placed):(!N.over&&!N.busy&&N.view==='enemy'&&N.turn===N.viewer&&!N.players[N.viewer].isCPU&&!shot);
+  const targetable=!tvIsTV()&&(placing?(N.selShip>=0&&!N.players[N.placing].ships[N.selShip].placed):(!N.over&&!N.busy&&N.view==='enemy'&&N.turn===N.viewer&&!N.players[N.viewer].isCPU&&!shot));
   cellsHTML+=`<button class="ncell${shot?' '+shot:''}${targetable?' targetable':''}" onclick="navalCellTap(${r},${c})" aria-label="${navalCoord(r,c)}">${navalMarkHTML(shot)}</button>`;
  }
  const overlays=navalShipsHTML(targetIdx,showShips,placing);
@@ -5838,6 +6113,16 @@ function renderNaval(){
     <button class="roundTool" onclick="navalClear()" aria-label="Tirar todos do mar" title="Limpar">🧹</button>
     <button class="readyBtn${allPlaced?'':' waiting'}" id="navalReady" onclick="navalReady()" aria-label="${allPlaced?'Pronto pra batalha':placedCount+' de 5 no mar'}" title="${allPlaced?'Pronto pra batalha':placedCount+' de 5 no mar'}">${allPlaced?'⚔️':'●'.repeat(placedCount)+'○'.repeat(5-placedCount)}</button>
    </div>`;
+ }else if(tvIsTV()){
+  const fleetChipsTv=pl=>pl.ships.map(s=>`
+    <div class="fleetChip${navalSunk(s)?' sunk':''}" title="${s.name}"><img src="${pokeImg(s.poke)}" alt="${s.name}">
+     <div class="pips">${s.hits.map(h=>h?'✕':'●').join('')}</div></div>`).join('');
+  panel.innerHTML=`
+   <div class="unoMsg">${N.msg||''}</div>
+   <div class="navalSideLbl">🎯 Frota de ${escHTML(tvName(0))}</div>
+   <div class="fleetStatus">${fleetChipsTv(N.players[0])}</div>
+   <div class="navalSideLbl">🎯 Frota de ${escHTML(tvName(1))}</div>
+   <div class="fleetStatus">${fleetChipsTv(N.players[1])}</div>`;
  }else{
   const enemy=N.players[1-N.viewer], mine=N.players[N.viewer];
   const fleetChips=pl=>pl.ships.map(s=>`
@@ -6012,6 +6297,7 @@ function navalClear(){
 }
 function navalView(v){if(N.busy)return;N.view=v;sfx('select');renderNaval()}
 function navalCellTap(r,c){
+ if(tvIsTV())return;
  if(!N||N.busy||N.over)return;
  if(N.phase==='place'){
   const p=N.players[N.placing];
@@ -6058,7 +6344,7 @@ async function navalFire(attackerIdx,r,c){
  if(N.busy||N.over)return;
  N.busy=true;
  const defender=N.players[1-attackerIdx], attacker=N.players[attackerIdx];
- if(netOnline()&&!NET.applying&&attackerIdx===NET.mySide)netSend({t:'naval-tiro',r:r,c:c});
+ if(netOnline()&&!NET.applying&&attackerIdx===gameSide())netSend({t:'naval-tiro',r:r,c:c});
  if(cfg.opp==='cpu')N.view=attackerIdx===0?'enemy':'mine';
  else if(netOnline())N.view=attackerIdx===N.viewer?'enemy':'mine';
  else N.view='enemy';
@@ -6104,8 +6390,13 @@ async function navalFire(attackerIdx,r,c){
  const next=1-attackerIdx;
  N.turn=next;N.busy=false;
  if(netOnline()){
-  N.view=next===N.viewer?'enemy':'mine';
-  N.msg=next===N.viewer?'Sua vez! Toque numa casa pra jogar a Pokébola. 🎯':'Vez do amigo jogar a Pokébola…';
+  if(tvIsTV()){
+   /* a TV continua olhando o mar de quem levou o tiro */
+   N.msg='🎯 Vez de '+N.players[next].name+' jogar a Pokébola!';
+  }else{
+   N.view=next===N.viewer?'enemy':'mine';
+   N.msg=next===N.viewer?'Sua vez! Toque numa casa pra jogar a Pokébola. 🎯':'Vez do amigo jogar a Pokébola…';
+  }
   renderNaval();return;
  }
  if(cfg.opp==='cpu'){
@@ -6199,25 +6490,27 @@ async function cpuNavalTurn(){
 function endNaval(winner,reason){
  if(N.over)return;
  N.over=true;N.winner=winner;
- const prize=netOnline()?(winner===NET.mySide?150:40):(cfg.opp==='cpu'&&winner!==0)?40:150;
+ const prize=tvIsTV()?0:netOnline()?(winner===gameSide()?150:40):(cfg.opp==='cpu'&&winner!==0)?40:150;
  N.earned+=prize;setCoins(coins+prize);
  renderNaval();
- const iWonNaval=netOnline()?winner===NET.mySide:cfg.opp==='2p'||winner===0;
+ const iWonNaval=tvIsTV()?true:netOnline()?winner===gameSide():cfg.opp==='2p'||winner===0;
  $('winModal').classList.toggle('unoWin',iWonNaval);
  if(iWonNaval)spawnWinFx();else $('winFx').innerHTML='';
  $('winArt').src=pokeImg(130);
- $('winTitle').textContent=netOnline()?(winner===NET.mySide?'🎉 Vitória!':'Derrota...'):cfg.opp==='cpu'?(winner===0?'🎉 Vitória!':'Derrota...'):('🏆 '+N.players[winner].name+' venceu!');
+ $('winTitle').textContent=tvIsTV()?('🏆 '+N.players[winner].name+' venceu!'):netOnline()?(winner===gameSide()?'🎉 Vitória!':'Derrota...'):cfg.opp==='cpu'?(winner===0?'🎉 Vitória!':'Derrota...'):('🏆 '+N.players[winner].name+' venceu!');
  $('winText').textContent=reason||(N.players[winner].name+' afundou a frota rival inteira!');
- $('winCoins').textContent='🪙 +'+N.earned+' moedas nesta batalha';
+ $('winCoins').textContent=tvIsTV()?'📺 Batalha Naval na TV de '+tvName(0)+' × '+tvName(1):'🪙 +'+N.earned+' moedas nesta batalha';
+ tvWinButtons();
  $('winAgainBtn').onclick=()=>{closeModal('winModal');netRevanche('naval')};
- sfx(netOnline()?winner!==NET.mySide?'error':'win':cfg.opp==='cpu'&&winner!==0?'error':'win');
+ sfx(tvIsTV()?'win':netOnline()?winner!==gameSide()?'error':'win':cfg.opp==='cpu'&&winner!==0?'error':'win');
  setTimeout(()=>openModal('winModal'),750);
 }
 function resignNaval(){
+ if(tvIsTV()){tvBackToLobby();return}
  if(!N||N.over)return;
  if(Date.now()-resignArm<3200){
   resignArm=0;
-  const loser=netOnline()?NET.mySide:cfg.opp==='cpu'?0:(N.phase==='place'?N.placing:N.turn);
+  const loser=netOnline()?gameSide():cfg.opp==='cpu'?0:(N.phase==='place'?N.placing:N.turn);
   if(netOnline())netSend({t:'desistiu'});
   endNaval(1-loser,N.players[loser].name+' desistiu da batalha.');
  }else{resignArm=Date.now();toast('🏳️ Toque em Desistir de novo pra confirmar')}
@@ -7811,7 +8104,7 @@ function bMpRecord(passed){
  const existing=pl.scores.find(x=>x.ante===B.ante&&x.blind===B.blindIdx&&(x.attempt||0)===attempt);
  if(existing)return existing;
  const rec={ante:B.ante,blind:B.blindIdx,score:B.roundScore,passed:passed,attempt:attempt,
-  bones:bIsCoop()&&bHasJoker('mrbones'),side:BMP.online?NET.mySide:BMP.turn};
+  bones:bIsCoop()&&bHasJoker('mrbones'),side:BMP.online?gameSide():BMP.turn};
  pl.scores.push(rec);
  if(BMP.online)netSend({t:'b-score',ante:rec.ante,blind:rec.blind,score:rec.score,passed:rec.passed,attempt:rec.attempt,bones:rec.bones,side:rec.side});
  return rec;
@@ -7897,7 +8190,7 @@ function bCoopEvaluate(ante,blind){
  if(!pass&&sum>=meta*0.25&&recs.some(r=>r.bones)){
   pass=true;bonesSave=true;
   const chosen=recs.filter(r=>r.bones).sort((a,b)=>(a.side||0)-(b.side||0))[0];
-  if(BMP.online){if(chosen.side===NET.mySide)B.jokers=B.jokers.filter(j=>j.id!=='mrbones')}
+  if(BMP.online){if(chosen.side===gameSide())B.jokers=B.jokers.filter(j=>j.id!=='mrbones')}
   else{const st=BMP.players[chosen.side||0].state;if(st)st.jokers=st.jokers.filter(j=>j.id!=='mrbones')}
  }
  recs.forEach(r=>r.passed=pass);
@@ -8295,6 +8588,7 @@ function bCashoutHTML(){
 }
 function renderBalatro(){
  const body=$('bBody');if(!body)return;
+ if(tvIsTV()&&TV.bal){tvRenderBalatro();return}
  const anteEl=$('bAnte'),moneyEl=$('bMoney');
  if(!B){
   anteEl.innerHTML=POKE_CARD_ICO+'Balatrão';
@@ -8417,6 +8711,7 @@ function renderBalatro(){
  else if(B.phase==='over'){html+=bEndHTML(false)}
  else if(B.phase==='win'){html+=bEndHTML(true)}
  body.innerHTML=html;
+ tvBalSendLive();
  const phaseKey=B.phase+(BMP&&BMP.over?'-mpend':'');
  if(bLastPhase!==phaseKey){bLastPhase=phaseKey;body.classList.remove('bPhaseIn');void body.offsetWidth;body.classList.add('bPhaseIn')}
  if(B._drew){B._drew=false;sfx('deal')}
@@ -8580,6 +8875,667 @@ setCoins(800);applyScenario();
    Compartilhado o placar trocado e a contribuicao de cada um pra
    soma da dupla contra a meta gigante (com tentativa e Sr. Ossos);
    os dois conferem a soma e os coracoes do mesmo jeito. */
+/* ================= MODO TV =================
+   A TV abre o jogo, cria a sala e vira a tela grande + autoridade da
+   partida; cada celular entra como CONTROLE pelo código/QR e joga na
+   tela dele (mão do Uno e frota do Naval continuam escondidas).
+   A sala é criada como 'uno' no relay porque é o único jogo em que o
+   servidor aceita até 6 lugares (TV + até 5 celulares); o jogo de
+   verdade vai no tv-info/inicio e quem manda é a TV. */
+const TV={role:null,game:'damas',mode:'normal',unoSuper:false,unoCpus:0,bMode:'duel',
+ side:null,papeis:[],nomes:[],avatars:[],started:false,status:'',controllersCache:null,
+ teams:{},navalReady:{},bal:null,qrCode:null,infoAt:0,lastBalLive:''};
+const TV_GAMES=[['damas','🔴 DAMAS'],['xadrez','♟️ XADREZ'],['uno','🃏 UNO'],['naval','⚓ NAVAL'],['balatro','🎴 BALATRÃO']];
+function tvIsTV(){return TV.role==='tv'}
+function tvIsControl(){return TV.role==='controle'}
+function gameSide(){return tvIsControl()&&TV.side!=null?TV.side:NET.mySide}
+function tvGameLabel(g){const f=TV_GAMES.find(x=>x[0]===(g||TV.game));return f?f[1]:'MODO TV'}
+function tvName(side){
+ if(TV.nomes&&TV.nomes[side])return TV.nomes[side];
+ const list=tvPlayerList();return (list[side]&&list[side].nome)||('Jogador '+(side+1));
+}
+function tvControllers(){
+ return rosterRealList().filter(e=>!e.isHost).map(e=>({
+  papel:e.papelRaw!=null?e.papelRaw:e.papel,nome:e.nome||null,avatar:e.avatar||null,present:!!e.present&&!e.saiu}));
+}
+function tvPlayerList(){
+ if(tvIsTV())return tvControllers();
+ if(TV.controllersCache)return TV.controllersCache;
+ return tvControllers();
+}
+function tvLeaderPapel(){
+ const list=tvPlayerList().filter(e=>e.present);
+ return list.length?list[0].papel:null;
+}
+function tvCanControlLobby(){
+ if(tvIsTV())return true;
+ if(!tvIsControl())return false;
+ const leader=tvLeaderPapel();
+ return leader!=null&&papelKey(leader)===papelKey(NET.papel);
+}
+function tvSideFromMsg(msg){
+ const key=senderKey(msg);if(key==null)return null;
+ const idx=(TV.papeis||[]).findIndex(pp=>papelKey(pp)===key);
+ return idx>=0?idx:null;
+}
+function tvReset(){
+ TV.role=null;TV.side=null;TV.started=false;TV.papeis=[];TV.nomes=[];TV.avatars=[];
+ TV.teams={};TV.navalReady={};TV.bal=null;TV.qrCode=null;TV.controllersCache=null;TV.status='';TV.lastBalLive='';
+ document.body.classList.remove('tv','tvControl');
+}
+function openTvHome(){
+ sfx('select');
+ if(TV.role&&NET.codigo){
+  if(TV.started&&tvIsControl()&&TV.side!=null&&TV.side>=0){show({damas:'game',xadrez:'game',uno:'uno',naval:'naval',balatro:'balatro'}[TV.game]||'tvLobby');return}
+  show('tvLobby');renderTvLobby();return;
+ }
+ $('tvHomeStatus').textContent='';
+ $('tvNameInput').value=playerName;
+ $('tvAvatarRow').innerHTML=avatarRowHTML();
+ show('tvHome');
+}
+function tvShowControlForm(){
+ sfx('select');
+ $('tvControlForm').classList.add('on');
+ $('tvNameInput').value=playerName;
+ $('tvAvatarRow').innerHTML=avatarRowHTML();
+ const inp=$('tvCodeInput');if(inp)setTimeout(()=>{try{inp.focus()}catch(e){}},250);
+}
+function tvHomeStatus(txt,isErr){
+ const el=$('tvHomeStatus');if(el){el.textContent=txt||'';el.classList.toggle('err',!!isErr)}
+}
+function tvControlLink(){
+ const code=encodeURIComponent(NET.codigo||'');
+ const srv=new URLSearchParams(location.search).get('servidor');
+ if(srv)return location.href.split('#')[0].split('?')[0]+'?sala='+code+'&controle=1&servidor='+encodeURIComponent(srv);
+ return 'https://pokemon-tabuleiro-coop.onrender.com/entrar?codigo='+code+'&controle=1';
+}
+function openTvAsTv(){
+ if(tvIsTV()&&NET.codigo){show('tvLobby');renderTvLobby();return}
+ if(NET.codigo)leaveNet(true);
+ tvReset();
+ TV.role='tv';document.body.classList.add('tv');
+ cfg.opp='online';NET.mode='online';NET.localAddr=null;NET.bridgeQr=null;NET.mySide=0;
+ NET.pendingGame='uno';NET.unoPeopleChoice=6;NET.unoCpusChoice=0;
+ resetRoom('uno');rosterEnsure('anfitriao',{isHost:true,nome:'TV',present:true});
+ TV.status='⏳ Abrindo a sala da TV… (servidor grátis pode demorar um pouquinho pra acordar)';
+ show('tvLobby');renderTvLobby();sfx('select');
+ /* atualizar a página da TV volta pra MESMA sala, com o mesmo código */
+ let saved=null;try{saved=JSON.parse(localStorage.getItem('pokemon-net')||'null')}catch(e){}
+ if(saved&&saved.tv==='tv'&&saved.codigo&&saved.token&&(saved.papel===0||saved.papel==='0'||saved.papel==='host')){
+  NET.pendingJoin={code:saved.codigo,mode:'online',tv:true};
+  reconnectSaved(saved.codigo,saved);
+  return;
+ }
+ tvCreateRoom();
+}
+function tvCreateRoom(){
+ if(!tvIsTV()||NET.creating)return;
+ NET.creating=true;NET.pendingGame='uno';NET.unoPeopleChoice=6;NET.unoCpusChoice=0;
+ TV.status='⏳ Abrindo a sala da TV… (servidor grátis pode demorar um pouquinho pra acordar)';
+ renderTvLobby();
+ netConnect({t:'criar',jogo:'uno',maxPessoas:6,computadores:0,nome:'TV',jogador:{nome:'TV'},avatar:null});
+}
+function tvJoinFromForm(){
+ const code=cleanNetCode($('tvCodeInput').value);
+ const nm=sanitizeName($('tvNameInput').value);
+ if(nm){playerName=nm;try{localStorage.setItem('pokemon-nome',nm)}catch(e){}}
+ if(code.length!==5){tvHomeStatus('Digite o código de 5 letras que está na TV.',true);sfx('error');return}
+ tvJoinControl(code);
+}
+function tvJoinControl(code){
+ code=cleanNetCode(code);
+ if(tvIsControl()&&NET.codigo===code&&NET.connected){show('tvLobby');renderTvLobby();return}
+ const saved=savedNetSession(code);
+ if(NET.codigo&&NET.codigo!==code)leaveNet(true);
+ tvReset();
+ TV.role='controle';document.body.classList.add('tvControl');
+ cfg.opp='online';NET.mode='online';NET.localAddr=null;NET.bridgeQr=null;NET.mySide=1;NET.pendingGame=null;
+ TV.status='⏳ Entrando como controle na sala '+code+'…';
+ show('tvLobby');renderTvLobby();sfx('select');
+ if(saved&&saved.mode!=='local'){
+  NET.pendingJoin={code:code,mode:'online',controle:true};
+  reconnectSaved(code,saved);
+ }else{
+  resetRoom(null);rosterEnsure('anfitriao',{isHost:true,present:true});
+  netConnect(Object.assign({t:'entrar',codigo:code},netIdentityFields()));
+ }
+ const joinedAt=Date.now();
+ setTimeout(()=>{
+  if(tvIsControl()&&NET.codigo===code&&!TV.infoAt&&Date.now()-joinedAt>=3900){
+   TV.status='⚠️ Essa sala não respondeu como TV. Confira o código na tela da TV e tente de novo.';
+   renderTvLobby();
+  }
+ },4000);
+}
+function tvLeave(){
+ const wasTv=tvIsTV();
+ leaveNet(true);
+ show('menu');applyScenario();sfx('select');
+ toast(wasTv?'📺 Sala da TV fechada.':'📱 Você saiu do controle.');
+}
+function tvExitToHome(msg){
+ leaveNet(false);
+ show('tvHome');
+ tvHomeStatus(msg||'',true);
+ $('tvNameInput').value=playerName;
+ $('tvAvatarRow').innerHTML=avatarRowHTML();
+}
+function tvFullscreen(){
+ sfx('select');
+ try{
+  if(document.fullscreenElement)document.exitFullscreen();
+  else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen();
+ }catch(e){}
+}
+/* ---------- lobby da TV ---------- */
+function tvLobbyState(){
+ return{game:TV.game,mode:TV.mode,unoSuper:TV.unoSuper,unoCpus:TV.unoCpus,bMode:TV.bMode,
+  started:TV.started,status:TV.status,controllers:tvControllers()};
+}
+function tvBroadcastLobby(){
+ if(!tvIsTV()||!NET.codigo)return;
+ netSend({t:'tv-lobby',lobby:tvLobbyState()});
+}
+function tvSendInfo(para){
+ if(!tvIsTV()||para==null)return;
+ netSend({t:'tv-info',para:para,lobby:tvLobbyState()});
+}
+function tvApplyLobbyState(st){
+ if(!st)return;
+ TV.game=st.game||TV.game;TV.mode=st.mode||'normal';TV.unoSuper=!!st.unoSuper;
+ TV.unoCpus=st.unoCpus||0;TV.bMode=st.bMode||'duel';
+ TV.status=(TV.started&&TV.side!=null&&TV.side<0)?'📺 Partida rolando na TV — você está assistindo!'
+  :(st.started||/⚠️/.test(st.status||''))?(st.status||''):'';
+ if(Array.isArray(st.controllers))TV.controllersCache=st.controllers;
+ if(st.started&&!TV.started){/* o inicio chega logo em seguida e começa a partida */}
+ if(!st.started&&TV.started){
+  TV.started=false;NET.started=false;TV.side=null;
+  closeModal('winModal');closeModal('pauseModal');
+  show('tvLobby');
+ }
+ renderTvLobby();
+}
+function renderTvLobby(){
+ const lobby=$('tvLobby');if(!lobby)return;
+ const focusId=document.activeElement&&document.activeElement.id;
+ const ctrls=tvPlayerList();
+ const present=ctrls.filter(e=>e.present);
+ const canCmd=tvCanControlLobby()&&!TV.started;
+ const isTv=tvIsTV();
+ $('tvLobbySub').textContent=isTv
+  ?(TV.started?'Partida rolando na TV!':'Aponte a câmera do celular pro QR ou digite o código')
+  :(TV.started?(TV.side!=null&&TV.side<0?'Você está assistindo 📺':'Partida rolando — jogue por aqui!')
+   :tvCanControlLobby()?'👑 Você manda no lobby: escolha o jogo e comece!':'Aguardando o primeiro celular começar…');
+ $('tvCodeShow').textContent=NET.codigo||'-----';
+ $('tvCodeLbl').textContent=isTv?'Código da TV — digite no celular:':'Código da TV:';
+ $('tvQr').style.display=isTv?'':'none';
+ $('tvLinkShow').style.display=isTv?'':'none';
+ if(isTv&&NET.codigo&&TV.qrCode!==NET.codigo){
+  TV.qrCode=NET.codigo;
+  const qr=$('tvQr');qr.innerHTML='';
+  if(typeof QRCode!=='undefined'){
+   try{new QRCode(qr,{text:tvControlLink(),width:330,height:330,correctLevel:QRCode.CorrectLevel.M})}catch(e){qr.textContent=NET.codigo}
+  }
+  $('tvLinkShow').textContent=tvControlLink().replace('https://','');
+ }
+ const st=$('tvLobbyStatus');
+ st.textContent=TV.status||'';
+ st.classList.toggle('err',/⚠️/.test(TV.status||''));
+ $('tvGames').innerHTML=TV_GAMES.map(([g,lbl])=>
+  `<button class="tvGameBtn${TV.game===g?' sel':''}" id="tvGame-${g}" ${canCmd?'':'disabled'} onclick="tvCmd('game','${g}')">${lbl}</button>`).join('');
+ let opts='';
+ if(TV.game==='damas'||TV.game==='xadrez'){
+  opts=`<div class="tvSecT">Modo</div><div class="tvOpts">
+   <button class="tvOptBtn${TV.mode==='normal'?' sel':''}" ${canCmd?'':'disabled'} onclick="tvCmd('mode','normal')">⭐ NORMAL</button>
+   <button class="tvOptBtn${TV.mode==='extreme'?' sel':''}" ${canCmd?'':'disabled'} onclick="tvCmd('mode','extreme')">⚡ EXTREME</button></div>`;
+ }else if(TV.game==='uno'){
+  const maxCpu=Math.max(0,Math.min(4,6-Math.max(2,present.length)));
+  if(TV.unoCpus>maxCpu)TV.unoCpus=maxCpu;
+  opts=`<div class="tvSecT">Uno</div><div class="tvOpts">
+   <button class="tvOptBtn${!TV.unoSuper?' sel':''}" ${canCmd?'':'disabled'} onclick="tvCmd('super',false)">NORMAL</button>
+   <button class="tvOptBtn${TV.unoSuper?' sel':''}" ${canCmd?'':'disabled'} onclick="tvCmd('super',true)">✨ SUPER</button></div>
+   <div class="tvSecT">🖥️ Computadores na mesa</div><div class="tvOpts">
+   <button class="tvOptBtn" ${canCmd&&TV.unoCpus>0?'':'disabled'} onclick="tvCmd('cpus',-1)" aria-label="Menos computadores">−</button>
+   <button class="tvOptBtn sel" disabled>${TV.unoCpus}</button>
+   <button class="tvOptBtn" ${canCmd&&TV.unoCpus<maxCpu?'':'disabled'} onclick="tvCmd('cpus',1)" aria-label="Mais computadores">+</button></div>`;
+ }else if(TV.game==='balatro'){
+  opts=`<div class="tvSecT">Balatrão</div><div class="tvOpts">
+   <button class="tvOptBtn${TV.bMode!=='coop'?' sel':''}" ${canCmd?'':'disabled'} onclick="tvCmd('bmode','duel')">🤝 DUELO</button>
+   <button class="tvOptBtn${TV.bMode==='coop'?' sel':''}" ${canCmd?'':'disabled'} onclick="tvCmd('bmode','coop')">👹 CHEFÃO COOP</button></div>`;
+ }
+ $('tvOptsBox').innerHTML=opts;
+ const leader=tvLeaderPapel();
+ $('tvPlayers').innerHTML=ctrls.length?ctrls.map((e,i)=>{
+  const nome=e.nome||('Jogador '+(i+1));
+  const mine=tvIsControl()&&papelKey(e.papel)===papelKey(NET.papel);
+  const tags=[];
+  if(leader!=null&&papelKey(e.papel)===papelKey(leader))tags.push('👑 manda no lobby');
+  if(mine)tags.push('você');
+  if(!e.present)tags.push('caiu');
+  else if(TV.started&&TV.game!=='uno'&&i>=2)tags.push('assistindo');
+  return `<div class="tvPlayer${e.present?'':' off'}">${e.avatar&&isAvatarId(e.avatar)?`<img src="${pokeImg(e.avatar)}" alt="">`:'<span style="font-size:34px;padding:0 4px">📱</span>'}<span class="who">${escHTML(nome)}</span>${tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>`;
+ }).join(''):'<div class="tvEmpty">Nenhum celular ainda — aponte a câmera pro QR 📷</div>';
+ const btn=$('tvStartBtn');
+ if(isTv&&!NET.codigo){
+  btn.disabled=false;btn.textContent='↻ TENTAR DE NOVO';btn.onclick=()=>tvCreateRoom();
+ }else{
+  btn.onclick=()=>tvCmdStart();
+  if(TV.started){btn.disabled=true;btn.textContent='▶ PARTIDA ROLANDO'}
+  else if(present.length<2){btn.disabled=true;btn.textContent='▶ COMEÇAR — esperando 2 celulares ('+present.length+'/2)'}
+  else if(!tvCanControlLobby()){btn.disabled=true;btn.textContent='▶ Aguardando o primeiro celular começar…'}
+  else{btn.disabled=false;btn.textContent='▶ COMEÇAR '+tvGameLabel()+' · '+present.length+' celular'+(present.length>1?'es':'')}
+ }
+ $('tvFullBtn').style.display=isTv?'':'none';
+ $('tvLeaveBtn').textContent=isTv?'Fechar a sala':'Sair do controle';
+ if(focusId&&document.activeElement!==$(focusId)){
+  const el=$(focusId);if(el&&!el.disabled&&lobby.classList.contains('on')){try{el.focus()}catch(e){}}
+ }
+}
+function tvCmd(cmd,value){
+ sfx('select');
+ if(tvIsTV()){tvApplyCmd(cmd,value,null);return}
+ if(tvIsControl()&&tvCanControlLobby())netSend({t:'tv-cmd',cmd:cmd,value:value,papel:NET.papel});
+}
+function tvCmdStart(){
+ sfx('select');
+ if(tvIsTV()){tvStart();return}
+ if(tvIsControl()&&tvCanControlLobby())netSend({t:'tv-cmd',cmd:'start',papel:NET.papel});
+}
+function tvApplyCmd(cmd,value,senderPapel){
+ if(!tvIsTV())return;
+ if(senderPapel!=null){
+  const leader=tvLeaderPapel();
+  if(leader==null||papelKey(senderPapel)!==papelKey(leader))return;
+ }
+ if(cmd==='lobby'){tvBackToLobby();return}
+ if(TV.started)return;
+ if(cmd==='game'&&TV_GAMES.some(x=>x[0]===value))TV.game=value;
+ else if(cmd==='mode')TV.mode=value==='extreme'?'extreme':'normal';
+ else if(cmd==='super')TV.unoSuper=!!value;
+ else if(cmd==='cpus')TV.unoCpus=Math.max(0,Math.min(4,TV.unoCpus+(+value||0)));
+ else if(cmd==='bmode')TV.bMode=value==='coop'?'coop':'duel';
+ else if(cmd==='start'){tvStart();return}
+ else return;
+ TV.status='';
+ renderTvLobby();tvBroadcastLobby();
+}
+function tvBackToLobby(){
+ if(!tvIsTV())return;
+ TV.started=false;NET.started=false;NET.starting=false;TV.teams={};TV.navalReady={};TV.bal=null;
+ TV.status='De volta ao lobby — escolha o jogo e comece de novo!';
+ closeModal('winModal');closeModal('pauseModal');
+ show('tvLobby');renderTvLobby();tvBroadcastLobby();
+}
+/* ---------- começar a partida (a TV é a autoridade) ---------- */
+function tvBuildConfig(ctrls){
+ const papeis=ctrls.map(e=>e.papel);
+ const nomes=ctrls.map((e,i)=>e.nome||('Jogador '+(i+1)));
+ const avatars=ctrls.map(e=>e.avatar||null);
+ const coop=TV.bMode==='coop';
+ const bosses=coop
+  ?[bPick(bCoopBossPool(false)).id,bPick(bCoopBossPool(false)).id,bPick(bCoopBossPool(true)).id]
+  :[bPick(B_BOSSES.filter(x=>!x.final)).id,bPick(B_BOSSES.filter(x=>!x.final)).id,bPick(B_BOSSES.filter(x=>x.final)).id];
+ const cpus=TV.game==='uno'?Math.max(0,Math.min(6-ctrls.length,TV.unoCpus)):0;
+ return{game:TV.game,mode:TV.mode,diff:'normal',unoSuper:!!TV.unoSuper,deckId:bDeckChoice,
+  bosses:bosses,bMode:coop?'coop':'duel',partida:Date.now()+'-'+Math.floor(Math.random()*1e9),
+  tv:true,tvPapeis:papeis,nomes:nomes,avatars:avatars,
+  unoHumans:ctrls.length,unoCpus:cpus,papeis:papeis,maxPessoas:6,computadores:cpus};
+}
+function tvStart(){
+ if(!tvIsTV()||TV.started)return false;
+ const ctrls=tvControllers().filter(e=>e.present);
+ if(ctrls.length<2){TV.status='⏳ Precisa de pelo menos 2 celulares na sala pra começar.';renderTvLobby();return false}
+ const c=tvBuildConfig(ctrls);
+ if(!netSend({t:'inicio',config:c})){TV.status='📴 Sem conexão agora — espera reconectar pra começar.';renderTvLobby();return false}
+ TV.started=true;TV.papeis=c.tvPapeis;TV.nomes=c.nomes;TV.avatars=c.avatars;
+ TV.teams={};TV.navalReady={};TV.bal=null;
+ NET.started=true;NET.starting=false;NET.lastConfig=c;NET.lastPartida=c.partida;
+ NET.pendingGame=c.game;NET.roomGame=c.game;NET.partnerIn=true;
+ cfg.game=c.game;cfg.opp='online';cfg.mode=c.mode;
+ closeModal('winModal');closeModal('pauseModal');
+ if(c.game==='damas'||c.game==='xadrez'){
+  NET.myTeamReady=false;NET.partnerTeam=null;NET.boardLive=false;
+  TV.status='⚔️ '+tvName(0)+' e '+tvName(1)+' montando os times nos celulares…';
+  show('tvLobby');renderTvLobby();
+ }else if(c.game==='uno'){
+  cfg.unoHumans=c.unoHumans;cfg.unoCpus=c.unoCpus;cfg.unoSuper=!!c.unoSuper;
+  cfg.unoPlayers=cfg.unoHumans+cfg.unoCpus;
+  NET.unoPapeis=c.papeis.slice();NET.unoAvatarsByHuman=c.avatars.slice();NET.unoNamesByHuman=c.nomes.slice();
+  NET.unoAssumidos=[];NET.unoSeat=0;NET.myHumanIndex=0;
+  const seats=unoSeats();
+  NET.unoHumanSeats=seats.map((st,i)=>st.isCPU?-1:i).filter(i=>i>=0);
+  TV.status='';
+  startUno();
+ }else if(c.game==='naval'){
+  NET.navalReadyMe=false;NET.navalReadyPartner=false;
+  TV.status='⚓ '+tvName(0)+' e '+tvName(1)+' escondendo as frotas nos celulares…';
+  show('tvLobby');renderTvLobby();
+ }else if(c.game==='balatro'){
+  NET.bMode=c.bMode;
+  tvBalInit(c);
+  show('balatro');renderBalatro();
+ }
+ tvBroadcastLobby();
+ sfx('start');
+ return true;
+}
+/* ---------- damas/xadrez na TV ---------- */
+function tvBoardCollectTeam(msg){
+ const side=tvSideFromMsg(msg);
+ if(side==null||side>1||!Array.isArray(msg.team))return;
+ TV.teams[side]=msg.team;
+ const ready=[0,1].filter(i=>TV.teams[i]);
+ if(ready.length<2){
+  TV.status='✅ '+tvName(side)+' montou o time! Aguardando '+tvName(1-side)+'…';
+  renderTvLobby();tvBroadcastLobby();return;
+ }
+ if(cfg.game==='xadrez'){cfg.chessA=TV.teams[0];cfg.chessB=TV.teams[1]}
+ else{cfg.teamA=TV.teams[0];cfg.teamB=TV.teams[1]}
+ NET.boardLive=true;TV.status='';
+ startGame();
+ toast('⚔️ '+tvName(0)+' × '+tvName(1)+' — que vença o melhor!');
+}
+/* ---------- naval na TV ---------- */
+function tvNavalCollect(msg){
+ const side=tvSideFromMsg(msg);
+ if(side==null||side>1||!Array.isArray(msg.ships))return;
+ TV.navalReady[side]=msg.ships;
+ if(!(TV.navalReady[0]&&TV.navalReady[1])){
+  TV.status='✅ '+tvName(side)+' escondeu a frota! Aguardando '+tvName(1-side)+'…';
+  renderTvLobby();tvBroadcastLobby();return;
+ }
+ tvNavalStartBattle();
+}
+function tvNavalStartBattle(){
+ startNaval();
+ [0,1].forEach(side=>{
+  const ships=TV.navalReady[side]||[];
+  ships.forEach((sh,i)=>{
+   const target=N.players[side].ships[i];
+   if(target){target.r=sh.r;target.c=sh.c;target.orient=sh.orient;target.placed=true;target.hits=target.hits.map(()=>false)}
+  });
+ });
+ N.phase='battle';N.turn=0;N.viewer=0;N.view='enemy';
+ N.msg='🎯 '+tvName(0)+' atira primeiro!';
+ TV.status='';
+ renderNaval();
+ toast('⚓ A batalha começou na TV!');
+ sfx('start');
+}
+function tvNavalStateMsg(){
+ if(!N)return null;
+ return{phase:N.phase,turn:N.turn,over:N.over,winner:N.winner,
+  fleets:[0,1].map(side=>N.players[side].ships.map(sh=>({r:sh.r,c:sh.c,orient:sh.orient,placed:sh.placed,hits:sh.hits.slice()}))),
+  incoming:[0,1].map(side=>Object.assign({},N.players[side].incoming))};
+}
+function tvApplyNavalState(st){
+ if(!st||!tvIsControl())return;
+ if(!N)startNaval();
+ [0,1].forEach(side=>{
+  (st.fleets[side]||[]).forEach((sh,i)=>{
+   const target=N.players[side].ships[i];
+   if(target){target.r=sh.r;target.c=sh.c;target.orient=sh.orient;target.placed=!!sh.placed;target.hits=(sh.hits||[]).slice()}
+  });
+  N.players[side].incoming=Object.assign({},st.incoming[side]||{});
+ });
+ N.phase=st.phase;N.turn=st.turn;N.over=!!st.over;N.winner=st.winner;
+ N.viewer=gameSide();N.view='enemy';N.busy=false;
+ NET.navalReadyMe=N.players[gameSide()].ships.every(s=>s.placed);
+ NET.navalReadyPartner=N.players[1-gameSide()].ships.every(s=>s.placed);
+ show('naval');renderNaval();
+}
+/* ---------- balatrão na TV: placar grande ---------- */
+function tvBalInit(c){
+ const bosses=(c.bosses||[]).map(id=>B_BOSSES.find(b=>b.id===id)).filter(Boolean);
+ TV.bal={mode:c.bMode,deckId:c.deckId,bosses:bosses,hearts:3,over:false,coopWon:false,
+  players:[0,1].map(i=>({nome:tvName(i),avatar:(c.avatars||[])[i]||null,scores:[],finished:false,live:null}))};
+ BMP={players:TV.bal.players,turn:0,anteLimit:3,bosses:bosses,over:false,online:true,mode:c.bMode,
+  hearts:3,coopAttempts:{},coopEvaluated:{},coopLast:null,coopWon:false,deckId:c.deckId};
+ B=null;
+}
+function tvBalScore(msg){
+ if(!TV.bal)return;
+ const side=msg.side!=null?msg.side:tvSideFromMsg(msg);
+ if(side==null||side>1)return;
+ const pl=TV.bal.players[side],attempt=msg.attempt||0;
+ if(!pl.scores.some(x=>x.ante===msg.ante&&x.blind===msg.blind&&(x.attempt||0)===attempt))
+  pl.scores.push({ante:msg.ante,blind:msg.blind,score:msg.score,passed:msg.passed,attempt:attempt,bones:!!msg.bones,side:side});
+ pl.live=null;
+ renderBalatro();
+}
+function tvBalLive(msg){
+ if(!TV.bal)return;
+ const side=msg.side!=null?msg.side:tvSideFromMsg(msg);
+ if(side==null||side>1)return;
+ TV.bal.players[side].live={ante:msg.ante,blind:msg.blind,score:msg.score||0,phase:msg.phase||'',hands:msg.hands};
+ if(msg.hearts!=null){TV.bal.hearts=msg.hearts;if(BMP)BMP.hearts=msg.hearts}
+ if(msg.coopAttempts&&BMP)BMP.coopAttempts=msg.coopAttempts;
+ if(msg.over){TV.bal.over=true;TV.bal.coopWon=!!msg.coopWon;if(BMP){BMP.over=true;BMP.coopWon=!!msg.coopWon}}
+ renderBalatro();
+}
+function tvBalFim(msg){
+ if(!TV.bal)return;
+ const side=msg.side!=null?msg.side:tvSideFromMsg(msg);
+ if(side==null||side>1)return;
+ TV.bal.players[side].finished=true;
+ if(Array.isArray(msg.scores))TV.bal.players[side].scores=msg.scores;
+ if(TV.bal.players.every(pl=>pl.finished)){TV.bal.over=true;if(BMP)BMP.over=true;sfx('win')}
+ renderBalatro();
+}
+function tvBalSendLive(){
+ if(!tvIsControl()||TV.game!=='balatro'||!BMP||!BMP.online||!B)return;
+ const payload={t:'tv-b-live',side:gameSide(),ante:B.ante,blind:B.blindIdx,score:B.roundScore||0,
+  phase:B.phase,hands:B.handsLeft,hearts:BMP.hearts,coopAttempts:BMP.coopAttempts,
+  over:!!BMP.over,coopWon:!!BMP.coopWon};
+ const key=JSON.stringify(payload);
+ if(key===TV.lastBalLive)return;
+ TV.lastBalLive=key;
+ netSend(payload);
+}
+function tvRenderBalatro(){
+ const body=$('bBody');if(!body||!TV.bal)return;
+ $('bAnte').innerHTML=POKE_CARD_ICO+'Balatrão na TV';
+ $('bMoney').style.display='none';
+ const bal=TV.bal,coop=bal.mode==='coop';
+ const st=bMpStandings();
+ const lives=bal.players.map(pl=>pl.live);
+ const curAnte=Math.max(1,Math.min(3,Math.max(lives[0]?lives[0].ante:1,lives[1]?lives[1].ante:1)));
+ const curBlind=Math.max(lives[0]&&lives[0].ante===curAnte?lives[0].blind:0,lives[1]&&lives[1].ante===curAnte?lives[1].blind:0);
+ const boss=bal.bosses[curAnte-1];
+ const blindName=curBlind===2?(boss?boss.pt:'Chefão'):curBlind===1?'Insígnia Grande':'Insígnia Pequena';
+ const meta=coop?bCoopMeta(curAnte,curBlind):null;
+ const contrib=bal.players.map((pl,i)=>{
+  const rec=pl.scores.filter(x=>x.ante===curAnte&&x.blind===curBlind).sort((a,b)=>(b.attempt||0)-(a.attempt||0))[0];
+  if(rec)return rec.score;
+  return pl.live&&pl.live.ante===curAnte&&pl.live.blind===curBlind?pl.live.score:null;
+ });
+ const sum=contrib.reduce((a,v)=>a+(v||0),0);
+ const pct=meta?Math.min(100,sum/meta*100):0;
+ const cols=bal.players.map((pl,i)=>{
+  const live=pl.live;
+  const liveTxt=pl.finished?'🏁 terminou os 3 antes'
+   :live?(live.phase==='shop'?'🛒 na loja':live.phase==='blinds'?'🎴 escolhendo a insígnia'
+     :'Ante '+live.ante+' · '+(live.blind===2?'Chefão':live.blind===1?'Insígnia Grande':'Insígnia Pequena')+' · <b>'+bFmt(live.score)+'</b> pts')
+   :'⏳ aguardando…';
+  return `<div class="tvBalPlayer${!pl.finished?' turn':''}">
+   ${pl.avatar&&isAvatarId(pl.avatar)?`<img src="${pokeImg(pl.avatar)}" alt="">`:'<div style="font-size:64px">📱</div>'}
+   <div class="nm">${escHTML(pl.nome)}</div>
+   <div class="pts">${coop?bFmt(st.tot[i])+' pts somados':st.pts[i]+' insígnias · '+bFmt(st.tot[i])+' pts'}</div>
+   <div class="live">${liveTxt}</div></div>`;
+ }).join('<div class="tvBalVs">×</div>');
+ let cells='';
+ for(let ante=1;ante<=3;ante++)for(let blind=0;blind<3;blind++){
+  const a=bal.players[0].scores.filter(x=>x.ante===ante&&x.blind===blind).sort((x,y)=>(y.attempt||0)-(x.attempt||0))[0];
+  const b=bal.players[1].scores.filter(x=>x.ante===ante&&x.blind===blind).sort((x,y)=>(y.attempt||0)-(x.attempt||0))[0];
+  const nm=blind===2?((bal.bosses[ante-1]||{}).pt||'Chefão'):blind===1?'Grande':'Pequena';
+  let val='—';
+  if(coop){if(a||b)val=bFmt((a?a.score:0)+(b?b.score:0))+' / '+bFmt(bCoopMeta(ante,blind))}
+  else if(a||b)val='<span class="'+(a&&b&&a.score>b.score?'win':'')+'">'+(a?bFmt(a.score):'—')+'</span> × <span class="'+(a&&b&&b.score>a.score?'win':'')+'">'+(b?bFmt(b.score):'—')+'</span>';
+  cells+=`<div class="tvBalCell"><div class="h">Ante ${ante} · ${nm}</div>${val}</div>`;
+ }
+ const title=bal.over
+  ?(coop?(bal.coopWon?'👹 A DUPLA VENCEU O CHEFÃO!':'👹 O CHEFÃO VENCEU A DUPLA')
+    :'🏆 '+(st.pts[0]===st.pts[1]?'EMPATE!':escHTML(bal.players[st.pts[0]>st.pts[1]?0:1].nome)+' VENCEU!'))
+  :(coop?'👹 CHEFÃO COMPARTILHADO':'🤝 DUELO DE BALATRÃO');
+ body.innerHTML=`<div class="tvBal">
+  <div class="tvBalTitle">${title}</div>
+  <div class="tvBalCols">${cols}</div>
+  ${coop?`<div class="tvBalMeta">Meta gigante do Ante ${curAnte} · ${escHTML(blindName)}: <b>${bFmt(sum)} / ${bFmt(meta)}</b> &nbsp; ${'♥'.repeat(Math.max(0,bal.hearts))}${'♡'.repeat(Math.max(0,3-bal.hearts))}</div>
+  <div class="tvBalBar"><i style="width:${pct}%"></i></div>`
+  :`<div class="tvBalMeta">Ante ${curAnte} de 3 · ${escHTML(blindName)}${curBlind===2&&boss?' — '+escHTML(boss.fx||''):''}</div>`}
+  <div class="tvBalGrid">${cells}</div>
+  ${bal.over?'<button class="bigBtn btnDamas" style="margin-top:22px" onclick="tvCmd(\'lobby\')">📺 VOLTAR AO LOBBY DA TV</button>':''}
+ </div>`;
+}
+/* ---------- mensagens do modo TV ---------- */
+function tvHandleMessage(msg){
+ switch(msg.t){
+  case 'tv-info':
+   if(tvIsControl()){
+    TV.infoAt=Date.now();
+    tvApplyLobbyState(msg.lobby);
+    if(!TV.started)show('tvLobby');
+   }
+   return true;
+  case 'tv-lobby':
+   if(tvIsControl()){TV.infoAt=Date.now();tvApplyLobbyState(msg.lobby)}
+   return true;
+  case 'tv-cmd':
+   if(tvIsTV())tvApplyCmd(msg.cmd,msg.value,msg.de!=null?msg.de:msg.papel);
+   return true;
+  case 'tv-b-live':
+   if(tvIsTV())tvBalLive(msg);
+   return true;
+  case 'tv-naval-estado':
+   if(tvIsControl())tvApplyNavalState(msg.estado);
+   return true;
+  case 'tv-board-estado':
+   if(tvIsControl()&&msg.estado){
+    if(msg.teams){
+     if(cfg.game==='xadrez'){cfg.chessA=msg.teams[0];cfg.chessB=msg.teams[1]}
+     else{cfg.teamA=msg.teams[0];cfg.teamB=msg.teams[1]}
+    }
+    NET.myTeamReady=true;NET.partnerTeam=msg.teams?msg.teams[1-gameSide()]:NET.partnerTeam;NET.boardLive=true;
+    startGame();applyBoardSnapshot(msg.estado);
+   }
+   return true;
+ }
+ return false;
+}
+function tvOnPartnerEvent(kind,msg){
+ const key=senderKey(msg);
+ if(tvIsTV()){
+  if(kind==='entrou'||kind==='reconectou'){
+   const raw=msg.de!=null?msg.de:msg.papel;
+   tvSendInfo(raw);
+   if(TV.started)tvResendTo(msg);
+   tvBroadcastLobby();
+   if(!TV.started)renderTvLobby();
+  }else if(kind==='desconectou'||kind==='saiu'){
+   tvBroadcastLobby();
+   if(!TV.started)renderTvLobby();
+   else tvOnControllerGone(kind,msg);
+  }
+ }
+ if(tvIsControl()&&key!=null&&isHostKey(key)){
+  if(kind==='saiu')tvExitToHome('📺 A TV fechou a sala.');
+  else if(kind==='desconectou')toast('📺 A TV caiu — aguardando ela voltar…');
+  else if(kind==='reconectou')toast('📺 A TV voltou!');
+ }
+}
+function tvOnControllerGone(kind,msg){
+ const side=tvSideFromMsg(msg);
+ if(side==null)return;
+ if(TV.game==='uno')return; /* computador assume o lugar, como no online */
+ const nome=tvName(side);
+ if(kind==='desconectou'){toast('⏳ '+nome+' caiu — aguardando voltar pro controle…');return}
+ if(side>1)return;
+ if((TV.game==='damas'||TV.game==='xadrez')&&G&&!G.over)endGame(1-side,nome+' saiu da sala.');
+ else if(TV.game==='naval'&&N&&!N.over)endNaval(1-side,nome+' saiu da sala.');
+ else if(TV.game==='balatro'&&TV.bal){
+  TV.bal.players[side].finished=true;
+  if(TV.bal.players.every(pl=>pl.finished)){TV.bal.over=true;if(BMP)BMP.over=true}
+  renderBalatro();
+  toast('👋 '+nome+' saiu da sala.');
+ }
+}
+function tvResendTo(msg){
+ const para=msg?(msg.de!=null?msg.de:msg.papel):null;
+ if(!tvIsTV()||!TV.started||!NET.lastConfig||para==null)return;
+ netSend({t:'inicio',para:para,config:NET.lastConfig});
+ if(TV.game==='damas'||TV.game==='xadrez'){
+  if(G&&TV.teams[0]&&TV.teams[1])
+   netSend({t:'tv-board-estado',para:para,teams:[TV.teams[0],TV.teams[1]],estado:boardSnapshot()});
+ }else if(TV.game==='uno'&&U){
+  const hi=tvSideFromMsg(msg);
+  if(hi!=null)setTimeout(()=>sendUnoSnapshots(hi),350);
+ }else if(TV.game==='naval'&&N){
+  netSend({t:'tv-naval-estado',para:para,estado:tvNavalStateMsg()});
+ }else if(TV.game==='balatro'&&TV.bal){
+  TV.bal.players.forEach((pl,i)=>{
+   pl.scores.forEach(x=>netSend({t:'b-score',para:para,ante:x.ante,blind:x.blind,score:x.score,passed:x.passed,attempt:x.attempt||0,bones:!!x.bones,side:i}));
+   if(pl.finished)netSend({t:'b-fim',para:para,scores:pl.scores,side:i});
+  });
+ }
+}
+function tvResync(msg){
+ if(!tvIsTV()||!TV.started)return false;
+ tvResendTo(msg);
+ return true;
+}
+/* botões do modal de vitória no modo TV */
+function tvWinButtons(){
+ const shop=$('winShopBtn'),menu=$('winMenuBtn');
+ if(!shop||!menu)return;
+ if(!TV.role){
+  shop.style.display='';menu.textContent='Menu principal';
+  menu.onclick=()=>{closeModal('winModal');leaveNet(true);show('menu');applyScenario()};
+  return;
+ }
+ shop.style.display='none';
+ if(tvIsTV()||tvCanControlLobby()){
+  menu.textContent='📺 Voltar ao lobby da TV';
+  menu.onclick=()=>{closeModal('winModal');tvCmd('lobby')};
+ }else{
+  menu.textContent='Sair do controle';
+  menu.onclick=()=>{closeModal('winModal');tvLeave()};
+ }
+}
+/* controle remoto da TV: setas andam entre os botões, Enter aperta */
+document.addEventListener('keydown',e=>{
+ if(!document.body.classList.contains('tv'))return;
+ if(e.key==='Enter'){
+  const cur=document.activeElement;
+  if(cur&&cur.tagName==='BUTTON'&&!cur.disabled){e.preventDefault();cur.click()}
+  return;
+ }
+ const dirs={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]};
+ const d=dirs[e.key];
+ if(!d)return;
+ const scope=document.querySelector('.modal.on')||document.querySelector('.screen.on');
+ if(!scope)return;
+ const btns=[...scope.querySelectorAll('button:not(:disabled)')].filter(el=>{
+  const r=el.getBoundingClientRect();
+  return r.width>0&&r.height>0&&el.offsetParent!==null;
+ });
+ if(!btns.length)return;
+ e.preventDefault();
+ const cur=document.activeElement;
+ if(!btns.includes(cur)){btns[0].focus();return}
+ const cr=cur.getBoundingClientRect(),cx=cr.left+cr.width/2,cy=cr.top+cr.height/2;
+ let best=null,bestScore=Infinity;
+ for(const el of btns){
+  if(el===cur)continue;
+  const r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
+  const dx=x-cx,dy=y-cy;
+  if(d[0]&&Math.sign(dx)!==d[0])continue;
+  if(d[1]&&Math.sign(dy)!==d[1])continue;
+  const score=Math.abs(d[0]?dx:dy)+Math.abs(d[0]?dy:dx)*2.2;
+  if(score<bestScore){bestScore=score;best=el}
+ }
+ if(best)best.focus();
+});
 const NET_SERVER='wss://pokemon-tabuleiro-coop.onrender.com/coop';
 const NET={ws:null,url:null,mode:'online',localAddr:null,bridgeQr:null,codigo:null,papel:null,token:null,mySide:0,partnerIn:false,
  connected:false,applying:false,queue:[],processing:false,wantReconnect:false,
@@ -8602,8 +9558,9 @@ function netServerUrl(){
  return NET_SERVER;
 }
 function partnerName(){
+ if(tvIsControl()&&TV.side!=null&&TV.side>=0&&TV.nomes[1-TV.side])return TV.nomes[1-TV.side];
  const own=NET.papel!=null?papelKey(NET.papel):null;
- const e=rosterRealList().find(x=>x.papel!==own&&x.nome);
+ const e=rosterRealList().find(x=>x.papel!==own&&x.nome&&!(tvIsControl()&&x.isHost));
  return e?e.nome:'Amigo';
 }
 function netNameForPapel(papel){
@@ -8679,7 +9636,8 @@ function rosterEnsure(key,opts){
  }
  if(opts.isHost)e.isHost=true;
  if(opts.raw!=null)e.papelRaw=opts.raw;
- if(opts.avatar&&isAvatarId(opts.avatar))e.avatar=opts.avatar;
+ const avN=typeof opts.avatar==='string'&&/^\d+$/.test(opts.avatar)?parseInt(opts.avatar,10):opts.avatar;
+ if(avN&&isAvatarId(avN))e.avatar=avN; /* o relé devolve avatar como texto */
  if(opts.nome){const nm=sanitizeName(opts.nome);if(nm)e.nome=nm}
  if(opts.present!=null)e.present=!!opts.present;
  if(opts.saiu)e.saiu=true; /* desconectar depois de sair não ressuscita */
@@ -8803,6 +9761,7 @@ function syncOnlineUnoChoices(){
  if(tEl)tEl.textContent='Mesa até 6: até '+NET.unoPeopleChoice+' pessoas + '+NET.unoCpusChoice+' computador'+(NET.unoCpusChoice===1?'':'es')+' = '+(NET.unoPeopleChoice+NET.unoCpusChoice)+' no total';
 }
 function openOnline(game,mode,bMode){
+ if(TV.role&&NET.codigo){openTvHome();return}
  if(NET.codigo){openModal('onlineModal');showRoomBox();updateRoomUI();sfx('select');return}
  NET.pendingGame=game||cfg.game;
  NET.mode=mode==='local'?'local':'online';
@@ -8897,7 +9856,7 @@ function setNetIdentity(msg,side){
   rosterEnsure(ownKey,{raw:NET.papel,isHost:NET.mySide===0,avatar:playerAvatar,nome:playerName||null,present:true});
  }
  NET.wantReconnect=true;
- try{localStorage.setItem('pokemon-net',JSON.stringify({codigo:NET.codigo,papel:NET.papel,token:NET.token,url:NET.url,mode:NET.mode,localAddr:NET.localAddr,game:NET.roomGame||NET.pendingGame,roomMax:NET.roomMax,roomCpus:NET.roomCpus,nome:playerName||null}))}catch(e){}
+ try{localStorage.setItem('pokemon-net',JSON.stringify({codigo:NET.codigo,papel:NET.papel,token:NET.token,url:NET.url,mode:NET.mode,localAddr:NET.localAddr,game:NET.roomGame||NET.pendingGame,roomMax:NET.roomMax,roomCpus:NET.roomCpus,nome:playerName||null,tv:TV.role}))}catch(e){}
 }
 function netConnect(firstMsg,url){
  if(NET.ws){const old=NET.ws;NET.ws=null;try{old.close()}catch(e){}}
@@ -8949,6 +9908,7 @@ function leaveNet(notify){
  NET.mode='online';NET.localAddr=null;NET.bridgeQr=null;NET.creating=false;NET.joiningCode=null;NET.pendingJoin=null;NET.lastConfig=null;
  NET.myTeamReady=false;NET.partnerTeam=null;NET.pokeResolve=null;NET.pokeSeat=null;NET.masterResolve=null;NET.masterSeat=null;NET.bMode='duel';NET.guestAvatar=null;
  NET.roomGame=null;NET.roomPlayers={};NET.roomOrder=[];NET.roomCountHint=0;NET.starting=false;NET.lastPartida=null;
+ tvReset();
  NET.unoHumanSeats=[];NET.unoPapeis=[];NET.unoAvatarsByHuman=[];NET.unoAssumidos=[];NET.guestAvatars={};
  clearTimeout(NET.reconnectTimer);clearInterval(NET.pingTimer);
  if(NET.ws){const ws=NET.ws;NET.ws=null;try{ws.close()}catch(e){}}
@@ -9100,11 +10060,13 @@ function hostStartMatch(){
 /* jogos de 2 começam sozinhos quando o parceiro entra/manda pronto;
    Uno espera o anfitrião tocar em COMEÇAR (mínimo 2 pessoas) */
 function maybeAutoStartHost(){
+ if(tvIsTV())return;
  if(!netIsHost()||NET.started||NET.starting||!NET.partnerIn||!NET.pendingGame)return;
  if(NET.pendingGame==='uno'){updateRoomUI();return}
  hostStartMatch();
 }
 function netHostStart(){
+ if(tvIsTV())return;
  if(!netIsHost()||NET.started||NET.starting)return;
  if((NET.roomGame||NET.pendingGame)!=='uno')return;
  if(roomPresentCount()<2){netStatus('⏳ Espera pelo menos 2 pessoas entrarem na sala pra começar.',true);sfx('error');return}
@@ -9113,6 +10075,12 @@ function netHostStart(){
 }
 function startOnlineMatch(c){
  if(!c||!c.game)return;
+ if(c.tv&&tvIsControl()){
+  TV.game=c.game;TV.papeis=c.tvPapeis||[];TV.nomes=c.nomes||[];TV.avatars=c.avatars||[];
+  TV.side=TV.papeis.findIndex(pp=>papelKey(pp)===papelKey(NET.papel));
+  TV.started=true;TV.infoAt=Date.now();
+  if(TV.side<0){TV.status='📺 Partida rolando na TV — você está assistindo!';show('tvLobby');renderTvLobby();return}
+ }
  if(c.partida&&NET.lastPartida===c.partida&&NET.started)return; /* inicio repetido não recomeça */
  if(c.partida)NET.lastPartida=c.partida;
  NET.lastConfig=c;cfg.game=c.game;cfg.opp='online';NET.started=true;NET.starting=false;NET.partnerIn=true;NET.roomGame=c.game;
@@ -9122,8 +10090,8 @@ function startOnlineMatch(c){
  if(c.game==='damas'||c.game==='xadrez'){
   cfg.mode=c.mode==='extreme'?'extreme':'normal';
   NET.myTeamReady=false;NET.partnerTeam=null;NET.boardLive=false;
-  openTeam(NET.mySide);
-  toast('🌐 Conectado! Monte seu time — você é o '+(NET.mySide===0?'🔵 azul':'🔴 vermelho')+'.');
+  openTeam(gameSide());
+  toast((tvIsControl()?'📱 Controle conectado! ':'🌐 Conectado! ')+'Monte seu time — você é o '+(gameSide()===0?'🔵 azul':'🔴 vermelho')+'.');
  }else if(c.game==='uno'){
   cfg.unoHumans=Math.max(2,Math.min(6,c.unoHumans||2));
   cfg.unoCpus=Math.max(0,Math.min(6-cfg.unoHumans,c.unoCpus||0));
@@ -9137,12 +10105,12 @@ function startOnlineMatch(c){
   NET.unoAssumidos=Array.isArray(c.assumidos)?c.assumidos.filter(i=>i>0&&i<cfg.unoHumans):[];
   const seats=unoSeats();const humans=seats.map((st,i)=>st.isCPU?-1:i).filter(i=>i>=0);
   NET.unoHumanSeats=humans;
-  if(netIsHost())NET.myHumanIndex=0;
+  if(netIsHost()&&!tvIsControl())NET.myHumanIndex=0;
   else{
    const own=papelKey(NET.papel);
    let hi=own==null?-1:NET.unoPapeis.findIndex(pp=>papelKey(pp)===own);
    if(hi<0)hi=humanIndexFromPapel(own);
-   if(hi==null||hi<1)hi=1;
+   if(hi==null||(!tvIsControl()&&hi<1))hi=tvIsControl()?0:1;
    NET.myHumanIndex=Math.min(cfg.unoHumans-1,hi);
   }
   NET.unoSeat=humans[NET.myHumanIndex];NET.guestSeat=humans[1];
@@ -9186,7 +10154,7 @@ function applyBoardSnapshot(snap){
  G.chain=snap.chain;G.selected=null;G.legal=[];G.busy=false;G.cpuSignal=null;
  if(snap.over&&!wasOver){
   G.over=true;G.winner=snap.winner;G.draw=snap.draw;G.endReason=snap.endReason;
-  const prize=G.draw?40:(snap.winner===NET.mySide?120:30);
+  const prize=tvIsTV()?0:G.draw?40:(snap.winner===gameSide()?120:30);
   G.earned+=prize;setCoins(coins+prize);
   showBoardWin();return;
  }
@@ -9210,14 +10178,20 @@ async function netApplyQueued(msg){
   }else if(msg.t==='estado'){
    applyBoardSnapshot(msg.estado);
   }else if(msg.t==='naval-tiro'&&N){
-   await navalFire(1-NET.mySide,msg.r,msg.c);
+   const attacker=tvSideFromMsg(msg);
+   await navalFire(attacker!=null?attacker:1-gameSide(),msg.r,msg.c);
   }
  }catch(e){}
  NET.applying=false;
 }
 async function netProcessQueue(){
  if(NET.processing)return;NET.processing=true;
- while(NET.queue.length)await netApplyQueued(NET.queue.shift());
+ while(NET.queue.length){
+  const msg=NET.queue.shift();
+  await netApplyQueued(msg);
+  /* a TV é a autoridade do tabuleiro: confirma o estado pra os dois celulares */
+  if(tvIsTV()&&(msg.t==='lance')&&G)netSend({t:'estado',estado:boardSnapshot()});
+ }
  NET.processing=false;
 }
 /* ---- Uno: anfitrião autoritativo ---- */
@@ -9231,7 +10205,7 @@ function unoNeutralName(p){
 function unoDisplayText(txt){
  if(!txt)return txt;
  let out=String(txt);
- if(netOnline()&&!netIsHost()&&NET.myHumanIndex>=1){
+ if(netOnline()&&!netIsHost()&&NET.myHumanIndex>=(tvIsControl()?0:1)){
   const meu=unoHumanLabel(NET.myHumanIndex);
   if(meu&&meu!=='Você')out=out.split(meu).join('Você');
   out=out.split('Pessoa '+(NET.myHumanIndex+1)).join('Você'); /* anfitrião de versão antiga */
@@ -9264,7 +10238,7 @@ function sendUnoSnapshots(onlyHumano){
  if(!U||!netOnline()||!netIsHost())return;
  const humans=NET.unoHumanSeats&&NET.unoHumanSeats.length?NET.unoHumanSeats.length:cfg.unoHumans;
  let sent=false;
- for(let hi=1;hi<humans;hi++){
+ for(let hi=(tvIsTV()?0:1);hi<humans;hi++){
   if(onlyHumano!=null&&hi!==onlyHumano)continue;
   const para=NET.unoPapeis&&NET.unoPapeis[hi]!=null?NET.unoPapeis[hi]:hi;
   if(netSend({t:'uno-estado',para:para,estado:unoSnapshotFor(hi)}))sent=true;
@@ -9369,7 +10343,7 @@ function unoHumanFromSender(msg){
  return null;
 }
 function hostAssumeUnoSeat(humano,reason){
- if(!U||humano==null||humano<1)return;
+ if(!U||humano==null||humano<(tvIsTV()?0:1))return;
  if(!NET.unoAssumidos.includes(humano))NET.unoAssumidos.push(humano);
  const idx=NET.unoHumanSeats?NET.unoHumanSeats[humano]:null;
  const p=idx!=null?U.players[idx]:null;
@@ -9391,7 +10365,7 @@ function hostAssumeUnoSeat(humano,reason){
  if(U.turn===idx&&!U.busy&&!U.over)setTimeout(cpuUnoTurn,650);
 }
 function hostRestoreUnoSeat(humano){
- if(!U||humano==null||humano<1)return;
+ if(!U||humano==null||humano<(tvIsTV()?0:1))return;
  NET.unoAssumidos=NET.unoAssumidos.filter(i=>i!==humano);
  const idx=NET.unoHumanSeats?NET.unoHumanSeats[humano]:null;
  const p=idx!=null?U.players[idx]:null;
@@ -9406,7 +10380,7 @@ function hostRestoreUnoSeat(humano){
 function hostUnoAction(msg){
  if(!U||U.over)return;
  const humano=unoHumanFromSender(msg);
- if(humano==null||humano<1)return;
+ if(humano==null||humano<(tvIsTV()?0:1))return;
  const idx=NET.unoHumanSeats?NET.unoHumanSeats[humano]:NET.guestSeat;
  const p=U.players[idx];
  if(!p||p.eliminated)return;
@@ -9469,11 +10443,12 @@ function hostUnoAction(msg){
 }
 /* ---- Naval ---- */
 function maybeStartNavalBattle(){
+ if(tvIsTV())return;
  if(!NET.navalReadyMe||!NET.navalReadyPartner||!N||N.phase!=='place')return;
- N.phase='battle';N.turn=0;N.viewer=NET.mySide;N.view='enemy';
- N.msg=N.turn===NET.mySide?'Sua vez! Toque numa casa do mapa rival pra jogar a Pokébola! 🔴':'O amigo atira primeiro…';
+ N.phase='battle';N.turn=0;N.viewer=gameSide();N.view='enemy';
+ N.msg=N.turn===gameSide()?'Sua vez! Toque numa casa do mapa rival pra jogar a Pokébola! 🔴':'O amigo atira primeiro…';
  renderNaval();
- toast(N.turn===NET.mySide?'🎯 Você atira primeiro! Acertou, joga de novo.':'⏳ '+partnerName()+' atira primeiro…');
+ toast(N.turn===gameSide()?'🎯 Você atira primeiro! Acertou, joga de novo.':'⏳ '+partnerName()+' atira primeiro…');
  sfx('start');
 }
 /* ---- Balatro online: duelo ou Chefao Compartilhado ---- */
@@ -9509,8 +10484,15 @@ function hostRevanche(game,force){
   NET.unoAssumidos=U.players.filter(pl=>pl.assumido&&pl.humano!=null).map(pl=>pl.humano);
   startUno();
  }
- else if(game==='naval'){if(!force&&N&&!N.over)return;if(!netSend({t:'naval-inicio'})){toast('📴 Sem conexão — espera reconectar pra revanche.');return}startNaval()}
- else if(game==='balatro'){const c=hostConfig();c.game='balatro';if(!netSend({t:'inicio',config:c})){toast('📴 Sem conexão — espera reconectar pra revanche.');return}NET.lastConfig=c;startOnlineMatch(c)}
+ else if(game==='naval'){
+  if(!force&&N&&!N.over)return;
+  if(tvIsTV()){if(!netSend({t:'naval-inicio'})){toast('📴 Sem conexão — espera reconectar pra revanche.');return}
+   TV.navalReady={};TV.status='⚓ Revanche! '+tvName(0)+' e '+tvName(1)+' escondendo as frotas de novo…';
+   show('tvLobby');renderTvLobby();tvBroadcastLobby();return}
+  if(!netSend({t:'naval-inicio'})){toast('📴 Sem conexão — espera reconectar pra revanche.');return}startNaval()}
+ else if(game==='balatro'){
+  if(tvIsTV()){TV.started=false;NET.started=false;tvStart();return}
+  const c=hostConfig();c.game='balatro';if(!netSend({t:'inicio',config:c})){toast('📴 Sem conexão — espera reconectar pra revanche.');return}NET.lastConfig=c;startOnlineMatch(c)}
 }
 function msgFromHost(msg){return !msg||msg.de==null||isHostKey(papelKey(msg.de))}
 /* convidado que caiu bem na hora do começo (ou atualizou a página) volta
@@ -9528,7 +10510,7 @@ function netPartnerEvent(kind,msg){
  let key=senderKey(msg);
  const own=papelKey(NET.papel);
  if(key&&own&&key===own)return; /* eco do próprio evento */
- const isUno=(NET.roomGame||NET.pendingGame||cfg.game)==='uno';
+ const isUno=TV.role?TV.game==='uno':(NET.roomGame||NET.pendingGame||cfg.game)==='uno';
  if(kind==='entrou'||kind==='reconectou'){
   if(!key)key=rosterList().length<=1?'convidado':'__guest'+(++NET.roomSeq);
   const e=rosterEnsure(key,{raw:msg.de!=null?msg.de:msg.papel,avatar:msg.avatar,nome:msg.nome||(msg.jogador&&msg.jogador.nome),isHost:isHostKey(key),present:true,saiu:false});
@@ -9538,7 +10520,7 @@ function netPartnerEvent(kind,msg){
   const label=rosterLabel(e,list.indexOf(e));
   if(NET.started&&isUno&&netIsHost()&&cfg.game==='uno'){
    const hi=unoHumanFromSender({de:key});
-   if(hi!=null&&hi>=1)hostRestoreUnoSeat(hi);
+   if(hi!=null&&hi>=(tvIsTV()?0:1))hostRestoreUnoSeat(hi);
    sendUnoSnapshots();
   }else if(NET.started){
    toast(kind==='reconectou'?'✅ '+label+' voltou pra sala!':'✅ '+label+' entrou na sala!');
@@ -9568,7 +10550,7 @@ function netPartnerEvent(kind,msg){
   NET.partnerIn=roomPresentCount()>=2;
   if(NET.started&&isUno&&netIsHost()&&cfg.game==='uno'&&key){
    const hi=unoHumanFromSender({de:key});
-   if(hi!=null&&hi>=1)hostAssumeUnoSeat(hi,kind==='saiu'?'saiu da sala':'caiu');
+   if(hi!=null&&hi>=(tvIsTV()?0:1))hostAssumeUnoSeat(hi,kind==='saiu'?'saiu da sala':'caiu');
    else toast('👋 '+label+(kind==='saiu'?' saiu da sala.':' caiu.'));
   }else if(NET.started&&isUno&&!netIsHost()){
    toast(kind==='saiu'?'👋 '+label+' saiu — o computador assume o lugar dele.':'⏳ '+label+' caiu — o computador assume até ele voltar.');
@@ -9577,11 +10559,18 @@ function netPartnerEvent(kind,msg){
   }
   updateRoomUI();
  }
+ tvOnPartnerEvent(kind,msg);
 }
 function handleNetMessage(msg){
+ if(tvHandleMessage(msg))return;
  switch(msg.t){
   case 'sala-criada':{
    NET.creating=false;NET.pendingJoin=null;setNetIdentity(msg,0);NET.started=false;NET.starting=false;
+   if(tvIsTV()){
+    TV.status='⏳ Sala aberta! Aponte a câmera do celular pro QR ou digite o código '+NET.codigo+'.';
+    show('tvLobby');renderTvLobby();tvBroadcastLobby();
+    break;
+   }
    NET.partnerIn=roomPresentCount()>=2;
    showRoomBox();
    const isUno=(NET.roomGame||NET.pendingGame)==='uno';
@@ -9592,6 +10581,13 @@ function handleNetMessage(msg){
   }
   case 'entrou':{
    NET.creating=false;NET.pendingJoin=null;setNetIdentity(msg,1);NET.partnerIn=true;NET.started=false;
+   if(tvIsControl()){
+    rosterEnsure('anfitriao',{isHost:true,present:true});
+    TV.status='✅ Conectado na TV! Aguardando o lobby…';
+    show('tvLobby');renderTvLobby();
+    netSend(Object.assign({t:'pronto',papel:NET.papel},netIdentityFields()));
+    break;
+   }
    rosterEnsure('anfitriao',{isHost:true,present:true});
    if(roomPresentCount()<2)NET.roomCountHint=2;
    const hi=humanIndexFromPapel(papelKey(NET.papel));
@@ -9607,6 +10603,19 @@ function handleNetMessage(msg){
   }
   case 'reconectou':{
    NET.creating=false;NET.pendingJoin=null;setNetIdentity(msg,null);
+   if(tvIsTV()){
+    TV.status='✅ TV reconectada na sala '+NET.codigo+'!';
+    if(!TV.started){show('tvLobby');renderTvLobby()}
+    tvBroadcastLobby();
+    break;
+   }
+   if(tvIsControl()){
+    TV.status='✅ Controle reconectado na sala '+NET.codigo+'!';
+    netSend(Object.assign({t:'pronto',papel:NET.papel},netIdentityFields()));
+    if(TV.started)netSend({t:'pedir-estado',papel:NET.papel});
+    else{show('tvLobby');renderTvLobby()}
+    break;
+   }
    if(msg.parceiroPresente!=null)NET.partnerIn=!!msg.parceiroPresente;
    else if(msg.jogadoresPresentes!=null)NET.partnerIn=+msg.jogadoresPresentes>=2;
    else NET.partnerIn=roomPresentCount()>=2;
@@ -9645,6 +10654,27 @@ function handleNetMessage(msg){
    break;
   case 'erro':{
    const txt=msg.mensagem||msg.erro||msg.message||'Deu erro na sala. Tente de novo.';
+   if(tvIsTV()){
+    NET.creating=false;NET.wantReconnect=false;NET.codigo=null;NET.token=null;NET.pendingJoin=null;
+    try{localStorage.removeItem('pokemon-net')}catch(e){}
+    TV.status='⚠️ '+txt+' Toque em TENTAR DE NOVO.';
+    show('tvLobby');renderTvLobby();
+    break;
+   }
+   if(tvIsControl()){
+    const retry=NET.pendingJoin;
+    NET.wantReconnect=false;NET.codigo=null;NET.token=null;NET.joiningCode=null;NET.pendingJoin=null;
+    try{localStorage.removeItem('pokemon-net')}catch(e){}
+    if(retry&&retry.controle){
+     /* lugar guardado expirou: entra como controle novo, uma vez */
+     TV.status='⏳ Seu lugar antigo expirou — entrando de novo como controle…';
+     renderTvLobby();
+     netConnect(Object.assign({t:'entrar',codigo:retry.code},netIdentityFields()));
+     break;
+    }
+    tvExitToHome('⚠️ '+txt);
+    break;
+   }
    netStatus('⚠️ '+txt,true);
    if(NET.firstMsg&&(NET.firstMsg.t==='entrar'||NET.firstMsg.t==='reconectar'||NET.firstMsg.t==='criar')){
     const retry=NET.firstMsg.t==='reconectar'?NET.pendingJoin:null;
@@ -9678,6 +10708,13 @@ function handleNetMessage(msg){
     if(!NET.guestAvatar)NET.guestAvatar=msg.avatar;
    }
    NET.partnerIn=true;
+   if(tvIsTV()){
+    tvSendInfo(msg.de!=null?msg.de:msg.papel);
+    if(TV.started)tvResendTo(msg);
+    tvBroadcastLobby();
+    if(!TV.started)renderTvLobby();
+    break;
+   }
    if(netIsHost()&&NET.started&&cfg.game==='uno'&&U&&isAvatarId(msg.avatar)){
     const hi=unoHumanFromSender(msg);
     const idx=hi!=null&&NET.unoHumanSeats?NET.unoHumanSeats[hi]:null;
@@ -9691,6 +10728,7 @@ function handleNetMessage(msg){
    break;
   }
   case 'time':
+   if(tvIsTV()){tvBoardCollectTeam(msg);break}
    NET.partnerTeam=Array.isArray(msg.team)?msg.team:null;
    toast('✅ '+partnerName()+' montou o time dele!');
    maybeStartBoardOnline();
@@ -9705,8 +10743,9 @@ function handleNetMessage(msg){
    if(!netIsHost()&&msgFromHost(msg))startNaval();
    break;
   case 'naval-pronto':
+   if(tvIsTV()){tvNavalCollect(msg);break}
    if(N&&Array.isArray(msg.ships)){
-    const foe=N.players[1-NET.mySide];
+    const foe=N.players[1-gameSide()];
     msg.ships.forEach((sh,i)=>{if(foe.ships[i]){foe.ships[i].r=sh.r;foe.ships[i].c=sh.c;foe.ships[i].orient=sh.orient;foe.ships[i].placed=true;foe.ships[i].hits=foe.ships[i].hits.map(()=>false)}});
     NET.navalReadyPartner=true;
     toast('⚓ '+partnerName()+' escondeu a frota dele!');
@@ -9749,7 +10788,8 @@ function handleNetMessage(msg){
    if(netIsHost())hostUnoAction(msg);
    break;
   case 'b-score':
-   if(BMP&&BMP.online){
+   if(tvIsTV()){tvBalScore(msg);break}
+   if(BMP&&BMP.online&&!(tvIsControl()&&TV.side!=null&&TV.side<0)){
     const pl=BMP.players[1];
     const attempt=msg.attempt||0;
     const isNew=!pl.scores.some(x=>x.ante===msg.ante&&x.blind===msg.blind&&(x.attempt||0)===attempt);
@@ -9775,13 +10815,15 @@ function handleNetMessage(msg){
    }
    break;
   case 'b-live':
+   if(tvIsTV())break;
    if(BMP&&BMP.online&&bIsCoop()){
     BMP.coopLive={ante:msg.ante,blind:msg.blind,attempt:msg.attempt||0,score:msg.score||0};
     if(B&&!B.busy)renderBalatro();
    }
    break;
   case 'b-fim':
-   if(BMP&&BMP.online){
+   if(tvIsTV()){tvBalFim(msg);break}
+   if(BMP&&BMP.online&&!(tvIsControl()&&TV.side!=null&&TV.side<0)){
     BMP.players[1].finished=true;
     if(Array.isArray(msg.scores))BMP.players[1].scores=msg.scores;
     if(BMP.players.every(pl=>pl.finished)){BMP.over=true;if(bIsCoop())BMP.coopWon=true;bCoopAwardIfWon();sfx('win')}
@@ -9793,8 +10835,14 @@ function handleNetMessage(msg){
    if(netIsHost())hostRevanche(cfg.game);
    break;
   case 'desistiu':
-   if(cfg.game==='naval'&&N&&!N.over)endNaval(NET.mySide,'Amigo desistiu da batalha.');
-   else if(G&&!G.over)endGame(NET.mySide,'Amigo desistiu da batalha.');
+   if(tvIsTV()){
+    const side=tvSideFromMsg(msg);
+    if(side!=null&&side<=1){
+     if(TV.game==='naval'&&N&&!N.over)endNaval(1-side,tvName(side)+' desistiu da batalha.');
+     else if(G&&!G.over)endGame(1-side,tvName(side)+' desistiu da batalha.');
+    }
+   }else if(cfg.game==='naval'&&N&&!N.over)endNaval(gameSide(),'Amigo desistiu da batalha.');
+   else if(G&&!G.over)endGame(gameSide(),'Amigo desistiu da batalha.');
    break;
   case 'pedir-estado':
    netResync(msg);
@@ -9803,16 +10851,17 @@ function handleNetMessage(msg){
  }
 }
 function netResync(msg){
+ if(tvIsTV()){tvResync(msg);return}
  if(!NET.started)return;
  if(cfg.game==='uno'&&netIsHost()&&U){
   const hi=msg?unoHumanFromSender(msg):null;
-  sendUnoSnapshots(hi!=null&&hi>=1?hi:null);
+  sendUnoSnapshots(hi!=null&&hi>=(tvIsTV()?0:1)?hi:null);
  }
  else if(cfg.game==='naval'&&N&&NET.navalReadyMe)
-  netSend({t:'naval-pronto',ships:N.players[NET.mySide].ships.map(sh=>({r:sh.r,c:sh.c,orient:sh.orient}))});
+  netSend({t:'naval-pronto',ships:N.players[gameSide()].ships.map(sh=>({r:sh.r,c:sh.c,orient:sh.orient}))});
  else if((cfg.game==='damas'||cfg.game==='xadrez')&&G)netSend({t:'estado',estado:boardSnapshot()});
  else if(cfg.game==='balatro'&&BMP&&BMP.online){
-  BMP.players[0].scores.forEach(x=>netSend({t:'b-score',ante:x.ante,blind:x.blind,score:x.score,passed:x.passed,attempt:x.attempt||0,bones:!!x.bones,side:x.side==null?NET.mySide:x.side}));
+  BMP.players[0].scores.forEach(x=>netSend({t:'b-score',ante:x.ante,blind:x.blind,score:x.score,passed:x.passed,attempt:x.attempt||0,bones:!!x.bones,side:x.side==null?gameSide():x.side}));
   if(BMP.players[0].finished)netSend({t:'b-fim',scores:BMP.players[0].scores});
  }
 }
@@ -9824,7 +10873,7 @@ function netResync(msg){
    lugar, com o mesmo nome, sem ocupar outro assento. */
 function showInviteBox(){
  if(!NET.invite)return;
- $('onlineTitle').textContent=NET.invite.local?'📶 Sala Local':'🌐 Sala online';
+ $('onlineTitle').textContent=NET.invite.controle?'📱 Controle da TV':NET.invite.local?'📶 Sala Local':'🌐 Sala online';
  $('onlineGameLbl').textContent='';
  $('onlineUnoOpts').style.display='none';
  $('onlineLobby').style.display='none';
@@ -9838,19 +10887,31 @@ function showInviteBox(){
 function netJoinInvite(){
  if(!NET.invite)return;
  readNameInputs();
- if(NET.invite.local)netJoinLocal(NET.invite.local,NET.invite.code);
+ closeModal('onlineModal');
+ if(NET.invite.controle)tvJoinControl(NET.invite.code);
+ else if(NET.invite.local)netJoinLocal(NET.invite.local,NET.invite.code);
  else{$('onlineCodeInput').value=NET.invite.code;netJoin()}
 }
 (function(){
  const params=new URLSearchParams(location.search);
+ /* endereço curto da TV: /tv (ou ?tv=1) abre direto a sala da televisão */
+ if(params.get('tv')!=null||/\/tv\/?$/.test(location.pathname)){
+  setTimeout(()=>openTvAsTv(),350);
+  return;
+ }
  const sala=cleanNetCode(params.get('sala')||params.get('codigo')||'');
  const local=params.get('local');
+ const controle=params.get('controle')!=null;
  if(sala.length!==5)return;
  setTimeout(()=>{
   NET.pendingGame=null;
   const saved=savedNetSession(sala);
   if(saved&&((local&&saved.mode==='local')||(!local&&saved.mode!=='local'))){
    /* refresh/reabrir o link: volta pro mesmo lugar, sem tela de nome */
+   if(controle){
+    tvJoinControl(sala);
+    return;
+   }
    NET.mode=local?'local':'online';NET.localAddr=local?parseLocalAddr(local):null;
    $('onlineTitle').textContent=local?'📶 Sala Local':'🌐 Sala online';
    $('onlineGameLbl').textContent='Voltando pra sua sala…';
@@ -9862,7 +10923,7 @@ function netJoinInvite(){
    reconnectSaved(sala,saved,local?'ws://'+parseLocalAddr(local)+'/coop':undefined);
    return;
   }
-  NET.invite={code:sala,local:local||null};
+  NET.invite={code:sala,local:local||null,controle:controle};
   NET.mode=local?'local':'online';
   showInviteBox();
   openModal('onlineModal');

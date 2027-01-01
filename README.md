@@ -7,6 +7,17 @@ Node puro, zero dependências. Cria a sala com código de 5 letras e
 repassa as mensagens entre os jogadores; o anfitrião (papel 0) manda
 no jogo, inclusive nos computadores que completam a mesa do Uno.
 
+> Status: QR direto + nome PUBLICADO em 26/12/2026 (Render + itch +
+> APK v1.12) e testado com 2 clientes no online real; falta teste em
+> 2 aparelhos físicos.
+>
+> Modo TV (aprovado em 31/12/2026): abrir
+> `pokemon-tabuleiro-coop.onrender.com/tv` no Fire Stick/TV mostra
+> código gigante + QR; cada celular entra como controle
+> (`/entrar?codigo=XXXXX&controle=1` ou digitando o código em
+> MODO TV → SOU O CONTROLE) nos 5 jogos — mão do Uno e frota da
+> Batalha Naval só no celular de cada um. APK continua o atual.
+
 ## Link direto da sala (QR)
 O QR/link online é `https://pokemon-tabuleiro-coop.onrender.com/entrar?codigo=XXXXX`
 e o relay SERVE O JOGO (`public/index.html` + `public/assets/`): quem
