@@ -17,6 +17,10 @@ no jogo, inclusive nos computadores que completam a mesa do Uno.
 > (`/entrar?codigo=XXXXX&controle=1` ou digitando o código em
 > MODO TV → SOU O CONTROLE) nos 5 jogos — mão do Uno e frota da
 > Batalha Naval só no celular de cada um. APK continua o atual.
+> Correção 31/12/2026 (aprovada pelo Alex): no modo TV a mesa/placar
+> fica na TV e mão/escolhas (Carta Mestre, coringa/+4, troca,
+> Pokébola, PEGUEI!) só no celular; todo jogo começa com 1 celular
+> contra o computador. Link curto: is.gd/pokemontv.
 
 ## Link direto da sala (QR)
 O QR/link online é `https://pokemon-tabuleiro-coop.onrender.com/entrar?codigo=XXXXX`

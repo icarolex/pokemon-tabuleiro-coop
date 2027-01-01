@@ -1922,6 +1922,12 @@ body.tv .pileLbl{font-size:21px}
 body.tv .dirArrow{font-size:64px}
 body.tv .unoMsg{font-size:31px;max-width:1200px}
 body.tv #unoHand,body.tv .unoHandTools,body.tv #unoSelBar,body.tv .unoBottom,body.tv #unoTurnTag{display:none!important}
+/* TV é só exibição: mão, escolhas e botões de decisão ficam no celular.
+   Modal de escolha (tipo, troca, Pokébola, promoção, detalhe do Balatrão)
+   nunca aparece na TV, nem se algum caminho antigo tentar abrir. */
+body.tv #typeModal,body.tv #masterModal,body.tv #pokebolaModal,body.tv #passModal,body.tv #promoModal,body.tv #bDetailModal,body.tv #bDeckModal,body.tv #pauseModal{display:none!important}
+body.tv .gameTop .iconbtn,body.tv .bTop .iconbtn,body.tv .gameBottom{display:none!important}
+body.tv #winModal .bigBtn,body.tv #winModal .ghostBtn{display:none!important}
 /* naval na TV: mar grande + painel lateral, frota escondida continua escondida */
 body.tv .navalWrap{flex-direction:row;gap:2vw;align-items:center}
 body.tv #navalBoard{width:min(calc(100dvh - 210px),calc(64vw - 40px))}
@@ -2256,7 +2262,7 @@ body.tv #navalPanel .unoMsg{font-size:26px;line-height:1.3}
   <p><b>SUPER UNO (sem piedade):</b> escolha <b>SUPER</b> ao montar a mesa (no online, quem cria a sala escolhe). São <b>6 tipos</b>: os 4 de sempre mais <span class="typeIcoSlot" data-type="psychic"></span> <b>Psíquico</b> e <span class="typeIcoSlot" data-type="dragon"></span> <b>Dragão</b> — coringa e roleta escolhem entre os 6. Entram as cartas pesadas: <b>+4 do tipo, Coringa +6 e Coringa +10</b> — compra empilha com carta <b>igual ou maior</b> (+2, depois +4, depois +6, depois +10...) e só o +2 deixa jogar depois de comprar; <b>Pular Todos</b> pula a mesa inteira e você joga de novo; <b>Descarta o Tipo</b> joga fora todas as cartas daquele tipo da sua mão; <b>Roleta de Tipo</b> você escolhe o tipo e o próximo compra até sair uma carta dele (e perde a vez); <b>7 troca de mão</b> com quem você escolher e <b>0 passa a mão</b> de todo mundo pro próximo. O marcador <b>cartas / 25</b> de cada jogador vai ficando <b>vermelho e pulsando</b> conforme chega perto de 25. Quem juntar <b>25 cartas é eliminado</b> e fica atrás de quem ainda está de pé na classificação — o pódio fecha com quem esvaziar a mão (1º, 2º e 3º) ou com o <b>último de pé</b>. O 1º lugar no Super vale <b>200 moedas</b> (2º metade, 3º um terço). E a <b>cava nunca acaba</b>: acabou o monte, o descarte reembaralha — e se precisar, cartas novas entram no jogo.</p>
   <p><b>⚓ Batalha Naval:</b> esconda Gyarados, Lapras, Blastoise, Vaporeon e Squirtle no mar: <b>escolha um Pokémon na fileira de baixo</b> e toque numa casa que ele entra ali. Quer ele em pé? <b>Toque nele</b> que ele gira na hora — e pode girar e <b>arrastar</b> ele pelo mar quantas vezes quiser, no seu tempo: o próximo só aparece quando você tocar nele na fileira de baixo. Depois é só tocar numa casa do mapa rival pra jogar uma Pokébola nela: ela voa, cai com respingo e balança na água. Acertou, ela abre com luz, marca o Pokémon e você joga de novo! Errou, só marolinha. O mapinha de baixo mostra sua frota nadando. Afunde a frota inteira pra vencer.</p>
   <p><b><svg class="pokeCardIco" viewBox="0 0 44 56" aria-hidden="true"><rect x="3" y="3" width="38" height="50" rx="7" fill="#fff8e7" stroke="#0e7a6d" stroke-width="3"/><rect x="8" y="8" width="28" height="40" rx="5" fill="#dff5ee" stroke="#f5c542" stroke-width="2"/><text x="10.5" y="17" font-family="'Baloo 2',cursive" font-size="9" font-weight="800" fill="#c22606">A</text><path d="M33 10l1.2 3 3 1.2-3 1.2L33 18.4l-1.2-3-3-1.2 3-1.2z" fill="#f5a623"/><circle cx="22" cy="29" r="10" fill="#ffffff" stroke="#20242e" stroke-width="2.4"/><path d="M12 29a10 10 0 0 1 20 0z" fill="#e3350d"/><rect x="12" y="27.7" width="20" height="2.6" fill="#20242e"/><circle cx="22" cy="29" r="3.6" fill="#ffffff" stroke="#20242e" stroke-width="2"/><circle cx="20.8" cy="27.8" r="1" fill="#ffffff"/></svg>Balatrão:</b> jogue mãos de pôquer pra bater a meta de cada insígnia — pontos = <b>Fichas × Mult</b>. Vença o oponente pra liberar o próximo (do Brock ao Red). Entre as insígnias, compre na loja <b>coringa-Pokémon</b> (são 150!), Tarôs, Planetas e pacotes. Naipes viraram tipos: ♥ Fogo, ♦ Elétrico, ♣ Grama, ♠ Água. <b>Duelo justo:</b> mesmas condições pros dois, coringas sorteados separados. <b>👹 Chefão Compartilhado (cooperativo):</b> vocês dois juntos contra a <b>meta gigante</b> — em cada insígnia, os pontos dos dois <b>somam</b> pra bater <b>1,8× a meta normal</b> em 3 antes, com coringas e loja separados pra cada um. Se a soma não bater, a dupla perde 1 dos <b>3 corações</b> e tenta a mesma insígnia de novo; sem corações, o Chefão vence. Dá pra jogar no mesmo aparelho, online por código ou local pelo QR. Toque num coringa ou item pra ver o que ele faz.</p>
-  <p><b>📺 Modo TV:</b> abra o jogo no navegador da <b>TV, Fire Stick ou Chromecast</b>, toque em <b>MODO TV → ESTA É A TV</b> e o código aparece bem grande na tela, com <b>QR</b> do lado. Cada jogador aponta a câmera do celular pro QR (ou toca em <b>MODO TV → SOU O CONTROLE</b> e digita o código) e entra como <b>controle</b>: a partida fica grande na TV e cada um joga na tela do próprio celular — no Uno ninguém vê a mão dos outros, e na Batalha Naval a frota continua escondida. Vale pros 5 jogos; no Uno entram até <b>5 celulares</b> e os computadores completam a mesa até 6.</p>
+  <p><b>📺 Modo TV:</b> abra o jogo no navegador da <b>TV, Fire Stick ou Chromecast</b>, toque em <b>MODO TV → ESTA É A TV</b> e o código aparece bem grande na tela, com <b>QR</b> do lado. Cada jogador aponta a câmera do celular pro QR (ou toca em <b>MODO TV → SOU O CONTROLE</b> e digita o código) e entra como <b>controle</b>: a partida fica grande na TV e cada um joga na tela do próprio celular — a <b>mesa fica na TV</b> e a <b>mão e todas as escolhas</b> (tipo do coringa/Carta Mestre, troca de mão, Pokébola, PEGUEI!) ficam <b>só no celular de cada um</b>, nunca na TV; na Batalha Naval a frota continua escondida e no Balatrão a TV mostra só o placar grande. Vale pros 5 jogos; com <b>1 celular só</b> você joga <b>contra o computador</b> (dificuldade no lobby, pelo celular ou pelo controle remoto da TV) e no Uno entram até <b>5 celulares</b>, com computadores completando a mesa até 6.</p>
   <p><b>📶 Local (mesma Wi-Fi):</b> nos 5 jogos dá pra jogar sem depender da internet — quem tem o <b>APK</b> toca em <b>LOCAL → CRIAR SALA LOCAL</b> e o celular dele vira o servidor; o amigo, na mesma Wi-Fi ou no hotspot dele, só aponta a câmera pro <b>QR</b> e entra pelo navegador, sem instalar nada. Quem cria mantém o app aberto durante a partida.</p>
   <p><b>⚡ Extreme:</b> ao capturar, seu Pokémon usa o poder do tipo dele — paralisa, queima, revive companheiro, ganha escudo, troca de lugar e muito mais. Cada tipo tem seu golpe!</p>
   <p><b>🪙 Moedas:</b> capture peças (+10), vença no Uno (+120) e na Batalha Naval (+150) para comprar as gerações 2 e 3 e os cosméticos da loja (shiny, molduras, efeitos de vitória, cenários especiais, visuais dos treinadores e Pokébolas — tudo só visual). Cada geração libera <b>todos</b> os Pokémon dela mais os <b>3 cenários</b> das cidades da região.</p>
@@ -2795,8 +2801,8 @@ function teamReady(){
  if(netOnline()){
   NET.myTeamReady=true;
   netSend({t:'time',team:curTeam().slice(0,teamCount())});
-  $('readyBtn').textContent='⏳ AGUARDANDO O AMIGO MONTAR O TIME…';
-  toast('⏳ Time pronto! Aguardando o amigo…');
+  $('readyBtn').textContent=TV.solo?'⏳ O COMPUTADOR ESTÁ MONTANDO O TIME…':'⏳ AGUARDANDO O AMIGO MONTAR O TIME…';
+  toast(TV.solo?'⏳ Time pronto! O computador monta o dele…':'⏳ Time pronto! Aguardando o amigo…');
   maybeStartBoardOnline();return;
  }
  if(cfg.opp==='2p'&&teamSide===0){openTeam(1);return}
@@ -3244,7 +3250,7 @@ const AI_PROFILES={
 function aiChoose(side,forceDiff){
  const moves=legalMoves(G.pieces,side,G.ep);
  if(!moves.length)return null;
- const diff=forceDiff||(cfg.opp==='cpu'&&side===1?cfg.diff:'normal');
+ const diff=forceDiff||(((cfg.opp==='cpu')||(tvIsTV()&&TV.solo))&&side===1?cfg.diff:'normal');
  const prof=(AI_PROFILES[cfg.game]||AI_PROFILES.damas)[diff]||AI_PROFILES.damas.normal;
  const anyMove=()=>moves[Math.floor(Math.random()*moves.length)];
  const wantGift=!!(prof.generous&&Math.random()<prof.generous);
@@ -3953,8 +3959,8 @@ async function finishBoardTurn(attacker,totalCaptures){
  }else G.turn=next;
  if(!G.over&&cfg.game==='xadrez'&&inCheck(G.pieces,G.turn))sfx('check');
  G.busy=false;updateHUD();renderHighlights();
- if(netOnline()&&!NET.applying&&moverSide===gameSide())netSend({t:'estado',estado:boardSnapshot()});
- if(!G.over&&cfg.opp==='cpu'&&G.turn===1)setTimeout(aiTurn,560);
+ if(netOnline()&&!NET.applying&&(moverSide===gameSide()||tvIsTV()))netSend({t:'estado',estado:boardSnapshot()});
+ if(!G.over&&(cfg.opp==='cpu'||(tvIsTV()&&TV.solo))&&G.turn===1)setTimeout(aiTurn,560);
 }
 /* um clique no sinal = uma captura, na hora. Se der pra continuar comendo,
    o próximo sinalzinho aparece e o jogador escolhe: clica e continua,
@@ -4020,7 +4026,7 @@ function registerCapture(victim,bySide){
  awardCoins(10,bySide);
 }
 async function aiTurn(){
- if(!G||G.over||G.busy||cfg.opp!=='cpu'||G.turn!==1)return;
+ if(!G||G.over||G.busy||(cfg.opp!=='cpu'&&!(tvIsTV()&&TV.solo))||G.turn!==1)return;
  const move=aiChoose(1);
  if(move)await performMove(move);
 }
@@ -4593,7 +4599,7 @@ function unoDrawCards(playerIdx,n){
 function startUno(){
  unoSeq=1;
  /* teto da mesa: pessoas + computadores até 6, venha a config de onde vier */
- cfg.unoHumans=Math.max(netOnline()?2:1,Math.min(6,cfg.unoHumans));
+ cfg.unoHumans=Math.max(netOnline()&&!tvIsTV()?2:1,Math.min(6,cfg.unoHumans)); /* na TV, 1 celular + computadores */
  cfg.unoCpus=Math.max(0,Math.min(6-cfg.unoHumans,cfg.unoCpus));
  cfg.unoPlayers=cfg.unoHumans+cfg.unoCpus;
  const seats=unoSeats(), n=seats.length;
@@ -4733,7 +4739,8 @@ function renderUno(){
   superCountEl.className='superCount'+(showSuper?' on':'');
   superCountEl.outerHTML=showSuper?unoSuperCountHTML(hand.length,'Você').replace('class="superCount','id="unoSuperCount" class="superCount on'):'<span class="superCount" id="unoSuperCount" aria-live="polite"></span>';
  }
- if(!U.revealed){
+ if(tvIsTV()||!U.revealed){
+  /* na TV a mão de ninguém é desenhada: só cartas viradas (a mesa é pública, a mão é do celular) */
   handEl.innerHTML=hand.map((c,i)=>'<div class="ucard back" style="z-index:'+(i+1)+'"><div class="ucBall"></div></div>').join('');
  }else{
   handEl.innerHTML=unoSortedHand(hand).map((card,i)=>{
@@ -4839,6 +4846,7 @@ function leaveHandCard(id){
  return rect;
 }
 function unoCardTap(id){
+ if(tvIsTV())return; /* TV só mostra a mesa: quem joga é o celular */
  if(!U||U.busy||U.over||!U.revealed)return;
  const viewer=U.viewer;
  if(U.turn!==viewer||U.players[viewer].isCPU)return;
@@ -5032,6 +5040,7 @@ function unoMasterTarget(idx){
  return best;
 }
 function tapUno(){
+ if(tvIsTV())return;
  if(!U||U.over||!U.revealed)return;
  const viewer=U.viewer,me=U.players[viewer];
  if(me.isCPU)return;
@@ -5047,6 +5056,7 @@ function tapUno(){
 }
 /* explosãozinha 💥: pegou o rival/computador com 1 carta antes dele gritar UNO */
 function catchUno(){
+ if(tvIsTV())return; /* PEGUEI! é no celular de quem pegou */
  if(!U||U.over||!U.revealed||U.catchTarget==null)return;
  const idx=U.catchTarget,viewer=U.viewer;
  if(idx===viewer||U.players[viewer].isCPU||U.players[viewer].eliminated)return;
@@ -5154,8 +5164,11 @@ function unoMostCommonType(idx){
 async function unoMasterChooseType(idx){
  const p=U.players[idx];
  if(p.isCPU)return cpuUnoWildType(idx);
- if(netOnline()&&idx!==NET.unoSeat){
-  U.msg='👑 '+p.name+' trocou de mão e está escolhendo o tipo…';
+ if(netOnline()&&(tvIsTV()||idx!==NET.unoSeat)){
+  /* modo TV: a TV é a autoridade, mas não é jogador — o tipo é escolhido no
+     celular do dono da mão nova (vale também pro 1º celular, assento 0);
+     na TV fica só o aviso neutro, sem mostrar a mão de ninguém */
+  U.msg='👑 '+p.name+' trocou de mão e está escolhendo o tipo no celular…';
   renderUno(); /* snapshot: o convidado vê a mão nova antes de escolher */
   return await new Promise(res=>{
    const timer=setTimeout(()=>{
@@ -5382,7 +5395,7 @@ async function playUnoCards(idx,cards,chosenType,sources,opts){
   const playableCaptured=captured.find(c=>unoPlayable(c));
   if(playableCaptured){
    next=idx;U.drawnId=playableCaptured.id;
-   U.msg=p.isCPU?p.name+' capturou uma carta com a Pokébola!':'◎ Capturou '+unoCardName(playableCaptured)+'!';
+   U.msg=(p.isCPU||tvIsTV())?p.name+' capturou uma carta com a Pokébola!':'◎ Capturou '+unoCardName(playableCaptured)+'!';
    renderUno();await wait(520);
   }
  }
@@ -5476,8 +5489,9 @@ async function unoPokebolaEffect(idx){
   U.msg=p.name+' usou a Pokébola e está escolhendo a captura…';renderUno();
   await wait(750);
   chosen=peek.slice().sort((a,b)=>unoCpuCardValue(b,idx)-unoCpuCardValue(a,idx))[0];
- }else if(netOnline()&&idx!==NET.unoSeat){
-  U.msg='◎ Pokébola! '+p.name+' está escolhendo a captura…';
+ }else if(netOnline()&&(tvIsTV()||idx!==NET.unoSeat)){
+  /* modo TV: as 3 cartas da Pokébola vão só pro celular do dono */
+  U.msg='◎ Pokébola! '+p.name+' está escolhendo a captura no celular…';
   renderUno();
   chosen=await new Promise(res=>{
    const timer=setTimeout(()=>{NET.pokeResolve=null;NET.pokeSeat=null;res(peek[0])},60000);
@@ -5501,7 +5515,7 @@ async function unoPokebolaEffect(idx){
  U.deck=shuffleArr(U.deck.filter(c=>c.id!==chosen.id));
  p.hand.push(chosen);
  if(p.hand.length!==1)p.shouted=false;
- U.msg=(p.isCPU&&p.humano==null?p.name+' capturou uma carta certeira com a Pokébola!':'◎ '+p.name+' capturou '+unoCardName(chosen)+'!')+' Monte embaralhado!';
+ U.msg=((p.isCPU&&p.humano==null)||tvIsTV()?p.name+' capturou uma carta certeira com a Pokébola!':'◎ '+p.name+' capturou '+unoCardName(chosen)+'!')+' Monte embaralhado!';
  renderUno();
  if(p.isCPU){
   await flyUnoCard($('drawPile'),chosen,oppCardRect(idx),true,{duration:430});
@@ -5618,6 +5632,7 @@ function finishUnoTurn(next){
  renderUno();
 }
 async function unoDrawTap(){
+ if(tvIsTV())return;
  if(!U||U.busy||U.over||!U.revealed)return;
  if(U.selIds&&U.selIds.length){toast('Confirme em JOGAR ou cancele a seleção primeiro!');sfx('error');return}
  const viewer=U.viewer;
@@ -5663,6 +5678,7 @@ async function unoDrawTap(){
  }
 }
 function unoPassTurn(){
+ if(tvIsTV())return;
  if(U&&U.selIds&&U.selIds.length){toast('Confirme em JOGAR ou cancele a seleção primeiro!');sfx('error');return}
  if(!U||U.busy||U.over||U.turn!==U.viewer)return;
  const cavaVaziaPass=!U.superMode&&!U.deck.length&&!U.pendingDraw&&!U.players[U.viewer].hand.some(unoPlayable);
@@ -5923,7 +5939,9 @@ function startNaval(){
  const players=cfg.opp==='cpu'
   ?[navalNewPlayer('Você',false),navalNewPlayer('Computador',true)]
   :tvIsTV()
-   ?[0,1].map(i=>navalNewPlayer(tvName(i),false))
+   ?[0,1].map(i=>navalNewPlayer(tvName(i),!!(TV.solo&&i===1)))
+   :tvIsControl()&&TV.solo
+   ?[navalNewPlayer('Você',false),navalNewPlayer('Computador',true)]
    :netOnline()
    ?[0,1].map(i=>navalNewPlayer(i===gameSide()?'Você':partnerName(),false))
    :[navalNewPlayer('Jogador 1',false),navalNewPlayer('Jogador 2',false)];
@@ -6323,8 +6341,8 @@ function navalReady(){
  if(netOnline()){
   NET.navalReadyMe=true;
   netSend({t:'naval-pronto',ships:p.ships.map(sh=>({r:sh.r,c:sh.c,orient:sh.orient}))});
-  N.msg='⏳ Frota escondida! Aguardando o amigo esconder a dele…';
-  toast('⏳ Aguardando o amigo ficar pronto…');
+  N.msg=TV.solo?'⏳ Frota escondida! O computador escondeu a dele…':'⏳ Frota escondida! Aguardando o amigo esconder a dele…';
+  toast(TV.solo?'⚓ Frota escondida! Que comece a batalha!':'⏳ Aguardando o amigo ficar pronto…');
   maybeStartNavalBattle();renderNaval();return;
  }
  if(cfg.opp!=='cpu'&&N.placing===0){
@@ -6345,6 +6363,7 @@ async function navalFire(attackerIdx,r,c){
  N.busy=true;
  const defender=N.players[1-attackerIdx], attacker=N.players[attackerIdx];
  if(netOnline()&&!NET.applying&&attackerIdx===gameSide())netSend({t:'naval-tiro',r:r,c:c});
+ if(tvIsTV()&&TV.solo&&attacker.isCPU)netSend({t:'naval-tiro',para:TV.papeis[0],r:r,c:c}); /* tiro do computador aparece no celular */
  if(cfg.opp==='cpu')N.view=attackerIdx===0?'enemy':'mine';
  else if(netOnline())N.view=attackerIdx===N.viewer?'enemy':'mine';
  else N.view='enemy';
@@ -6384,7 +6403,7 @@ async function navalFire(attackerIdx,r,c){
  if(defender.ships.every(navalSunk)){endNaval(attackerIdx);N.busy=false;return}
  if(found){
   N.turn=attackerIdx;N.busy=false;renderNaval();
-  if(attacker.isCPU)setTimeout(cpuNavalTurn,650);
+  if(attacker.isCPU&&(cfg.opp==='cpu'||tvIsTV()))setTimeout(cpuNavalTurn,650);
   return;
  }
  const next=1-attackerIdx;
@@ -6395,9 +6414,11 @@ async function navalFire(attackerIdx,r,c){
    N.msg='🎯 Vez de '+N.players[next].name+' jogar a Pokébola!';
   }else{
    N.view=next===N.viewer?'enemy':'mine';
-   N.msg=next===N.viewer?'Sua vez! Toque numa casa pra jogar a Pokébola. 🎯':'Vez do amigo jogar a Pokébola…';
+   N.msg=next===N.viewer?'Sua vez! Toque numa casa pra jogar a Pokébola. 🎯':TV.solo?'Vez do computador jogar a Pokébola…':'Vez do amigo jogar a Pokébola…';
   }
-  renderNaval();return;
+  renderNaval();
+  if(tvIsTV()&&TV.solo&&N.players[next].isCPU)setTimeout(cpuNavalTurn,700);
+  return;
  }
  if(cfg.opp==='cpu'){
   N.view=next===0?'enemy':'mine';
@@ -6482,6 +6503,7 @@ function cpuNavalTarget(){
 }
 async function cpuNavalTurn(){
  if(!N||N.over||N.busy||N.phase!=='battle')return;
+ if(cfg.opp!=='cpu'&&!tvIsTV())return; /* no celular-controle quem atira pelo computador é a TV */
  if(!N.players[N.turn].isCPU)return;
  const cell=cpuNavalTarget();
  if(!cell)return;
@@ -8588,7 +8610,13 @@ function bCashoutHTML(){
 }
 function renderBalatro(){
  const body=$('bBody');if(!body)return;
- if(tvIsTV()&&TV.bal){tvRenderBalatro();return}
+ if(tvIsTV()){
+  /* na TV, Balatrão é só o placar grande: mão, loja e escolhas ficam no celular */
+  if(TV.bal){tvRenderBalatro();return}
+  $('bAnte').innerHTML=POKE_CARD_ICO+'Balatrão na TV';$('bMoney').style.display='none';
+  body.innerHTML='<div class="tvBal"><div class="tvBalTitle">🎴 Balatrão</div><div class="tvBalMeta">Aguardando os celulares…</div></div>';
+  return;
+ }
  const anteEl=$('bAnte'),moneyEl=$('bMoney');
  if(!B){
   anteEl.innerHTML=POKE_CARD_ICO+'Balatrão';
@@ -8882,7 +8910,7 @@ setCoins(800);applyScenario();
    A sala é criada como 'uno' no relay porque é o único jogo em que o
    servidor aceita até 6 lugares (TV + até 5 celulares); o jogo de
    verdade vai no tv-info/inicio e quem manda é a TV. */
-const TV={role:null,game:'damas',mode:'normal',unoSuper:false,unoCpus:0,bMode:'duel',
+const TV={role:null,game:'damas',mode:'normal',diff:'normal',solo:false,unoSuper:false,unoCpus:0,bMode:'duel',
  side:null,papeis:[],nomes:[],avatars:[],started:false,status:'',controllersCache:null,
  teams:{},navalReady:{},bal:null,qrCode:null,infoAt:0,lastBalLive:''};
 const TV_GAMES=[['damas','🔴 DAMAS'],['xadrez','♟️ XADREZ'],['uno','🃏 UNO'],['naval','⚓ NAVAL'],['balatro','🎴 BALATRÃO']];
@@ -8919,7 +8947,7 @@ function tvSideFromMsg(msg){
  return idx>=0?idx:null;
 }
 function tvReset(){
- TV.role=null;TV.side=null;TV.started=false;TV.papeis=[];TV.nomes=[];TV.avatars=[];
+ TV.role=null;TV.side=null;TV.started=false;TV.solo=false;TV.papeis=[];TV.nomes=[];TV.avatars=[];
  TV.teams={};TV.navalReady={};TV.bal=null;TV.qrCode=null;TV.controllersCache=null;TV.status='';TV.lastBalLive='';
  document.body.classList.remove('tv','tvControl');
 }
@@ -9030,7 +9058,7 @@ function tvFullscreen(){
 }
 /* ---------- lobby da TV ---------- */
 function tvLobbyState(){
- return{game:TV.game,mode:TV.mode,unoSuper:TV.unoSuper,unoCpus:TV.unoCpus,bMode:TV.bMode,
+ return{game:TV.game,mode:TV.mode,diff:TV.diff,unoSuper:TV.unoSuper,unoCpus:TV.unoCpus,bMode:TV.bMode,
   started:TV.started,status:TV.status,controllers:tvControllers()};
 }
 function tvBroadcastLobby(){
@@ -9043,7 +9071,7 @@ function tvSendInfo(para){
 }
 function tvApplyLobbyState(st){
  if(!st)return;
- TV.game=st.game||TV.game;TV.mode=st.mode||'normal';TV.unoSuper=!!st.unoSuper;
+ TV.game=st.game||TV.game;TV.mode=st.mode||'normal';TV.diff=st.diff||'normal';TV.unoSuper=!!st.unoSuper;
  TV.unoCpus=st.unoCpus||0;TV.bMode=st.bMode||'duel';
  TV.status=(TV.started&&TV.side!=null&&TV.side<0)?'📺 Partida rolando na TV — você está assistindo!'
   :(st.started||/⚠️/.test(st.status||''))?(st.status||''):'';
@@ -9061,10 +9089,10 @@ function renderTvLobby(){
  const focusId=document.activeElement&&document.activeElement.id;
  const ctrls=tvPlayerList();
  const present=ctrls.filter(e=>e.present);
- const canCmd=tvCanControlLobby()&&!TV.started;
+ const canCmd=tvCanControlLobby()&&!TV.started; /* lobby: celular que manda OU controle remoto da TV; na partida, escolhas só no celular */
  const isTv=tvIsTV();
  $('tvLobbySub').textContent=isTv
-  ?(TV.started?'Partida rolando na TV!':'Aponte a câmera do celular pro QR ou digite o código')
+  ?(TV.started?'Partida rolando na TV!':'Aponte a câmera do celular pro QR ou digite o código — com 1 celular já joga contra o computador!')
   :(TV.started?(TV.side!=null&&TV.side<0?'Você está assistindo 📺':'Partida rolando — jogue por aqui!')
    :tvCanControlLobby()?'👑 Você manda no lobby: escolha o jogo e comece!':'Aguardando o primeiro celular começar…');
  $('tvCodeShow').textContent=NET.codigo||'-----';
@@ -9085,12 +9113,15 @@ function renderTvLobby(){
  $('tvGames').innerHTML=TV_GAMES.map(([g,lbl])=>
   `<button class="tvGameBtn${TV.game===g?' sel':''}" id="tvGame-${g}" ${canCmd?'':'disabled'} onclick="tvCmd('game','${g}')">${lbl}</button>`).join('');
  let opts='';
+ const diffOpts=`<div class="tvSecT">🖥️ Dificuldade do computador</div><div class="tvOpts">
+  ${[['facil','😊 FÁCIL'],['normal','😐 NORMAL'],['dificil','😤 DIFÍCIL'],['mestre','👑 MESTRE']].map(([d,l])=>`<button class="tvOptBtn${TV.diff===d?' sel':''}" ${canCmd?'':'disabled'} onclick="tvCmd('diff','${d}')">${l}</button>`).join('')}</div>`;
  if(TV.game==='damas'||TV.game==='xadrez'){
   opts=`<div class="tvSecT">Modo</div><div class="tvOpts">
    <button class="tvOptBtn${TV.mode==='normal'?' sel':''}" ${canCmd?'':'disabled'} onclick="tvCmd('mode','normal')">⭐ NORMAL</button>
-   <button class="tvOptBtn${TV.mode==='extreme'?' sel':''}" ${canCmd?'':'disabled'} onclick="tvCmd('mode','extreme')">⚡ EXTREME</button></div>`;
+   <button class="tvOptBtn${TV.mode==='extreme'?' sel':''}" ${canCmd?'':'disabled'} onclick="tvCmd('mode','extreme')">⚡ EXTREME</button></div>`+diffOpts;
  }else if(TV.game==='uno'){
-  const maxCpu=Math.max(0,Math.min(4,6-Math.max(2,present.length)));
+  if(present.length===1&&TV.unoCpus<1)TV.unoCpus=1; /* sozinho na TV: pelo menos 1 computador na mesa */
+  const maxCpu=Math.max(0,Math.min(4,6-present.length));
   if(TV.unoCpus>maxCpu)TV.unoCpus=maxCpu;
   opts=`<div class="tvSecT">Uno</div><div class="tvOpts">
    <button class="tvOptBtn${!TV.unoSuper?' sel':''}" ${canCmd?'':'disabled'} onclick="tvCmd('super',false)">NORMAL</button>
@@ -9098,11 +9129,13 @@ function renderTvLobby(){
    <div class="tvSecT">🖥️ Computadores na mesa</div><div class="tvOpts">
    <button class="tvOptBtn" ${canCmd&&TV.unoCpus>0?'':'disabled'} onclick="tvCmd('cpus',-1)" aria-label="Menos computadores">−</button>
    <button class="tvOptBtn sel" disabled>${TV.unoCpus}</button>
-   <button class="tvOptBtn" ${canCmd&&TV.unoCpus<maxCpu?'':'disabled'} onclick="tvCmd('cpus',1)" aria-label="Mais computadores">+</button></div>`;
+   <button class="tvOptBtn" ${canCmd&&TV.unoCpus<maxCpu?'':'disabled'} onclick="tvCmd('cpus',1)" aria-label="Mais computadores">+</button></div>`+diffOpts;
+ }else if(TV.game==='naval'){
+  opts=diffOpts;
  }else if(TV.game==='balatro'){
   opts=`<div class="tvSecT">Balatrão</div><div class="tvOpts">
    <button class="tvOptBtn${TV.bMode!=='coop'?' sel':''}" ${canCmd?'':'disabled'} onclick="tvCmd('bmode','duel')">🤝 DUELO</button>
-   <button class="tvOptBtn${TV.bMode==='coop'?' sel':''}" ${canCmd?'':'disabled'} onclick="tvCmd('bmode','coop')">👹 CHEFÃO COOP</button></div>`;
+   <button class="tvOptBtn${TV.bMode==='coop'?' sel':''}" ${canCmd?'':'disabled'} onclick="tvCmd('bmode','coop')">👹 CHEFÃO COOP</button></div>`+(present.length<2?'<div class="tvStatus">🤖 Com 1 celular: duelo contra o computador</div>':'')+diffOpts;
  }
  $('tvOptsBox').innerHTML=opts;
  const leader=tvLeaderPapel();
@@ -9115,16 +9148,16 @@ function renderTvLobby(){
   if(!e.present)tags.push('caiu');
   else if(TV.started&&TV.game!=='uno'&&i>=2)tags.push('assistindo');
   return `<div class="tvPlayer${e.present?'':' off'}">${e.avatar&&isAvatarId(e.avatar)?`<img src="${pokeImg(e.avatar)}" alt="">`:'<span style="font-size:34px;padding:0 4px">📱</span>'}<span class="who">${escHTML(nome)}</span>${tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>`;
- }).join(''):'<div class="tvEmpty">Nenhum celular ainda — aponte a câmera pro QR 📷</div>';
+ }).join('')+(present.length===1&&TV.game!=='uno'?'<div class="tvPlayer"><span style="font-size:34px;padding:0 4px">🖥️</span><span class="who">Computador</span><span class="tag">adversário</span></div>':''):'<div class="tvEmpty">Nenhum celular ainda — aponte a câmera pro QR 📷</div>';
  const btn=$('tvStartBtn');
  if(isTv&&!NET.codigo){
   btn.disabled=false;btn.textContent='↻ TENTAR DE NOVO';btn.onclick=()=>tvCreateRoom();
  }else{
   btn.onclick=()=>tvCmdStart();
   if(TV.started){btn.disabled=true;btn.textContent='▶ PARTIDA ROLANDO'}
-  else if(present.length<2){btn.disabled=true;btn.textContent='▶ COMEÇAR — esperando 2 celulares ('+present.length+'/2)'}
+  else if(present.length<1){btn.disabled=true;btn.textContent='▶ COMEÇAR — esperando 1 celular'}
   else if(!tvCanControlLobby()){btn.disabled=true;btn.textContent='▶ Aguardando o primeiro celular começar…'}
-  else{btn.disabled=false;btn.textContent='▶ COMEÇAR '+tvGameLabel()+' · '+present.length+' celular'+(present.length>1?'es':'')}
+  else{btn.disabled=false;btn.textContent='▶ COMEÇAR '+tvGameLabel()+(present.length===1?' · você × computador':' · '+present.length+' celulares')}
  }
  $('tvFullBtn').style.display=isTv?'':'none';
  $('tvLeaveBtn').textContent=isTv?'Fechar a sala':'Sair do controle';
@@ -9134,7 +9167,7 @@ function renderTvLobby(){
 }
 function tvCmd(cmd,value){
  sfx('select');
- if(tvIsTV()){tvApplyCmd(cmd,value,null);return}
+ if(tvIsTV()){tvApplyCmd(cmd,value,null);return} /* lobby pelo controle remoto da TV */
  if(tvIsControl()&&tvCanControlLobby())netSend({t:'tv-cmd',cmd:cmd,value:value,papel:NET.papel});
 }
 function tvCmdStart(){
@@ -9152,6 +9185,7 @@ function tvApplyCmd(cmd,value,senderPapel){
  if(TV.started)return;
  if(cmd==='game'&&TV_GAMES.some(x=>x[0]===value))TV.game=value;
  else if(cmd==='mode')TV.mode=value==='extreme'?'extreme':'normal';
+ else if(cmd==='diff')TV.diff=['facil','normal','dificil','mestre'].includes(value)?value:'normal';
  else if(cmd==='super')TV.unoSuper=!!value;
  else if(cmd==='cpus')TV.unoCpus=Math.max(0,Math.min(4,TV.unoCpus+(+value||0)));
  else if(cmd==='bmode')TV.bMode=value==='coop'?'coop':'duel';
@@ -9170,33 +9204,35 @@ function tvBackToLobby(){
 /* ---------- começar a partida (a TV é a autoridade) ---------- */
 function tvBuildConfig(ctrls){
  const papeis=ctrls.map(e=>e.papel);
+ const solo=ctrls.length===1; /* 1 celular na TV: o outro lado é o computador */
  const nomes=ctrls.map((e,i)=>e.nome||('Jogador '+(i+1)));
+ if(solo&&TV.game!=='uno')nomes.push('Computador');
  const avatars=ctrls.map(e=>e.avatar||null);
- const coop=TV.bMode==='coop';
+ const coop=!solo&&TV.bMode==='coop';
  const bosses=coop
   ?[bPick(bCoopBossPool(false)).id,bPick(bCoopBossPool(false)).id,bPick(bCoopBossPool(true)).id]
   :[bPick(B_BOSSES.filter(x=>!x.final)).id,bPick(B_BOSSES.filter(x=>!x.final)).id,bPick(B_BOSSES.filter(x=>x.final)).id];
- const cpus=TV.game==='uno'?Math.max(0,Math.min(6-ctrls.length,TV.unoCpus)):0;
- return{game:TV.game,mode:TV.mode,diff:'normal',unoSuper:!!TV.unoSuper,deckId:bDeckChoice,
-  bosses:bosses,bMode:coop?'coop':'duel',partida:Date.now()+'-'+Math.floor(Math.random()*1e9),
+ const cpus=TV.game==='uno'?Math.max(solo?1:0,Math.min(6-ctrls.length,TV.unoCpus)):0;
+ return{game:TV.game,mode:TV.mode,diff:TV.diff||'normal',solo:solo,unoSuper:!!TV.unoSuper,deckId:bDeckChoice,
+  bosses:bosses,bMode:solo&&TV.game==='balatro'?'solo':coop?'coop':'duel',partida:Date.now()+'-'+Math.floor(Math.random()*1e9),
   tv:true,tvPapeis:papeis,nomes:nomes,avatars:avatars,
   unoHumans:ctrls.length,unoCpus:cpus,papeis:papeis,maxPessoas:6,computadores:cpus};
 }
 function tvStart(){
  if(!tvIsTV()||TV.started)return false;
  const ctrls=tvControllers().filter(e=>e.present);
- if(ctrls.length<2){TV.status='⏳ Precisa de pelo menos 2 celulares na sala pra começar.';renderTvLobby();return false}
+ if(ctrls.length<1){TV.status='⏳ Precisa de pelo menos 1 celular na sala pra começar (sozinho, joga contra o computador).';renderTvLobby();return false}
  const c=tvBuildConfig(ctrls);
  if(!netSend({t:'inicio',config:c})){TV.status='📴 Sem conexão agora — espera reconectar pra começar.';renderTvLobby();return false}
- TV.started=true;TV.papeis=c.tvPapeis;TV.nomes=c.nomes;TV.avatars=c.avatars;
+ TV.started=true;TV.solo=!!c.solo;TV.papeis=c.tvPapeis;TV.nomes=c.nomes;TV.avatars=c.avatars;
  TV.teams={};TV.navalReady={};TV.bal=null;
  NET.started=true;NET.starting=false;NET.lastConfig=c;NET.lastPartida=c.partida;
  NET.pendingGame=c.game;NET.roomGame=c.game;NET.partnerIn=true;
- cfg.game=c.game;cfg.opp='online';cfg.mode=c.mode;
+ cfg.game=c.game;cfg.opp='online';cfg.mode=c.mode;cfg.diff=c.diff||'normal';
  closeModal('winModal');closeModal('pauseModal');
  if(c.game==='damas'||c.game==='xadrez'){
   NET.myTeamReady=false;NET.partnerTeam=null;NET.boardLive=false;
-  TV.status='⚔️ '+tvName(0)+' e '+tvName(1)+' montando os times nos celulares…';
+  TV.status=c.solo?'⚔️ '+tvName(0)+' montando o time no celular — adversário: computador!':'⚔️ '+tvName(0)+' e '+tvName(1)+' montando os times nos celulares…';
   show('tvLobby');renderTvLobby();
  }else if(c.game==='uno'){
   cfg.unoHumans=c.unoHumans;cfg.unoCpus=c.unoCpus;cfg.unoSuper=!!c.unoSuper;
@@ -9209,7 +9245,7 @@ function tvStart(){
   startUno();
  }else if(c.game==='naval'){
   NET.navalReadyMe=false;NET.navalReadyPartner=false;
-  TV.status='⚓ '+tvName(0)+' e '+tvName(1)+' escondendo as frotas nos celulares…';
+  TV.status=c.solo?'⚓ '+tvName(0)+' escondendo a frota no celular — adversário: computador!':'⚓ '+tvName(0)+' e '+tvName(1)+' escondendo as frotas nos celulares…';
   show('tvLobby');renderTvLobby();
  }else if(c.game==='balatro'){
   NET.bMode=c.bMode;
@@ -9221,10 +9257,16 @@ function tvStart(){
  return true;
 }
 /* ---------- damas/xadrez na TV ---------- */
+function tvCpuTeam(){
+ const pool=unlockedIds().slice();
+ for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
+ return pool.slice(0,cfg.game==='xadrez'?6:16);
+}
 function tvBoardCollectTeam(msg){
  const side=tvSideFromMsg(msg);
  if(side==null||side>1||!Array.isArray(msg.team))return;
  TV.teams[side]=msg.team;
+ if(TV.solo&&side===0&&!TV.teams[1])TV.teams[1]=tvCpuTeam(); /* sozinho: computador monta o time dele */
  const ready=[0,1].filter(i=>TV.teams[i]);
  if(ready.length<2){
   TV.status='✅ '+tvName(side)+' montou o time! Aguardando '+tvName(1-side)+'…';
@@ -9234,6 +9276,7 @@ function tvBoardCollectTeam(msg){
  else{cfg.teamA=TV.teams[0];cfg.teamB=TV.teams[1]}
  NET.boardLive=true;TV.status='';
  startGame();
+ if(TV.solo)netSend({t:'tv-board-estado',para:TV.papeis[0],teams:[TV.teams[0],TV.teams[1]],estado:boardSnapshot()});
  toast('⚔️ '+tvName(0)+' × '+tvName(1)+' — que vença o melhor!');
 }
 /* ---------- naval na TV ---------- */
@@ -9241,6 +9284,11 @@ function tvNavalCollect(msg){
  const side=tvSideFromMsg(msg);
  if(side==null||side>1||!Array.isArray(msg.ships))return;
  TV.navalReady[side]=msg.ships;
+ if(TV.solo&&side===0&&!TV.navalReady[1]){
+  const cpu=navalNewPlayer('Computador',true);navalRandomFleet(cpu);
+  TV.navalReady[1]=cpu.ships.map(sh=>({r:sh.r,c:sh.c,orient:sh.orient}));
+  netSend({t:'naval-pronto',para:TV.papeis[0],ships:TV.navalReady[1]});
+ }
  if(!(TV.navalReady[0]&&TV.navalReady[1])){
   TV.status='✅ '+tvName(side)+' escondeu a frota! Aguardando '+tvName(1-side)+'…';
   renderTvLobby();tvBroadcastLobby();return;
@@ -9288,20 +9336,41 @@ function tvApplyNavalState(st){
 /* ---------- balatrão na TV: placar grande ---------- */
 function tvBalInit(c){
  const bosses=(c.bosses||[]).map(id=>B_BOSSES.find(b=>b.id===id)).filter(Boolean);
- TV.bal={mode:c.bMode,deckId:c.deckId,bosses:bosses,hearts:3,over:false,coopWon:false,
+ TV.bal={mode:c.bMode,solo:!!c.solo,deckId:c.deckId,bosses:bosses,hearts:3,over:false,coopWon:false,
   players:[0,1].map(i=>({nome:tvName(i),avatar:(c.avatars||[])[i]||null,scores:[],finished:false,live:null}))};
  BMP={players:TV.bal.players,turn:0,anteLimit:3,bosses:bosses,over:false,online:true,mode:c.bMode,
   hearts:3,coopAttempts:{},coopEvaluated:{},coopLast:null,coopWon:false,deckId:c.deckId};
  B=null;
+}
+function tvBalCpuScore(ante,blind){
+ let base=bAnteBase(ante);
+ if(TV.bal&&TV.bal.deckId==='plasma')base*=2;
+ const boss=TV.bal?TV.bal.bosses[ante-1]:null;
+ let f=blind===0?1:blind===1?1.4:1.8;
+ if(blind===2&&boss&&boss.factor)f=boss.factor;
+ const target=Math.floor(base*f/10)*10;
+ const range={facil:[.55,.95],normal:[.8,1.25],dificil:[1,1.5],mestre:[1.25,1.8]}[TV.diff||'normal']||[.8,1.25];
+ return Math.round(target*(range[0]+Math.random()*(range[1]-range[0]))/10)*10;
 }
 function tvBalScore(msg){
  if(!TV.bal)return;
  const side=msg.side!=null?msg.side:tvSideFromMsg(msg);
  if(side==null||side>1)return;
  const pl=TV.bal.players[side],attempt=msg.attempt||0;
- if(!pl.scores.some(x=>x.ante===msg.ante&&x.blind===msg.blind&&(x.attempt||0)===attempt))
+ const isNew=!pl.scores.some(x=>x.ante===msg.ante&&x.blind===msg.blind&&(x.attempt||0)===attempt);
+ if(isNew)
   pl.scores.push({ante:msg.ante,blind:msg.blind,score:msg.score,passed:msg.passed,attempt:attempt,bones:!!msg.bones,side:side});
  pl.live=null;
+ /* solo na TV: o computador joga a mesma insígnia e o placar dele vai pro celular */
+ if(isNew&&TV.solo&&TV.bal.mode==='solo'&&side===0){
+  const cpu=TV.bal.players[1];
+  if(!cpu.scores.some(x=>x.ante===msg.ante&&x.blind===msg.blind)){
+   const score=tvBalCpuScore(msg.ante,msg.blind);
+   cpu.scores.push({ante:msg.ante,blind:msg.blind,score:score,passed:true,attempt:0,bones:false,side:1});
+   netSend({t:'b-score',para:TV.papeis[0],ante:msg.ante,blind:msg.blind,score:score,passed:true,attempt:0,bones:false,side:1});
+   if(msg.ante>=3&&msg.blind>=2){cpu.finished=true;netSend({t:'b-fim',para:TV.papeis[0],scores:cpu.scores,side:1})}
+  }
+ }
  renderBalatro();
 }
 function tvBalLive(msg){
@@ -9357,9 +9426,9 @@ function tvRenderBalatro(){
   const liveTxt=pl.finished?'🏁 terminou os 3 antes'
    :live?(live.phase==='shop'?'🛒 na loja':live.phase==='blinds'?'🎴 escolhendo a insígnia'
      :'Ante '+live.ante+' · '+(live.blind===2?'Chefão':live.blind===1?'Insígnia Grande':'Insígnia Pequena')+' · <b>'+bFmt(live.score)+'</b> pts')
-   :'⏳ aguardando…';
+    :(bal.solo&&i===1?'🖥️ jogando…':'⏳ aguardando…');
   return `<div class="tvBalPlayer${!pl.finished?' turn':''}">
-   ${pl.avatar&&isAvatarId(pl.avatar)?`<img src="${pokeImg(pl.avatar)}" alt="">`:'<div style="font-size:64px">📱</div>'}
+   ${pl.avatar&&isAvatarId(pl.avatar)?`<img src="${pokeImg(pl.avatar)}" alt="">`:'<div style="font-size:64px">'+(bal.solo&&i===1?'🖥️':'📱')+'</div>'}
    <div class="nm">${escHTML(pl.nome)}</div>
    <div class="pts">${coop?bFmt(st.tot[i])+' pts somados':st.pts[i]+' insígnias · '+bFmt(st.tot[i])+' pts'}</div>
    <div class="live">${liveTxt}</div></div>`;
@@ -9377,7 +9446,7 @@ function tvRenderBalatro(){
  const title=bal.over
   ?(coop?(bal.coopWon?'👹 A DUPLA VENCEU O CHEFÃO!':'👹 O CHEFÃO VENCEU A DUPLA')
     :'🏆 '+(st.pts[0]===st.pts[1]?'EMPATE!':escHTML(bal.players[st.pts[0]>st.pts[1]?0:1].nome)+' VENCEU!'))
-  :(coop?'👹 CHEFÃO COMPARTILHADO':'🤝 DUELO DE BALATRÃO');
+  :(coop?'👹 CHEFÃO COMPARTILHADO':bal.solo?'🤖 VOCÊ × COMPUTADOR':'🤝 DUELO DE BALATRÃO');
  body.innerHTML=`<div class="tvBal">
   <div class="tvBalTitle">${title}</div>
   <div class="tvBalCols">${cols}</div>
@@ -9385,7 +9454,7 @@ function tvRenderBalatro(){
   <div class="tvBalBar"><i style="width:${pct}%"></i></div>`
   :`<div class="tvBalMeta">Ante ${curAnte} de 3 · ${escHTML(blindName)}${curBlind===2&&boss?' — '+escHTML(boss.fx||''):''}</div>`}
   <div class="tvBalGrid">${cells}</div>
-  ${bal.over?'<button class="bigBtn btnDamas" style="margin-top:22px" onclick="tvCmd(\'lobby\')">📺 VOLTAR AO LOBBY DA TV</button>':''}
+  ${bal.over?'<div class="tvBalMeta">👑 Volte ao lobby pelo celular que manda no lobby</div>':''}
  </div>`;
 }
 /* ---------- mensagens do modo TV ---------- */
@@ -10076,14 +10145,14 @@ function netHostStart(){
 function startOnlineMatch(c){
  if(!c||!c.game)return;
  if(c.tv&&tvIsControl()){
-  TV.game=c.game;TV.papeis=c.tvPapeis||[];TV.nomes=c.nomes||[];TV.avatars=c.avatars||[];
+  TV.game=c.game;TV.solo=!!c.solo;TV.diff=c.diff||'normal';TV.papeis=c.tvPapeis||[];TV.nomes=c.nomes||[];TV.avatars=c.avatars||[];
   TV.side=TV.papeis.findIndex(pp=>papelKey(pp)===papelKey(NET.papel));
   TV.started=true;TV.infoAt=Date.now();
   if(TV.side<0){TV.status='📺 Partida rolando na TV — você está assistindo!';show('tvLobby');renderTvLobby();return}
  }
  if(c.partida&&NET.lastPartida===c.partida&&NET.started)return; /* inicio repetido não recomeça */
  if(c.partida)NET.lastPartida=c.partida;
- NET.lastConfig=c;cfg.game=c.game;cfg.opp='online';NET.started=true;NET.starting=false;NET.partnerIn=true;NET.roomGame=c.game;
+ NET.lastConfig=c;cfg.game=c.game;cfg.opp='online';cfg.diff=c.diff||cfg.diff;NET.started=true;NET.starting=false;NET.partnerIn=true;NET.roomGame=c.game;
  if(Array.isArray(c.nomes)){NET.unoNamesByHuman=c.nomes.map(n=>sanitizeName(n)||null);
   c.nomes.forEach((n,i)=>{const papel=Array.isArray(c.papeis)?c.papeis[i]:i;if(n&&papel!=null)rosterEnsure(papel,{nome:n,present:true})});}
  closeModal('onlineModal');
@@ -10093,7 +10162,7 @@ function startOnlineMatch(c){
   openTeam(gameSide());
   toast((tvIsControl()?'📱 Controle conectado! ':'🌐 Conectado! ')+'Monte seu time — você é o '+(gameSide()===0?'🔵 azul':'🔴 vermelho')+'.');
  }else if(c.game==='uno'){
-  cfg.unoHumans=Math.max(2,Math.min(6,c.unoHumans||2));
+  cfg.unoHumans=Math.max(c.solo?1:2,Math.min(6,c.unoHumans||2));
   cfg.unoCpus=Math.max(0,Math.min(6-cfg.unoHumans,c.unoCpus||0));
   cfg.diff=c.diff||'normal';cfg.unoSuper=!!c.unoSuper;
   cfg.unoPlayers=cfg.unoHumans+cfg.unoCpus;
@@ -10120,7 +10189,7 @@ function startOnlineMatch(c){
   startNaval();
   toast('🌐 Conectado! Esconda sua frota.');
  }else if(c.game==='balatro'){
-  NET.bMode=c.bMode==='coop'?'coop':'duel';
+  NET.bMode=c.bMode==='coop'?'coop':c.bMode==='solo'?'solo':'duel';
   bStartOnlineDuel(c.bosses,c.deckId,NET.bMode);
  }
  if(!netIsHost())netSend({t:'pedir-estado',papel:NET.papel});
@@ -10453,7 +10522,7 @@ function maybeStartNavalBattle(){
 }
 /* ---- Balatro online: duelo ou Chefao Compartilhado ---- */
 function bStartOnlineDuel(bossIds,deckId,mode){
- const coop=mode==='coop';
+ const coop=mode==='coop',solo=mode==='solo';
  const bosses=(bossIds||[]).map(id=>B_BOSSES.find(b=>b.id===id)).filter(Boolean);
  while(bosses.length<3)bosses.push(bPick(coop?bCoopBossPool(false):B_BOSSES.filter(x=>!x.final)));
  if(deckId)bDeckChoice=deckId;
@@ -10461,11 +10530,12 @@ function bStartOnlineDuel(bossIds,deckId,mode){
  bNewRun(null);
  B.mp=true;B.boss=bosses[0];
  bStakeChoice=savedStake;
- BMP={players:[{name:'Você',state:B,scores:[],finished:false},{name:partnerName(),state:null,scores:[],finished:false}],
-  turn:0,anteLimit:3,bosses:bosses,over:false,online:true,mode:coop?'coop':'duel',
+ BMP={players:[{name:'Você',state:B,scores:[],finished:false},{name:solo?'Computador':partnerName(),state:null,scores:[],finished:false}],
+  turn:0,anteLimit:3,bosses:bosses,over:false,online:true,mode:coop?'coop':solo?'solo':'duel',
   hearts:3,coopAttempts:{},coopEvaluated:{},coopLast:null,coopWon:false,deckId:bDeckChoice};
  sfx('buy');show('balatro');renderBalatro();
  toast(coop?'👹 Chefão Compartilhado online! Somem os pontos contra a meta gigante — coringas só seus.'
+  :solo?'🤖 Duelo contra o computador na TV! Vença as insígnias dele — coringas só seus.'
   :'🤝 Duelo online justo! Mesmas insígnias e chefões, coringas só seus.');
 }
 /* ---- revanche ---- */
@@ -10478,7 +10548,7 @@ function netRevanche(game){
  hostRevanche(game,true);
 }
 function hostRevanche(game,force){
- if(game==='board'){if(!force&&G&&!G.over)return;if(!netSend({t:'board-revanche'})){toast('📴 Sem conexão — espera reconectar pra revanche.');return}startGame()}
+ if(game==='board'){if(!force&&G&&!G.over)return;if(!netSend({t:'board-revanche'})){toast('📴 Sem conexão — espera reconectar pra revanche.');return}startGame();if(tvIsTV()&&TV.solo)netSend({t:'tv-board-estado',para:TV.papeis[0],teams:[TV.teams[0],TV.teams[1]],estado:boardSnapshot()})}
  else if(game==='uno'){
   if(!U||(!force&&!U.over))return; /* vários convidados pedindo: só a 1ª revanche vale */
   NET.unoAssumidos=U.players.filter(pl=>pl.assumido&&pl.humano!=null).map(pl=>pl.humano);
@@ -10809,7 +10879,7 @@ function handleNetMessage(msg){
       if(B)renderBalatro();
      }
     }else{
-     toast('[[card]] Amigo fez '+bFmt(msg.score)+' no Ante '+msg.ante+' · '+(msg.blind===2?'Chefão':bBlindName(msg.blind))+'.');
+     toast('[[card]] '+(TV.solo?'Computador':'Amigo')+' fez '+bFmt(msg.score)+' no Ante '+msg.ante+' · '+(msg.blind===2?'Chefão':bBlindName(msg.blind))+'.');
      if(B)renderBalatro();
     }
    }
@@ -10827,7 +10897,7 @@ function handleNetMessage(msg){
     BMP.players[1].finished=true;
     if(Array.isArray(msg.scores))BMP.players[1].scores=msg.scores;
     if(BMP.players.every(pl=>pl.finished)){BMP.over=true;if(bIsCoop())BMP.coopWon=true;bCoopAwardIfWon();sfx('win')}
-    else toast(bIsCoop()?'👹 Amigo terminou os 3 antes! Termine os seus pra fechar o Chefão Compartilhado.':'[[card]] Amigo terminou os 3 antes! Termine os seus pra fechar o duelo.');
+    else toast(bIsCoop()?'👹 Amigo terminou os 3 antes! Termine os seus pra fechar o Chefão Compartilhado.':'[[card]] '+(TV.solo?'Computador':'Amigo')+' terminou os 3 antes! Termine os seus pra fechar o duelo.');
     if(B)renderBalatro();
    }
    break;
